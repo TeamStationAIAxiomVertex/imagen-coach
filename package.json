@@ -16,7 +16,8 @@
     "validate": "node scripts/validate-build.mjs",
     "validate:raiz": "node scripts/validate-raiz.mjs",
     "test:raiz:fx": "node scripts/test-raiz-fx.mjs",
-    "test:conversion-events": "node scripts/test-conversion-events.mjs"
+    "test:conversion-events": "node scripts/test-conversion-events.mjs",
+    "test:okf-mcp": "node scripts/test-sonia-okf-mcp.mjs"
   },
   "dependencies": {
     "image-size": "^2.0.2",

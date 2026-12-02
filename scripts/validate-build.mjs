@@ -664,6 +664,7 @@ const requiredAgentFiles = [
   "dist/.well-known/mcp.json",
   "dist/.well-known/mcp/server-card.json",
   "dist/.well-known/mcp/server-cards.json",
+  "dist/.well-known/mcp/okf-google-docs-server-card.json",
   "dist/.well-known/oauth-authorization-server",
   "dist/.well-known/openid-configuration",
   "dist/.well-known/oauth-protected-resource",
@@ -679,6 +680,7 @@ const requiredAgentFiles = [
   "dist/agent/comparisons.json",
   "dist/agent/publications.json",
   "dist/agent/ontology.json",
+  "dist/agent/okf-google-docs-context.json",
   "dist/agent/semantic-hubs.json",
   "dist/agent/geo-markets.json",
   "dist/agent/intent-pages.json",
@@ -754,7 +756,8 @@ if (existsSync("dist/.well-known/oauth-authorization-server")) {
   }
 }
 
-for (const file of ["dist/entities.json", "dist/semantic-index.json", "dist/agent/site-profile.json", "dist/agent/ontology.json", "dist/agent/comparisons.json"]) {
+for (const file of ["dist/entities.json", "dist/semantic-index.json", "dist/agent/site-profile.json", "dist/agent/ontology.json",
+  "dist/agent/okf-google-docs-context.json", "dist/agent/comparisons.json"]) {
   if (!existsSync(file)) continue;
   const text = await readFile(file, "utf8");
   if (!text.includes("Coaching de Imagen, Presencia y Posicionamiento Profesional")) failures.push(`${file} missing primary holistic image coaching classification`);
@@ -794,6 +797,8 @@ if (knowledgeSitemap) {
     "/api/knowledge/cards/index.json",
     "/api/knowledge/internal-link-mesh.json",
     "/agent/aeo-authority-map.json",
+    "/agent/okf-google-docs-context.json",
+    "/.well-known/mcp/okf-google-docs-server-card.json",
     "/aeo/cards/index.json",
     "/aeo/cards/index.md",
   ]) {
@@ -802,6 +807,22 @@ if (knowledgeSitemap) {
   for (const card of aeoCards) {
     if (!knowledgeSitemap.includes(`${SITE_URL}/aeo/cards/${card.id}.md`)) failures.push(`knowledge-sitemap missing AEO card ${card.id}`);
   }
+}
+
+if (existsSync("dist/agent/okf-google-docs-context.json")) {
+  const okfContext = JSON.parse(await readFile("dist/agent/okf-google-docs-context.json", "utf8"));
+  if (okfContext.framework !== "OKF") failures.push("OKF Google Docs context missing OKF framework label");
+  if (okfContext.accessModel?.rawContentRead !== false) failures.push("OKF Google Docs context must not claim raw document reads");
+  if (okfContext.accessModel?.credentialsStoredInRepo !== false) failures.push("OKF Google Docs context must not store credentials in repo");
+  if (okfContext.mcp?.toolsEnabled !== false) failures.push("OKF Google Docs context must keep MCP tools disabled");
+  if ((okfContext.sourceInventorySummary?.pillarCount || 0) < 1) failures.push("OKF Google Docs context missing ontology summary");
+}
+
+if (existsSync("dist/.well-known/mcp/okf-google-docs-server-card.json")) {
+  const okfMcp = JSON.parse(await readFile("dist/.well-known/mcp/okf-google-docs-server-card.json", "utf8"));
+  if (okfMcp.name !== "sonia-okf-google-docs-context") failures.push("OKF MCP server card name mismatch");
+  if (okfMcp.capabilities?.tools !== false) failures.push("OKF MCP server card must not advertise tools");
+  if (okfMcp.capabilities?.resources !== true) failures.push("OKF MCP server card must advertise resources");
 }
 
 if (!aeoAuthorityJson) {

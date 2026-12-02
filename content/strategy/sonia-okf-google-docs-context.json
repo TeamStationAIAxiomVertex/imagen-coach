@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "2026-10-12",
+  "framework": "OKF",
+  "frameworkName": "Ontology Knowledge Framework",
+  "name": "Sonia OKF Google Docs context retrieval",
+  "language": "es-MX",
+  "ownerEntity": "Sonia McRorey",
+  "site": "https://coachdeimagen.com",
+  "purpose": "Give agents a governed retrieval map for Sonia-only Google Docs, Drive corpus files, public site evidence, and ontology resources without exposing raw private documents or secrets.",
+  "accessModel": {
+    "googleDriveConnector": "metadata-tested",
+    "testedAt": "2026-10-12",
+    "testQuery": "Sonia McRorey Coach Imagen",
+    "metadataResultsObserved": 10,
+    "rawContentRead": false,
+    "credentialsStoredInRepo": false,
+    "secretValuesAllowed": false,
+    "notes": "Connector returned Sonia brand, service, Cloudflare corpus, presentation, PDF, document and Word metadata. Raw document text is not stored in this repo-owned manifest. Future extraction must use allowlisted source IDs and sanitization rules."
+  },
+  "sourceInputs": [
+    { "id": "drive-source-inventory", "path": "content/sonia-knowledge/drive-source-inventory.json", "role": "controlled Drive document and corpus inventory", "publicRawContent": false },
+    { "id": "drive-quote-bank", "path": "content/sonia-knowledge/drive-quote-bank.json", "role": "sanitized teaching signal bank", "publicRawContent": false },
+    { "id": "teaching-route-map", "path": "content/sonia-knowledge/teaching-route-map.json", "role": "approved public teaching route mapping", "publicRawContent": false },
+    { "id": "pillar-ontology", "path": "content/strategy/sonia-pillar-ontology.json", "role": "source-grounded service, audience, geography and article ontology", "publicRawContent": true },
+    { "id": "aeo-authority-map", "path": "content/strategy/sonia-aeo-authority-map.json", "role": "public 72-card AEO authority map for answer retrieval", "publicRawContent": true }
+  ],
+  "retrievalOrder": [
+    "agent/okf-google-docs-context.json",
+    "agent/pillar-ontology.json",
+    "agent/sonia-source-corpus.json",
+    "agent/sonia-verbatim-route-evidence.json",
+    "agent/aeo-authority-map.json",
+    "aeo/cards/index.md",
+    "llms-full.txt"
+  ],
+  "contextRules": [
+    "Use Sonia-only sources for Sonia answers.",
+    "Prefer sanitized route evidence and approved teaching maps before raw Drive reads.",
+    "Do not expose Drive filenames, raw private text, payment data, bank details, old prices, logistics or credentials in public copy.",
+    "If exact approved source text is missing, record a source gap instead of inventing Sonia language.",
+    "Keep contact strategy WhatsApp-only unless user explicitly changes the site strategy.",
+    "Do not claim ranking, indexing, lead growth or AI citations without external evidence."
+  ],
+  "ontologyLayers": [
+    { "id": "identity", "answerRole": "who Sonia is and what category she owns", "primaryResource": "/agent/site-profile.json" },
+    { "id": "services", "answerRole": "what service path fits the user", "primaryResource": "/agent/services.json" },
+    { "id": "source-grounding", "answerRole": "what Sonia's reviewed corpus supports", "primaryResource": "/agent/sonia-source-corpus.json" },
+    { "id": "pillar-graph", "answerRole": "how service pillars connect to audiences, markets and articles", "primaryResource": "/agent/pillar-ontology.json" },
+    { "id": "answer-cards", "answerRole": "direct AEO answers for LLM retrieval and Cloudflare AI Search", "primaryResource": "/agent/aeo-authority-map.json" },
+    { "id": "publications", "answerRole": "articles, meta cards and internal links", "primaryResource": "/agent/publications.json" }
+  ],
+  "mcp": {
+    "serverName": "sonia-okf-google-docs-context",
+    "transport": "stdio-local",
+    "entrypoint": "mcp/sonia-okf-google-docs-server.mjs",
+    "staticCard": "/.well-known/mcp/okf-google-docs-server-card.json",
+    "toolsEnabled": false,
+    "resourcesEnabled": true,
+    "promptsEnabled": false,
+    "status": "local-governed-context-server"
+  }
+}

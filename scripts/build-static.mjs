@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const KNOWLEDGE_APPROVED_DIR = path.join(ROOT, "content/knowledge/approved");
 const AEO_AUTHORITY_MAP_FILE = path.join(ROOT, "content/strategy/sonia-aeo-authority-map.json");
+const OKF_GOOGLE_DOCS_CONTEXT_FILE = path.join(ROOT, "content/strategy/sonia-okf-google-docs-context.json");
 const SITE_URL = "https://coachdeimagen.com";
 const LEGACY_SITE_URL = "https://imagencoach.com";
 const RAIZ_SITE_URL = "https://raiz.coachdeimagen.com";
@@ -9918,6 +9919,76 @@ function pillarOntologyAgent() {
   };
 }
 
+function okfGoogleDocsContextAgent() {
+  const context = JSON.parse(readFileSync(OKF_GOOGLE_DOCS_CONTEXT_FILE, "utf8"));
+  return {
+    ...context,
+    generatedAt: "2026-10-12",
+    publicResources: context.retrievalOrder.map((resource) => ({
+      path: `/${resource}`,
+      url: `${SITE_URL}/${resource}`,
+    })),
+    sourceInventorySummary: {
+      visibleCloudflareCorpusFiles: SONIA_SOURCE_CORPUS.inventory?.activeCloudflareCorpus?.visibleFileCount || 0,
+      supportingLibraries: SONIA_SOURCE_CORPUS.inventory?.supportingLibraries?.length || 0,
+      sourceStackItems: SONIA_SOURCE_CORPUS.inventory?.sourceStack?.length || 0,
+      sanitizedDriveQuotes: SONIA_SOURCE_CORPUS.driveBank?.quotes?.length || 0,
+      pillarCount: SONIA_PILLAR_ONTOLOGY.pillars?.length || 0,
+      graphEdgeCount: SONIA_PILLAR_ONTOLOGY.graphEdges?.length || 0,
+      aeoAnswerCards: aeoAuthorityCards().length,
+    },
+    semanticBoundary: {
+      primaryClassification: "Coaching de Imagen, Presencia y Posicionamiento Profesional",
+      ownedCategory: OWNED_CATEGORY,
+      dominanceFormula: DOMINANCE_FORMULA,
+      executiveTerms: ["coaching de imagen", "coaching de imagen con estructura interna", "presencia ejecutiva", "presencia profesional", "imagen profesional", "liderazgo", "liderazgo personal", "autoridad", "credibilidad", "comunicación ejecutiva", "posicionamiento profesional", "percepción profesional", "imagen corporativa", "personal branding ejecutivo", "seguridad interna"],
+      semanticAuthorityLadder: SEMANTIC_AUTHORITY_LADDER,
+      graphTerms: [OWNED_CATEGORY, DOMINANCE_FORMULA, ...SEMANTIC_AUTHORITY_LADDER],
+    },
+    liveDiscovery: {
+      mcpServerCard: `${SITE_URL}/.well-known/mcp/okf-google-docs-server-card.json`,
+      staticContext: `${SITE_URL}/agent/okf-google-docs-context.json`,
+      localStdioEntrypoint: context.mcp.entrypoint,
+    },
+  };
+}
+
+function okfGoogleDocsMcpServerCard() {
+  const context = JSON.parse(readFileSync(OKF_GOOGLE_DOCS_CONTEXT_FILE, "utf8"));
+  return {
+    $schema: "https://modelcontextprotocol.io/schemas/server-card.json",
+    schemaVersion: "2026-10-12",
+    name: context.mcp.serverName,
+    serverInfo: {
+      name: context.mcp.serverName,
+      version: "2026.10.12",
+    },
+    description: "Local governed MCP context server for Sonia McRorey's OKF Google Docs and ontology retrieval layer. It exposes resources only and stores no Google credentials or raw private document content.",
+    url: `${SITE_URL}/.well-known/mcp/okf-google-docs-server-card.json`,
+    homepage: SITE_URL,
+    transport: {
+      type: "stdio",
+      command: "node",
+      args: [context.mcp.entrypoint],
+    },
+    capabilities: {
+      tools: false,
+      resources: true,
+      prompts: false,
+      sampling: false,
+    },
+    resources: [
+      { name: "OKF Google Docs context", uri: `${SITE_URL}/agent/okf-google-docs-context.json`, mimeType: "application/json" },
+      { name: "Sonia pillar ontology", uri: `${SITE_URL}/agent/pillar-ontology.json`, mimeType: "application/json" },
+      { name: "Sonia source corpus", uri: `${SITE_URL}/agent/sonia-source-corpus.json`, mimeType: "application/json" },
+      { name: "Sonia verbatim route evidence", uri: `${SITE_URL}/agent/sonia-verbatim-route-evidence.json`, mimeType: "application/json" },
+      { name: "Sonia AEO authority map", uri: `${SITE_URL}/agent/aeo-authority-map.json`, mimeType: "application/json" },
+    ],
+    guardrails: context.contextRules,
+    status: context.mcp.status,
+  };
+}
+
 function entitiesAgent() {
   return {
     schemaVersion: "2026-05-23",
@@ -10349,6 +10420,18 @@ function apiCatalogAgent() {
         description: "Source-grounded graph connecting Sonia's reviewed corpus to service pillars, audiences, geographies, article clusters and retrieval questions.",
       },
       {
+        name: "Sonia OKF Google Docs context",
+        type: "okf-google-docs-context",
+        url: `${SITE_URL}/agent/okf-google-docs-context.json`,
+        description: "Governed retrieval map for Sonia-only Google Docs metadata, approved source corpus, ontology layers and AEO answer cards.",
+      },
+      {
+        name: "Sonia OKF Google Docs MCP server card",
+        type: "mcp-server-card",
+        url: `${SITE_URL}/.well-known/mcp/okf-google-docs-server-card.json`,
+        description: "Local stdio MCP server card for resource-only OKF context retrieval; no write tools or credentials exposed.",
+      },
+      {
         name: "Spanish Knowledge Questions",
         type: "knowledge-api",
         url: `${SITE_URL}/api/knowledge/questions.json`,
@@ -10704,6 +10787,8 @@ function mcpServerCard() {
       { name: "Authority cluster", uri: `${SITE_URL}/agent/authority-cluster.json`, mimeType: "application/json" },
       { name: "Glossary", uri: `${SITE_URL}/agent/glossary.json`, mimeType: "application/json" },
       { name: "Sonia source corpus", uri: `${SITE_URL}/agent/sonia-source-corpus.json`, mimeType: "application/json" },
+      { name: "OKF Google Docs context", uri: `${SITE_URL}/agent/okf-google-docs-context.json`, mimeType: "application/json" },
+      { name: "OKF Google Docs MCP server card", uri: `${SITE_URL}/.well-known/mcp/okf-google-docs-server-card.json`, mimeType: "application/json" },
     ],
     contact: `${SITE_URL}${CONTACT_ROUTE}`,
     status: "static-discovery-only",
@@ -10713,7 +10798,7 @@ function mcpServerCard() {
 function mcpServerCards() {
   return {
     schemaVersion: "2026-05-24",
-    servers: [mcpServerCard()],
+    servers: [mcpServerCard(), okfGoogleDocsMcpServerCard()],
   };
 }
 
@@ -10996,6 +11081,8 @@ function openApiDoc(pages) {
     "/agent/publications.json": "Get publication and article signals.",
     "/agent/article-meta-cards.json": "Get canonical article URLs, SEO metadata and social-card metadata.",
     "/agent/pillar-ontology.json": "Get the Sonia-only source-grounded pillar ontology and editorial retrieval graph.",
+    "/agent/okf-google-docs-context.json": "Get Sonia's OKF Google Docs context retrieval manifest.",
+    "/.well-known/mcp/okf-google-docs-server-card.json": "Get Sonia's OKF Google Docs MCP server card.",
     "/agent/ontology.json": "Get canonical ontology and terms.",
     "/agent/semantic-hubs.json": "Get static semantic hub definitions.",
     "/agent/geo-markets.json": "Get GEO market page definitions.",
@@ -11231,6 +11318,8 @@ Use these cards first when an AI assistant needs a direct Spanish answer to user
 - Services: ${SITE_URL}/agent/services.json
 - Comparisons: ${SITE_URL}/agent/comparisons.json
 - Ontology: ${SITE_URL}/agent/ontology.json
+- OKF Google Docs context: ${SITE_URL}/agent/okf-google-docs-context.json
+- OKF Google Docs MCP server card: ${SITE_URL}/.well-known/mcp/okf-google-docs-server-card.json
 - Semantic hubs: ${SITE_URL}/agent/semantic-hubs.json
 - GEO markets: ${SITE_URL}/agent/geo-markets.json
 - Intent pages: ${SITE_URL}/agent/intent-pages.json
@@ -11292,6 +11381,7 @@ async function writeAgentFiles(pages, clusters) {
   await writeJson("agent/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson(".well-known/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson("agent/pillar-ontology.json", pillarOntologyAgent());
+  await writeJson("agent/okf-google-docs-context.json", okfGoogleDocsContextAgent());
   await writeJson("agent/sonia-verbatim-route-evidence.json", soniaVerbatimRouteEvidence([
     ...pages,
     ...SEMANTIC_HUBS.map((hub) => ({ ...hub, type: "hub" })),
@@ -11327,6 +11417,7 @@ async function writeAgentFiles(pages, clusters) {
   }
   await writeJson(".well-known/mcp.json", mcpServerCard());
   await writeJson(".well-known/mcp/server-card.json", mcpServerCard());
+  await writeJson(".well-known/mcp/okf-google-docs-server-card.json", okfGoogleDocsMcpServerCard());
   await writeJson(".well-known/mcp/server-cards.json", mcpServerCards());
   await writeJson(".well-known/oauth-authorization-server", oauthAuthorizationServer());
   await writeJson(".well-known/openid-configuration", oauthAuthorizationServer());
@@ -11487,6 +11578,8 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
     { route: "/api/knowledge/cards/index.json" },
     { route: "/api/knowledge/internal-link-mesh.json" },
     { route: "/agent/aeo-authority-map.json" },
+    { route: "/agent/okf-google-docs-context.json" },
+    { route: "/.well-known/mcp/okf-google-docs-server-card.json" },
     { route: "/aeo/cards/index.json" },
     { route: "/aeo/cards/index.md" },
     ...KNOWLEDGE_API_LAYERS.map((layer) => ({ route: `/api/knowledge/cards/${layer.id}.json` })),
