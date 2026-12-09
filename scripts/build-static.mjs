@@ -31,9 +31,13 @@ const ASSET_VERSION = "20260523-semantic-authority-v1";
 const SCRIPT_VERSION = "20260721-conversion-events-v1";
 const CONVERSION_SCRIPT_VERSION = "20260721-v1";
 const SOCIAL_CARD_VERSION = "v2";
-const WHATSAPP = "https://wa.me/526646105348?text=Hola%20Sonia%2C%20me%20interesa%20agendar%20un%20diagn%C3%B3stico.";
+const WHATSAPP = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interesa%20agendar%20un%20diagn%C3%B3stico.";
+// Sonia's previous WhatsApp number still appears in migrated article text.
+// The clean sources stay as migrated; every rendered page shows the current number.
+const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
+const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500");
 const CONTACT = {
-  phone: "+52 664 610 5348",
+  phone: "+52 33 2592 2500",
   address: "WeWork | Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.",
   hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
 };
@@ -4930,7 +4934,7 @@ function footer() {
         <h3>Contacto</h3>
         <p><strong>Sonia McRorey</strong><br>${CONTACT.address}</p>
         <p>${CONTACT.hours}</p>
-        <p><a href="tel:+526646105348">${CONTACT.phone}</a></p>
+        <p><a href="tel:+523325922500">${CONTACT.phone}</a></p>
         <div class="footer-contact-actions">
           <a class="btn primary" href="${CONTACT_ROUTE}">Formulario privado</a>
           <a class="btn secondary" href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>
@@ -7463,12 +7467,12 @@ async function loadPages() {
   const pages = [];
   for (const item of manifest.pages) {
     CONTENT_SOURCE_BY_ROUTE.set(item.route, item.clean_path);
-    const markdown = await readFile(rootPath(item.clean_path), "utf8");
+    const markdown = withCurrentPhone(await readFile(rootPath(item.clean_path), "utf8"));
     const type = pageType(item.route);
     const approvedArticle = item.route === APPROVED_SECURITY_ARTICLE_ROUTE ? parseApprovedSecurityArticle(markdown) : null;
     let sourceLines = [];
     if ((type === "article" || item.route === "/imagen-presencia/rebranding-imagen-mentalidad-abundancia") && item.source_html_path && existsSync(rootPath(item.source_html_path))) {
-      const sourceHtml = await readFile(rootPath(item.source_html_path), "utf8");
+      const sourceHtml = withCurrentPhone(await readFile(rootPath(item.source_html_path), "utf8"));
       sourceLines = structuredArticleLinesFromHtml(sourceHtml);
     }
     pages.push({ ...item, markdown, sourceLines, approvedArticle, type });

@@ -2,7 +2,7 @@ const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector(".nav-toggle");
 const form = document.querySelector("[data-form]");
 const contactForm = document.querySelector("[data-contact-form]");
-const whatsappNumber = "526646105348";
+const whatsappNumber = "523325922500";
 
 const setFormStatus = (status, message, fallbackUrl = "") => {
   if (!status) return;

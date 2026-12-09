@@ -74,6 +74,18 @@ step("Pages routes present", () => {
   }
   return OUTPUTS.map((output) => `${output}/_routes.json`).join(", ");
 });
+step("only the current phone number", () => {
+  // Sonia's old WhatsApp number (+52 664 610 5348) must not reach either site.
+  const legacy = /6646105348|664\s?610\s?5348/;
+  const hits = OUTPUTS.flatMap((output) => listFiles(path.join(ROOT, output))
+    .filter((file) => /\.(html|md|txt|json|xml|js)$/.test(file))
+    .filter((file) => legacy.test(readFileSync(path.join(ROOT, output, file), "utf8")))
+    .map((file) => `${output}/${file}`));
+  if (hits.length) throw new Error(`old phone number in ${hits.length} file(s), e.g. ${hits.slice(0, 5).join(", ")}`);
+  const current = readFileSync(path.join(ROOT, "dist", "contacto", "index.html"), "utf8");
+  if (!current.includes("523325922500")) throw new Error("dist/contacto is missing the current number");
+  return "+52 33 2592 2500 only";
+});
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
 step("determinism (rebuild, compare)", () => {

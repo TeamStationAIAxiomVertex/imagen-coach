@@ -1,6 +1,6 @@
 (function () {
   const SITE_ORIGIN = "https://raiz.coachdeimagen.com";
-  const WHATSAPP_URL = "https://wa.me/526646105348?text=Hola%20Sonia%2C%20me%20interesa%20La%20Ra%C3%ADz%20del%20Dinero.%20Quiero%20conocer%20la%20modalidad%20online%20o%20semipresencial%20en%20Guadalajara.";
+  const WHATSAPP_URL = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interesa%20La%20Ra%C3%ADz%20del%20Dinero.%20Quiero%20conocer%20la%20modalidad%20online%20o%20semipresencial%20en%20Guadalajara.";
   const modelContext = document.modelContext || navigator.modelContext;
 
   if (!modelContext) return;
