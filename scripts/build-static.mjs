@@ -1,11 +1,15 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { imageSize } from "image-size";
 import sharp from "sharp";
 import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
+import { BUILD_YEAR } from "./build-clock.mjs";
+import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
 
@@ -27,9 +31,13 @@ const ASSET_VERSION = "20260523-semantic-authority-v1";
 const SCRIPT_VERSION = "20260721-conversion-events-v1";
 const CONVERSION_SCRIPT_VERSION = "20260721-v1";
 const SOCIAL_CARD_VERSION = "v2";
-const WHATSAPP = "https://wa.me/526646105348?text=Hola%20Sonia%2C%20me%20interesa%20agendar%20un%20diagn%C3%B3stico.";
+const WHATSAPP = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interesa%20agendar%20un%20diagn%C3%B3stico.";
+// Sonia's previous WhatsApp number still appears in migrated article text.
+// The clean sources stay as migrated; every rendered page shows the current number.
+const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
+const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500");
 const CONTACT = {
-  phone: "+52 664 610 5348",
+  phone: "+52 33 2592 2500",
   address: "WeWork | Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.",
   hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
 };
@@ -4926,7 +4934,7 @@ function footer() {
         <h3>Contacto</h3>
         <p><strong>Sonia McRorey</strong><br>${CONTACT.address}</p>
         <p>${CONTACT.hours}</p>
-        <p><a href="tel:+526646105348">${CONTACT.phone}</a></p>
+        <p><a href="tel:+523325922500">${CONTACT.phone}</a></p>
         <div class="footer-contact-actions">
           <a class="btn primary" href="${CONTACT_ROUTE}">Formulario privado</a>
           <a class="btn secondary" href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>
@@ -4935,7 +4943,7 @@ function footer() {
       </div>
     </section>
     <div class="section footer-legal">
-      <p>© ${new Date().getFullYear()} Sonia McRorey · ${BRAND_NAME}</p>
+      <p>© ${BUILD_YEAR} Sonia McRorey · ${BRAND_NAME}</p>
       <p>Coaching de Imagen, Presencia y Posicionamiento Profesional en Guadalajara, México y LATAM.</p>
     </div>
   </footer>`;
@@ -5186,7 +5194,7 @@ function hero(page, lines) {
         <a class="btn secondary" href="${page.type === "article" || page.type === "pillar" ? "/imagen-presencia" : "/servicios-asesoria-de-imagen-coaching"}">${page.type === "article" || page.type === "pillar" ? "Ver publicaciones" : "Ver servicios"}</a>
       </div>
     </div>
-    <figure class="hero-media${image.includes("full-body") ? " portrait-media" : ""}${page.route === "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes" ? " faq-hero-media" : ""}">
+    <figure class="hero-media${image.includes("full-body") ? " portrait-media" : ""}${page.route === "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes" ? " faq-hero-media" : ""}${page.type === "article" ? " article-hero-media" : ""}">
       ${heroImageTag(image, heroAlt)}
       <figcaption>${iconImageTag("/assets/sonia-icon.svg")} Sonia McRorey · ${BRAND_NAME}</figcaption>
     </figure>
@@ -5252,7 +5260,6 @@ function articleReadingMap(page, sections, cluster, pages) {
     <div class="article-map-copy">
       <p class="section-label">${escapeHtml(cluster?.label || "Publicación")}</p>
       <h2>${headlineHtml(mapHeading)}</h2>
-      <p>${escapeHtml(page.description || cardDescription(page))}</p>
       ${topicChips(topics)}
     </div>
     <div class="article-map-panel">
@@ -5377,7 +5384,11 @@ function renderArticleSection(page, section, index, previousSections, clusterMap
 
 function articleStructuredContent(page, lines, pages, clusters) {
   if (page.route === APPROVED_SECURITY_ARTICLE_ROUTE) return approvedSecurityStructuredContent(page, pages, clusters);
-  const sections = classifyContent(page, lines);
+  // The hero lede already shows the opening lines; drop them from the body so they are not printed twice.
+  const ledeLines = new Set(coreBodyLines(page, contentLinesForPage(page, lines)).filter((line) => !isArticleHeadingCandidate(line)).slice(0, 2));
+  const sections = classifyContent(page, lines)
+    .map((section) => ({ ...section, lines: section.lines.filter((line) => !ledeLines.has(line)) }))
+    .filter((section) => section.lines.length);
   if (!sections.length) return "";
   const clusterMap = articleClusterByRoute(clusters);
   const cluster = clusterMap.get(page.route);
@@ -5388,7 +5399,6 @@ function articleStructuredContent(page, lines, pages, clusters) {
     <aside class="article-side-cta">
       <p class="section-label">Ruta relacionada</p>
       <h2>${headlineHtml(service ? semanticShortLabel(service.route, service.heroTitle) : "Coach de Imagen")}</h2>
-      <p>${escapeHtml(cluster?.description || "Lectura conectada con imagen, presencia y posicionamiento profesional.")}</p>
       ${service ? `<a class="btn primary" href="${service.route}">${escapeHtml(serviceLabel(service.route, pages))}</a>` : `<a class="btn primary" href="${WHATSAPP}" target="_blank" rel="noopener">Agendar diagnóstico</a>`}
     </aside>
     <div class="article-main">
@@ -7159,11 +7169,14 @@ function articleExtras(page, pages, clusters) {
   const cluster = clusterMap.get(page.route);
   if (!cluster) return "";
   const map = pageByRoute(pages);
-  const related = cluster.articles
+  // Rotate through the cluster so every member receives sibling links, not only the first few.
+  const members = cluster.articles.filter((route) => map.has(route));
+  const start = members.indexOf(page.route);
+  const related = members
+    .map((_, index) => members[(start + 1 + index) % members.length])
     .filter((route) => route !== page.route)
-    .map((route) => map.get(route))
-    .filter(Boolean)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((route) => map.get(route));
   const teachingPanel = page.route === APPROVED_SECURITY_ARTICLE_ROUTE ? "" : sourceTeachingPanel(page, { label: "Nota de Sonia" });
   return `${teachingPanel}
   <section class="section article-context">
@@ -7453,12 +7466,13 @@ async function loadPages() {
   const manifest = JSON.parse(await readFile(rootPath("content/clean/manifest.json"), "utf8"));
   const pages = [];
   for (const item of manifest.pages) {
-    const markdown = await readFile(rootPath(item.clean_path), "utf8");
+    CONTENT_SOURCE_BY_ROUTE.set(item.route, item.clean_path);
+    const markdown = withCurrentPhone(await readFile(rootPath(item.clean_path), "utf8"));
     const type = pageType(item.route);
     const approvedArticle = item.route === APPROVED_SECURITY_ARTICLE_ROUTE ? parseApprovedSecurityArticle(markdown) : null;
     let sourceLines = [];
     if ((type === "article" || item.route === "/imagen-presencia/rebranding-imagen-mentalidad-abundancia") && item.source_html_path && existsSync(rootPath(item.source_html_path))) {
-      const sourceHtml = await readFile(rootPath(item.source_html_path), "utf8");
+      const sourceHtml = withCurrentPhone(await readFile(rootPath(item.source_html_path), "utf8"));
       sourceLines = structuredArticleLinesFromHtml(sourceHtml);
     }
     pages.push({ ...item, markdown, sourceLines, approvedArticle, type });
@@ -7584,9 +7598,40 @@ async function copyStatic() {
   await cp(rootPath("conversion-events.js"), distPath("assets", `conversion-events-${CONVERSION_SCRIPT_VERSION}.js`));
 }
 
+// Last-commit date (YYYY-MM-DD) for each tracked file, read from git history.
+// Sitemap lastmod must reflect real content change, so a build-time stamp is never used.
+const CONTENT_SOURCE_BY_ROUTE = new Map();
+const SHARED_SOURCE_FILES = ["scripts/build-static.mjs", "styles.css"];
+
+async function gitLastModifiedByFile() {
+  const lastmod = new Map();
+  try {
+    const { stdout } = await promisify(execFile)("git", ["log", "--format=@%cs", "--name-only", "--", "content", ...SHARED_SOURCE_FILES], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+    let date = null;
+    for (const line of stdout.split("\n")) {
+      if (line.startsWith("@")) date = line.slice(1);
+      else if (line && date && !lastmod.has(line)) lastmod.set(line, date);
+    }
+  } catch {
+    // Not a git checkout: leave lastmod out rather than invent a date.
+  }
+  return lastmod;
+}
+
+const LASTMOD_BY_FILE = await gitLastModifiedByFile();
+
+// A page with its own clean source is dated by that file alone; generated routes fall back to the shared generator.
+function lastmodForRoute(route) {
+  const source = CONTENT_SOURCE_BY_ROUTE.get(route);
+  return (source && LASTMOD_BY_FILE.get(source)) || LASTMOD_BY_FILE.get(SHARED_SOURCE_FILES[0]) || null;
+}
+
 function sitemap(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items
-    .map((item) => `  <url><loc>${absoluteUrl(item.route)}</loc></url>`)
+    .map((item) => {
+      const lastmod = lastmodForRoute(item.route);
+      return `  <url><loc>${absoluteUrl(item.route)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+    })
     .join("\n")}\n</urlset>\n`;
 }
 
@@ -8092,7 +8137,18 @@ function loadApprovedKnowledgeCards() {
   return cards;
 }
 
+// Built once per run: knowledgeCardRecord asks for the full card list once per card,
+// and rebuilding it re-read every approved batch file each time (quadratic).
+// Frozen so a caller that mutates the shared list fails loudly instead of
+// silently changing output.
+let SONIA_ONTOLOGY_QUESTION_CARDS = null;
+
 function soniaOntologyQuestionCards() {
+  SONIA_ONTOLOGY_QUESTION_CARDS ??= Object.freeze(buildSoniaOntologyQuestionCards().map((card) => Object.freeze(card)));
+  return SONIA_ONTOLOGY_QUESTION_CARDS;
+}
+
+function buildSoniaOntologyQuestionCards() {
   const coreCards = [
     {
       id: "que-es-coaching-de-imagen",
@@ -11364,6 +11420,8 @@ async function writeAgentFiles(pages, clusters) {
 }
 
 async function main() {
+  // Start from an empty dist so output depends only on source, never on earlier builds.
+  await rm(DIST, { recursive: true, force: true });
   const pages = await loadPages();
   CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }].map((page) => page.route));
   const clusters = await loadClusters();
@@ -11493,6 +11551,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
     ...aeoAuthorityCards().map((card) => ({ route: `/aeo/cards/${card.id}.md` })),
   ]));
   await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\n`);
+  await writeFile(distPath("_routes.json"), PAGES_ROUTES_JSON);
   await writeFile(distPath("_redirects"), `${PATH_REDIRECTS.map(([from, to, status]) => `${from}  ${to}  ${status}`).join("\n")}\n`);
   console.log(`Built ${pages.length + SEMANTIC_HUBS.length + COMPARISON_PAGES.length + GENERATED_AUTHORITY_PAGES.length + 1} routes into dist`);
 }

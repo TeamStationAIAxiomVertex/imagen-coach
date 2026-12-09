@@ -7,7 +7,7 @@ const valid = normalizeConversionEvent({
   route: "/#inversion?ignored=yes",
   placement: "inversion",
   targetType: "whatsapp",
-  targetPath: "wa.me/526646105348?text=private-message",
+  targetPath: "wa.me/523325922500?text=private-message",
   ctaLabel: "Preguntar por La Raíz",
   utmSource: "instagram",
   name: "This field must not be retained",
@@ -16,7 +16,7 @@ const valid = normalizeConversionEvent({
 
 assert.equal(valid.ok, true);
 assert.equal(valid.event.route, "/#inversion");
-assert.equal(valid.event.targetPath, "wa.me/526646105348");
+assert.equal(valid.event.targetPath, "wa.me/523325922500");
 assert.equal(valid.event.country, "MX");
 assert.equal(valid.event.colo, "GDL");
 assert.equal("name" in valid.event, false);
