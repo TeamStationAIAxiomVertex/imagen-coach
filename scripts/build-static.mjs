@@ -10812,6 +10812,7 @@ Coach De Imagen publica contenido estático, archivos de descubrimiento y metada
 - API catalog: ${SITE_URL}/.well-known/api-catalog
 - Agent card: ${SITE_URL}/.well-known/agent.json
 - MCP server card: ${SITE_URL}/.well-known/mcp/server-card.json
+- MCP server (solo lectura, herramienta ask): ${MCP_ENDPOINT}
 - OAuth protected resource metadata: ${SITE_URL}/.well-known/oauth-protected-resource
 - OAuth authorization server metadata: ${SITE_URL}/.well-known/oauth-authorization-server
 - Agent registration metadata: ${SITE_URL}/.well-known/agent-registration.json
@@ -11166,6 +11167,12 @@ ${BRAND_NAME} is Sonia McRorey's static semantic authority platform for presenci
 Production domain: ${SITE_URL}
 
 Primary language: es-MX.
+
+## Answering and contact
+
+- Read-only MCP server (tool: ask): ${MCP_ENDPOINT}
+- Every page has a Markdown version: request it with Accept: text/markdown or add .md to the path.
+- Contact: ${WHATSAPP.split("?")[0]} (WhatsApp, ${CONTACT.phone}); ${routeUrl(CONTACT_ROUTE)}
 
 ## Canonical URLs
 

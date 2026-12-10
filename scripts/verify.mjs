@@ -86,6 +86,16 @@ step("only the current phone number", () => {
   if (!current.includes("523325922500")) throw new Error("dist/contacto is missing the current number");
   return "+52 33 2592 2500 only";
 });
+step("agent guide complete", () => {
+  // llms.txt and llms-full.txt must point agents to the MCP server and the current WhatsApp.
+  const required = ["https://mcp.coachdeimagen.com/mcp", "wa.me/523325922500"];
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    const text = readFileSync(path.join(ROOT, "dist", file), "utf8");
+    const missing = required.filter((needle) => !text.includes(needle));
+    if (missing.length) throw new Error(`dist/${file} is missing ${missing.join(", ")}`);
+  }
+  return "llms.txt, llms-full.txt";
+});
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
 step("determinism (rebuild, compare)", () => {
