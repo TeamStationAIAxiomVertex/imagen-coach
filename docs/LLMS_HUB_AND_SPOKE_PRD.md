@@ -1,6 +1,6 @@
 # PRD: llms.txt hub and spoke for coachdeimagen.com
 
-Status: proposed. Owner approval needed before build and before any external submission.
+Status: phases 1 and 2 built (generator, hub index, knowledge sitemap, verify step). Publishing, IndexNow and Search Console need owner approval.
 
 ## 1. Problem
 

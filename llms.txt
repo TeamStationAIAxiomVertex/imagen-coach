@@ -20,10 +20,24 @@ Sitio canónico: https://coachdeimagen.com. Idioma principal: español.
 - Busca algo para un equipo, una marca o una organización: [Imagen Empresarial y Talleres](https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/talleres/)
 - No sabe qué necesita: [Todos los servicios](https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/) y [Preguntas frecuentes](https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/)
 
+## Índice por tema
+
+Abre solo el archivo que necesitas:
+
+- [Servicios](https://coachdeimagen.com/llms/servicios.txt): qué proceso conviene y cómo empezar.
+- [Método y temas](https://coachdeimagen.com/llms/metodo.txt): qué es un coach de imagen, el método de Sonia y sus conceptos.
+- [Publicaciones](https://coachdeimagen.com/llms/publicaciones.txt): artículos por ruta de lectura.
+- [Ciudades y países](https://coachdeimagen.com/llms/mercados.txt): dónde y cómo trabaja Sonia.
+- [Necesidades concretas](https://coachdeimagen.com/llms/intenciones.txt): proyectar autoridad, verse más profesional y más.
+- [Comparaciones](https://coachdeimagen.com/llms/comparaciones.txt): coaching de imagen frente a otros enfoques.
+- [Respuestas](https://coachdeimagen.com/llms/preguntas.txt): respuestas aprobadas por tema.
+- [La Raíz del Dinero](https://raiz.coachdeimagen.com/llms.txt): el programa de Sonia, en su propio sitio.
+- [Inicio](https://coachdeimagen.com/index.md)
+
 ## Contacto
 
 - WhatsApp: https://wa.me/523325922500 (+52 33 2592 2500). Es el canal principal.
-- Página de contacto: https://coachdeimagen.com/contacto/
+- [Página de contacto](https://coachdeimagen.com/contacto/)
 - Dirección: WeWork, Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.
 - Horario: solo con cita, lunes a viernes, de 9:00 a.m. a 6:00 p.m.
 - Modalidades: presencial en Guadalajara, por video para México y LATAM, y viaje corporativo para conferencias y empresas.

@@ -96,6 +96,38 @@ step("agent guide complete", () => {
   }
   return "llms.txt, llms-full.txt";
 });
+step("llms hub and spokes", () => {
+  // docs/LLMS_HUB_AND_SPOKE_PRD.md: hub links every spoke, spokes link the hub,
+  // every link resolves, every canonical route is reachable, no route sits in two spokes.
+  const dist = path.join(ROOT, "dist");
+  const site = "https://coachdeimagen.com";
+  const hub = readFileSync(path.join(dist, "llms.txt"), "utf8");
+  if (Buffer.byteLength(hub) > 6 * 1024) throw new Error("llms.txt hub is over 6 KB");
+  const spokes = readdirSync(path.join(dist, "llms")).filter((file) => file.endsWith(".txt")).sort();
+  if (spokes.length !== 7) throw new Error(`expected 7 spokes, found ${spokes.length}`);
+  const routeOf = (url) => url.replace(site, "").replace(/\/index\.md$/, "/").replace(/\.md$/, "").replace(/(.)\/$/, "$1");
+  const links = (text) => [...text.matchAll(/\((https:\/\/coachdeimagen\.com\/[^)\s]*)\)/g)].map((match) => match[1]);
+  const seen = new Map();
+  for (const url of links(hub)) seen.set(routeOf(url), "hub");
+  for (const file of spokes) {
+    const text = readFileSync(path.join(dist, "llms", file), "utf8");
+    if (!hub.includes(`${site}/llms/${file}`)) throw new Error(`hub does not link llms/${file}`);
+    if (!text.includes(`${site}/llms.txt`)) throw new Error(`llms/${file} does not link the hub`);
+    if (Buffer.byteLength(text) > 12 * 1024) throw new Error(`llms/${file} is over 12 KB`);
+    for (const url of links(text)) {
+      const local = url.replace(site, "");
+      if (!existsSync(path.join(dist, local))) throw new Error(`llms/${file} links missing ${local}`);
+      const route = routeOf(url);
+      if (seen.get(route) && seen.get(route) !== "hub" && seen.get(route) !== file) throw new Error(`${route} is in both ${seen.get(route)} and ${file}`);
+      if (!seen.has(route) || seen.get(route) === "hub") seen.set(route, file);
+    }
+  }
+  const sitemap = readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+  const canonical = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => routeOf(match[1]));
+  const unreached = canonical.filter((route) => !seen.has(route));
+  if (unreached.length) throw new Error(`${unreached.length} routes not in hub or spokes, e.g. ${unreached.slice(0, 5).join(", ")}`);
+  return `hub + ${spokes.length} spokes cover ${canonical.length} routes`;
+});
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
 step("determinism (rebuild, compare)", () => {
