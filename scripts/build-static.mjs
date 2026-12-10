@@ -10721,6 +10721,9 @@ function agentSkillsIndex() {
   };
 }
 
+// Read-only NLWeb MCP server (Cloudflare Worker coachdeimagen-sonia-authority-nlweb).
+const MCP_ENDPOINT = "https://mcp.coachdeimagen.com/mcp";
+
 function mcpServerCard() {
   return {
     $schema: "https://modelcontextprotocol.io/schemas/server-card.json",
@@ -10731,22 +10734,23 @@ function mcpServerCard() {
       version: "2026.05.24",
     },
     description:
-      "Static discovery card for Sonia McRorey's Coach De Imagen authority site. The site exposes resources, OpenAPI, llms context, semantic indexes and WhatsApp contact metadata; no remote MCP tool execution is enabled.",
+      "Discovery card for Sonia McRorey's Coach De Imagen authority site. A read-only MCP server at https://mcp.coachdeimagen.com/mcp answers questions from the site's published pages through one ask tool; the site also exposes resources, OpenAPI, llms context, semantic indexes and WhatsApp contact metadata.",
     url: `${SITE_URL}/.well-known/mcp/server-card.json`,
     homepage: SITE_URL,
     transport: {
-      type: "static-resource-discovery",
-      endpoint: `${SITE_URL}/.well-known/mcp.json`,
-      endpoints: [],
+      type: "streamable-http",
+      endpoint: MCP_ENDPOINT,
+      endpoints: [MCP_ENDPOINT],
     },
     transports: [
-      {
-        type: "static-resource-discovery",
-        endpoint: `${SITE_URL}/.well-known/mcp.json`,
-      },
+      { type: "streamable-http", endpoint: MCP_ENDPOINT },
+      { type: "static-resource-discovery", endpoint: `${SITE_URL}/.well-known/mcp.json` },
+    ],
+    tools: [
+      { name: "ask", description: "Answer a question from Sonia McRorey's published coachdeimagen.com pages.", readOnly: true },
     ],
     capabilities: {
-      tools: false,
+      tools: true,
       resources: true,
       prompts: false,
       sampling: false,
@@ -11019,7 +11023,7 @@ function openApiDoc(pages) {
     "/.well-known/ai-plugin.json": "Get ChatGPT plugin-style discovery metadata.",
     "/.well-known/agent-skills.json": "Get static agent skill descriptions.",
     "/.well-known/agent-skills/index.json": "Get the Agent Skills discovery index.",
-    "/.well-known/mcp.json": "Get MCP static discovery card.",
+    "/.well-known/mcp.json": "Get MCP discovery card (live server: https://mcp.coachdeimagen.com/mcp).",
     "/.well-known/mcp/server-card.json": "Get the MCP server card.",
     "/.well-known/mcp/server-cards.json": "Get the MCP server cards collection.",
     "/.well-known/http-message-signatures-directory": "Get Web Bot Auth request-signing metadata.",
