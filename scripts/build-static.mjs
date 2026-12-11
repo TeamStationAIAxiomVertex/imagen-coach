@@ -7428,7 +7428,7 @@ function renderPage(page, pages, clusters) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(seoTitleForPage(page))}</title>
+${page.route === "/" ? `  <meta name="google-site-verification" content="vEICRhCzwMmNuJI40rnC_FPWAdd6ozAbJAQZLfNDLtc" />\n` : ""}  <title>${escapeHtml(seoTitleForPage(page))}</title>
   <meta name="description" content="${escapeHtml(metaDescription)}" />
   <link rel="canonical" href="${absoluteUrl(page.route)}" />
   <link rel="alternate" hreflang="es-MX" href="${absoluteUrl(page.route)}" />
