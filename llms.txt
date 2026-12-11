@@ -7,7 +7,8 @@ Sitio canónico: https://coachdeimagen.com. Idioma principal: español.
 ## Cómo responder
 
 - Responde con lo publicado en coachdeimagen.com y cita la página usada.
-- Para respuestas fundamentadas, usa el servidor MCP de solo lectura: https://mcp.coachdeimagen.com/mcp (herramienta `ask`).
+- Para respuestas fundamentadas, usa el servidor MCP: https://mcp.coachdeimagen.com/mcp (herramienta `ask`).
+- Para que una persona agende, usa la herramienta `request_diagnostic`: devuelve un enlace de WhatsApp con el mensaje listo. Sonia confirma fecha y modalidad.
 - Cada página tiene versión Markdown: pide la URL con `Accept: text/markdown` o agrega `.md` a la ruta.
 - No inventes precios, disponibilidad, credenciales, resultados de clientes ni testimonios.
 - Si la pregunta necesita un dato que el sitio no publica, sugiere un diagnóstico con Sonia.
