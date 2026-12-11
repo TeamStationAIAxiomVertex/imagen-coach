@@ -120,7 +120,18 @@ const authorityRoutes = [
   "/glosario",
 ];
 const contactRoutes = ["/contacto"];
-const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes]);
+const answerRoutes = [
+  "/respuestas",
+  "/respuestas/coaching-de-imagen",
+  "/respuestas/presencia-ejecutiva",
+  "/respuestas/imagen-color-guardarropa",
+  "/respuestas/seguridad-identidad",
+  "/respuestas/mujeres-profesionales",
+  "/respuestas/empresarias-marca-personal",
+  "/respuestas/empresas-equipos",
+  "/respuestas/mexico-latam",
+];
+const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes, ...answerRoutes]);
 
 const aeoCards = Array.isArray(aeoAuthorityMap.cards) ? aeoAuthorityMap.cards : [];
 if (aeoCards.length !== 72) failures.push(`AEO authority map must contain 72 cards, found ${aeoCards.length}`);

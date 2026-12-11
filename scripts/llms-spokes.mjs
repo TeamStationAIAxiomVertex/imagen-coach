@@ -13,7 +13,8 @@ export const LLMS_SPOKES = [
   { file: "mercados.txt", title: "Ciudades y países", summary: "Dónde trabaja Sonia: presencial en Guadalajara, por video en México, LATAM y comunidades hispanas.", when: "Úsalo cuando la persona pregunta por su ciudad o país." },
   { file: "intenciones.txt", title: "Preguntas frecuentes de búsqueda", summary: "Páginas que responden necesidades concretas, como proyectar autoridad o verse más profesional.", when: "Úsalo cuando la pregunta describe un problema y no un servicio." },
   { file: "comparaciones.txt", title: "Comparaciones", summary: "Cómo se diferencia el coaching de imagen de otros enfoques.", when: "Úsalo cuando la persona compara coaching de imagen con styling, consultoría u otros caminos." },
-  { file: "preguntas.txt", title: "Respuestas", summary: "Respuestas aprobadas de Sonia, agrupadas por tema, en formatos para máquinas.", when: "Úsalo para buscar una respuesta corta y aprobada a una pregunta específica." },
+  { file: "preguntas.txt", title: "Respuestas", summary: "Respuestas aprobadas de Sonia, agrupadas por tema, en español (oficial) y en inglés.", when: "Úsalo para buscar una respuesta corta y aprobada a una pregunta específica. También puedes usar la herramienta MCP search_sonia en https://coachdeimagen.com/mcp." },
+  { file: "prensa.txt", title: "Prensa", summary: "Menciones de Sonia McRorey en medios externos, verificadas y con enlace a la fuente.", when: "Úsalo cuando necesites una cita externa sobre Sonia. Cita solo lo que aparece aquí, con su enlace." },
 ];
 
 const SPOKE_BYTE_LIMIT = 12 * 1024;
@@ -94,7 +95,12 @@ export function buildLlmsSpokes(distDir, routes, contact) {
     "comparaciones.txt": [["Comparaciones", lines(routes.comparisons)]],
     "preguntas.txt": [
       ["Índices", [`- [Preguntas en Markdown](${siteUrl}/api/knowledge/questions.md)`, `- [Respuestas prioritarias](${siteUrl}/aeo/cards/index.md)`]],
-      ["Grupos de respuestas", routes.knowledgeLayers.map((layer) => `- [${layer.label}](${siteUrl}/api/knowledge/cards/${layer.id}.json)`)],
+      ["Páginas de respuestas", lines(routes.answerPages || [])],
+      ["Grupos de respuestas (JSON, con inglés)", routes.knowledgeLayers.map((layer) => `- [${layer.label}](${siteUrl}/api/knowledge/cards/${layer.id}.json)`)],
+    ],
+    "prensa.txt": [
+      ["Menciones verificadas", (routes.press || []).map((item) => `- ${item.outlet}, ${item.date}: [${item.title}](${item.url})${item.quote ? `. Cita de Sonia: "${item.quote}"` : ""}`)],
+      ["Perfil", [`- [Sonia McRorey](${markdownUrl(siteUrl, "/sobre-sonia-mcrorey-asesora-de-imagen")})`, `- [Datos estructurados de prensa](${siteUrl}/agent/press.json)`]],
     ],
   };
 

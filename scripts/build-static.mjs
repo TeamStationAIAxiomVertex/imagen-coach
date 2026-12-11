@@ -11,6 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
+import { ANSWERS_ROUTE, LAYER_EN, bilingual, cardUrl, englishFor, langHead, langToggle, layerRoute, loadEnglish } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
 
@@ -5128,6 +5129,216 @@ function renderContactPage() {
 </html>`;
 }
 
+let ENGLISH_CARDS = null;
+function englishCards() {
+  ENGLISH_CARDS ??= loadEnglish(rootPath("content/sonia-knowledge/translations/cards-en.json"));
+  return ENGLISH_CARDS;
+}
+
+function pressCitations() {
+  return JSON.parse(readFileSync(rootPath("content/sonia-knowledge/press-citations.json"), "utf8"));
+}
+
+function answerLayers() {
+  const cards = soniaKnowledgeCards();
+  return KNOWLEDGE_API_LAYERS.map((layer) => ({ ...layer, labelEn: LAYER_EN[layer.id] || layer.label, cards: cards.filter((card) => card.layerId === layer.id) })).filter((layer) => layer.cards.length);
+}
+
+function answerPages() {
+  return [
+    { route: ANSWERS_ROUTE, title: "Respuestas de Sonia McRorey sobre imagen y presencia", heroTitle: "Respuestas de Sonia McRorey sobre imagen y presencia", description: "Respuestas cortas de Sonia McRorey sobre coaching de imagen, presencia ejecutiva, imagen profesional, color, seguridad y marca personal, con enlace a cada fuente.", type: "answers-hub" },
+    ...answerLayers().map((layer) => ({
+      route: layerRoute(layer.id),
+      title: `${layer.label}: preguntas y respuestas`,
+      heroTitle: `${layer.label}: preguntas y respuestas`,
+      description: `${layer.cards.length} respuestas de Sonia McRorey. ${layer.publicDescription || ""}`.trim().slice(0, 300),
+      type: "answers-layer",
+      layerId: layer.id,
+    })),
+  ];
+}
+
+function answerShell(page, body) {
+  const metaDescription = metaDescriptionForPage(page, page.description);
+  return `<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(fitTitleLength(`${page.title} | Sonia McRorey`, 64))}</title>
+  <meta name="description" content="${escapeHtml(metaDescription)}" />
+  <link rel="canonical" href="${absoluteUrl(page.route)}" />
+  <link rel="alternate" hreflang="es-MX" href="${absoluteUrl(page.route)}" />
+  <link rel="alternate" hreflang="x-default" href="${absoluteUrl(page.route)}" />
+  <link rel="service-desc" type="application/openapi+json" href="${SITE_URL}/openapi.json" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms.txt" title="Resumen para asistentes" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms-full.txt" title="Contexto GEO completo para asistentes" />
+  <link rel="alternate" type="text/markdown" href="${SITE_URL}${markdownRoute(page.route)}" title="Versión Markdown para agentes" />
+  <link rel="alternate" type="application/json" href="${SITE_URL}/agent/site-profile.json" title="Perfil estructurado para asistentes" />
+  <link rel="agent" type="application/json" href="${SITE_URL}/.well-known/agent.json" />
+  <link rel="api-catalog" type="application/linkset+json" href="${SITE_URL}/.well-known/api-catalog" />
+  ${socialMetaTags(page, metaDescription, "website")}
+  <link rel="icon" href="/assets/sonia-icon.svg" />
+  ${stylesheetLinks()}
+  ${langHead()}
+  ${answerBreadcrumbSchema(page)}
+  ${globalSchemaStack()}
+</head>
+<body>
+  ${header(page.route)}
+  <main id="contenido">
+${body}
+  </main>
+  ${footer()}
+  <script src="/assets/script-${SCRIPT_VERSION}.js" defer></script>
+</body>
+</html>`;
+}
+
+function answerBreadcrumbSchema(page) {
+  const items = [{ "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Respuestas", item: absoluteUrl(ANSWERS_ROUTE) }];
+  if (page.route !== ANSWERS_ROUTE) items.push({ "@type": "ListItem", position: 3, name: page.title, item: absoluteUrl(page.route) });
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items })}</script>`;
+}
+
+function answerCardHtml(card) {
+  const en = englishFor(card, englishCards());
+  const sources = card.relatedRoutes.slice(0, 3).map((item) => `<a href="${item.route}">${escapeHtml(item.route)}</a>`).join(" · ");
+  return `<li class="answer-card" id="${escapeHtml(card.id)}">
+        <h3>${bilingual(escapeHtml(card.question), en && escapeHtml(en.question))}</h3>
+        <p>${bilingual(escapeHtml(card.answer), en && escapeHtml(en.answer))}</p>
+        ${sources ? `<p class="answer-sources"><span class="lang-es" lang="es">Fuente:</span><span class="lang-en" lang="en">Source:</span> ${sources}</p>` : ""}
+      </li>`;
+}
+
+function answerFaqSchema(cards, route) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: absoluteUrl(route),
+    inLanguage: "es-MX",
+    author: { "@type": "Person", name: "Sonia McRorey", url: `${SITE_URL}/sobre-sonia-mcrorey-asesora-de-imagen` },
+    mainEntity: cards.slice(0, 40).map((card) => ({ "@type": "Question", name: card.question, acceptedAnswer: { "@type": "Answer", text: card.answer } })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+function renderAnswersHub(page) {
+  const layers = answerLayers();
+  const total = layers.reduce((sum, layer) => sum + layer.cards.length, 0);
+  return answerShell(page, `    <nav class="breadcrumbs section" aria-label="Breadcrumbs"><a href="/">Inicio</a><span>/</span><span aria-current="page">Respuestas</span></nav>
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">${bilingual("Preguntas y respuestas", "Questions and answers")}</p>
+        <h1>${bilingual("Respuestas de Sonia McRorey sobre imagen y presencia", "Sonia McRorey's answers on image and presence")}</h1>
+        <p>${bilingual(`${total} respuestas cortas, agrupadas por tema. Cada una enlaza a la página donde Sonia lo explica a fondo.`, `${total} short answers, grouped by topic. Each one links to the page where Sonia explains it in depth.`)}</p>
+        ${langToggle()}
+        <p class="answer-note lang-en" lang="en">English translation. The Spanish version is the official one.</p>
+      </div>
+      <ul class="answer-list">
+${layers.map((layer) => `        <li class="answer-card"><h2><a href="${layerRoute(layer.id)}">${bilingual(escapeHtml(layer.label), escapeHtml(layer.labelEn))}</a></h2><p>${bilingual(`${layer.cards.length} respuestas`, `${layer.cards.length} answers`)}</p></li>`).join("\n")}
+      </ul>
+    </section>
+    <section class="section">
+      <p><a class="btn primary" href="${WHATSAPP}" target="_blank" rel="noopener">${bilingual("Escribir a Sonia por WhatsApp", "Message Sonia on WhatsApp")}</a></p>
+    </section>`).replace("</head>", `${answerFaqSchema(layers.flatMap((layer) => layer.cards.slice(0, 5)), page.route)}\n</head>`);
+}
+
+function renderAnswersLayer(page) {
+  const layer = answerLayers().find((item) => item.id === page.layerId);
+  return answerShell(page, `    <nav class="breadcrumbs section" aria-label="Breadcrumbs"><a href="/">Inicio</a><span>/</span><a href="${ANSWERS_ROUTE}">Respuestas</a><span>/</span><span aria-current="page">${escapeHtml(layer.label)}</span></nav>
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">${bilingual("Preguntas y respuestas", "Questions and answers")}</p>
+        <h1>${bilingual(escapeHtml(layer.label), escapeHtml(layer.labelEn))}</h1>
+        <p>${bilingual(`${layer.cards.length} respuestas de Sonia McRorey. Cada una enlaza a su fuente.`, `${layer.cards.length} answers from Sonia McRorey. Each one links to its source.`)}</p>
+        ${langToggle()}
+        <p class="answer-note lang-en" lang="en">English translation. The Spanish version is the official one.</p>
+      </div>
+      <ul class="answer-list">
+${layer.cards.map(answerCardHtml).join("\n")}
+      </ul>
+    </section>
+    <section class="section">
+      <p><a href="${ANSWERS_ROUTE}">${bilingual("Ver todos los temas", "See all topics")}</a> · <a class="btn primary" href="${WHATSAPP}" target="_blank" rel="noopener">${bilingual("Escribir a Sonia por WhatsApp", "Message Sonia on WhatsApp")}</a></p>
+    </section>`).replace("</head>", `${answerFaqSchema(layer.cards, page.route)}\n</head>`);
+}
+
+function answersMarkdown(page) {
+  if (page.type === "answers-hub") {
+    return `# ${page.title}\n\n${page.description}\n\n${verbatimSoniaMarkdown(page, 2)}\n${answerLayers().map((layer) => `- [${layer.label}](${SITE_URL}${markdownRoute(layerRoute(layer.id))}) (${layer.cards.length})`).join("\n")}\n\nEnglish: each card also has an English translation in ${SITE_URL}/api/knowledge/cards/index.json. The Spanish version is official.\n`;
+  }
+  const layer = answerLayers().find((item) => item.id === page.layerId);
+  return `# ${layer.label}\n\n${page.description}\n\n${verbatimSoniaMarkdown(page, 2)}\n${layer.cards.map((card) => {
+    const en = englishFor(card, englishCards());
+    return `## ${card.question}\n\n${card.answer}\n\nFuente: ${card.relatedRoutes.slice(0, 3).map((item) => item.url).join(", ")}\n${en ? `\nEnglish: **${en.question}** ${en.answer}\n` : ""}`;
+  }).join("\n")}`;
+}
+
+function mcpIndex() {
+  const english = englishCards();
+  const pages = [...CANONICAL_PAGE_ROUTES].sort().map((route) => {
+    const file = route === "/" ? distPath("index.html") : distPath(route.replace(/^\//, ""), "index.html");
+    const html = existsSync(file) ? readFileSync(file, "utf8") : "";
+    const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    return {
+      route,
+      title: decode(html.match(/<title>([^<]*)<\/title>/)?.[1] || route),
+      description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""),
+    };
+  });
+  return {
+    schemaVersion: "2026-12-11",
+    siteUrl: SITE_URL,
+    language: "es-MX",
+    policy: "Búsqueda y respuestas con cita: sí. Entrenamiento de modelos: no (ai-train=no). Sonia no publica precios.",
+    booking: {
+      primary: "WhatsApp",
+      whatsapp: WHATSAPP.split("?")[0],
+      whatsappNumber: WHATSAPP.match(/wa\.me\/(\d+)/)[1],
+      phone: CONTACT.phone,
+      address: CONTACT.address,
+      hours: CONTACT.hours,
+      formats: ["Presencial en Guadalajara", "En línea por video (México, LATAM y comunidades hispanas)", "Empresas: conferencias y talleres, incluso con viaje"],
+      prices: "Sonia no publica precios de sus servicios en el sitio. Consulta por WhatsApp.",
+      contactPage: `${SITE_URL}${CONTACT_ROUTE}`,
+    },
+    cards: soniaKnowledgeCards().map((card) => {
+      const en = englishFor(card, english);
+      return {
+        id: card.id,
+        layer: card.layerLabel,
+        layerEn: LAYER_EN[card.layerId] || card.layerLabel,
+        q: card.question,
+        a: card.answer,
+        qEn: en?.question || null,
+        aEn: en?.answer || null,
+        url: cardUrl(SITE_URL, card),
+        routes: card.relatedRoutes.map((item) => item.route),
+        related: card.relatedQuestions.map((item) => item.id),
+      };
+    }),
+    pages,
+    press: pressCitations().items.map(({ url, outlet, title, date, quote }) => ({ url, outlet, title, date, quote: quote || null })),
+  };
+}
+
+function aiCatalog() {
+  return {
+    schemaVersion: "2026-12-11",
+    name: "Coach De Imagen - Sonia McRorey",
+    url: SITE_URL,
+    language: ["es-MX", "en"],
+    officialLanguage: "es-MX",
+    contentPolicy: { search: "yes", aiInput: "yes", aiTrain: "no", citation: "required" },
+    llms: { hub: `${SITE_URL}/llms.txt`, full: `${SITE_URL}/llms-full.txt`, spokes: LLMS_SPOKES.map((spoke) => `${SITE_URL}/llms/${spoke.file}`) },
+    mcp: { endpoint: `${SITE_URL}/mcp`, transport: "streamable-http", auth: "none", card: `${SITE_URL}/.well-known/mcp/server-card.json` },
+    answers: { page: `${SITE_URL}${ANSWERS_ROUTE}`, json: `${SITE_URL}/api/knowledge/cards/index.json`, count: soniaKnowledgeCards().length },
+    press: `${SITE_URL}/agent/press.json`,
+    booking: { whatsapp: WHATSAPP.split("?")[0], contact: `${SITE_URL}${CONTACT_ROUTE}` },
+  };
+}
+
 function breadcrumbs(page) {
   if (page.route === "/") return "";
   if (page.type === "article-index") {
@@ -9359,6 +9570,15 @@ function knowledgeCardRecord(card) {
     guardrails: card.guardrails || [],
     recommendedAction: "Cuando haya intención comercial clara, orientar hacia diagnóstico privado o WhatsApp sin inventar disponibilidad.",
     canonicalSource: `${SITE_URL}/agent/sonia-source-corpus.json#ontologyQuestionCards.${card.id}`,
+    ...knowledgeCardPublicFields(card.id, layerId, card.question, card.shortAnswer),
+  };
+}
+
+function knowledgeCardPublicFields(id, layerId, question, answer) {
+  const en = englishFor({ id, question, answer }, englishCards());
+  return {
+    url: cardUrl(SITE_URL, { id, layerId }),
+    translations: en ? { en: { question: en.question, answer: en.answer, note: "English translation; the Spanish version is official." } } : {},
   };
 }
 
@@ -10722,20 +10942,22 @@ function agentSkillsIndex() {
   };
 }
 
-// Read-only NLWeb MCP server (Cloudflare Worker coachdeimagen-sonia-authority-nlweb).
-const MCP_ENDPOINT = "https://mcp.coachdeimagen.com/mcp";
+// MCP server: Pages Function functions/mcp.js. The NLWeb Worker at mcp.coachdeimagen.com stays as the semantic "ask" backend.
+const MCP_ENDPOINT = `${SITE_URL}/mcp`;
+const MCP_NLWEB_ENDPOINT = "https://mcp.coachdeimagen.com/mcp";
 
 function mcpServerCard() {
   return {
     $schema: "https://modelcontextprotocol.io/schemas/server-card.json",
     schemaVersion: "2026-05-24",
-    name: "coach-de-imagen-static-discovery",
+    name: "coach-de-imagen-sonia-mcrorey",
     serverInfo: {
-      name: "coach-de-imagen-static-discovery",
-      version: "2026.05.24",
+      name: "coach-de-imagen-sonia-mcrorey",
+      title: "Coach De Imagen - Sonia McRorey",
+      version: "2.0.0",
     },
     description:
-      "Discovery card for Sonia McRorey's Coach De Imagen authority site. An MCP server at https://mcp.coachdeimagen.com/mcp answers questions from the site's published pages (ask) and starts a WhatsApp diagnostic request (request_diagnostic); the site also exposes resources, OpenAPI, llms context, semantic indexes and WhatsApp contact metadata.",
+      "MCP server for Sonia McRorey's Coach De Imagen site at https://coachdeimagen.com/mcp (streamable HTTP, no sign-in). Search answer cards and pages in Spanish and English, read a card or page to cite it, get booking info, and prepare a WhatsApp diagnostic request. Sonia does not publish prices. Content may be used for search and cited answers, not model training (ai-train=no).",
     url: `${SITE_URL}/.well-known/mcp/server-card.json`,
     homepage: SITE_URL,
     transport: {
@@ -10748,8 +10970,12 @@ function mcpServerCard() {
       { type: "static-resource-discovery", endpoint: `${SITE_URL}/.well-known/mcp.json` },
     ],
     tools: [
-      { name: "ask", description: "Answer a question from Sonia McRorey's published coachdeimagen.com pages.", readOnly: true },
-      { name: "request_diagnostic", description: "Start a diagnostic request with Sonia: returns a WhatsApp link with a prefilled message. Nothing is stored.", readOnly: true },
+      { name: "search_sonia", description: "Search Sonia McRorey's answer cards and pages (Spanish and English).", readOnly: true },
+      { name: "get_answer_card", description: "Get one answer card in Spanish (official) or English, with source pages.", readOnly: true },
+      { name: "get_page", description: "Get the Markdown text of one coachdeimagen.com page.", readOnly: true },
+      { name: "booking_info", description: "How to book with Sonia: WhatsApp, phone, address, hours, formats. No published prices.", readOnly: true },
+      { name: "request_diagnostic", description: "Prepare a WhatsApp diagnostic request with a prefilled message. Nothing is stored.", readOnly: true },
+      { name: "ask", description: "Semantic search over Sonia's published pages (NLWeb).", readOnly: true },
     ],
     capabilities: {
       tools: true,
@@ -10768,7 +10994,9 @@ function mcpServerCard() {
       { name: "Sonia source corpus", uri: `${SITE_URL}/agent/sonia-source-corpus.json`, mimeType: "application/json" },
     ],
     contact: `${SITE_URL}${CONTACT_ROUTE}`,
-    status: "static-discovery-only",
+    status: "live",
+    authentication: "none",
+    relatedServers: [{ name: "coachdeimagen-sonia-authority-nlweb", endpoint: MCP_NLWEB_ENDPOINT, role: "semantic ask backend" }],
   };
 }
 
@@ -10814,7 +11042,7 @@ Coach De Imagen publica contenido estático, archivos de descubrimiento y metada
 - API catalog: ${SITE_URL}/.well-known/api-catalog
 - Agent card: ${SITE_URL}/.well-known/agent.json
 - MCP server card: ${SITE_URL}/.well-known/mcp/server-card.json
-- MCP server (solo lectura, herramienta ask): ${MCP_ENDPOINT}
+- MCP server (solo lectura, sin registro): ${MCP_ENDPOINT} (search_sonia, get_answer_card, get_page, booking_info, request_diagnostic, ask)
 - OAuth protected resource metadata: ${SITE_URL}/.well-known/oauth-protected-resource
 - OAuth authorization server metadata: ${SITE_URL}/.well-known/oauth-authorization-server
 - Agent registration metadata: ${SITE_URL}/.well-known/agent-registration.json
@@ -11172,7 +11400,7 @@ Primary language: es-MX.
 
 ## Answering and contact
 
-- MCP server: ${MCP_ENDPOINT} (tools: ask answers from her pages; request_diagnostic returns a prefilled WhatsApp request)
+- MCP server: ${MCP_ENDPOINT} (tools: search_sonia, get_answer_card, get_page, booking_info, request_diagnostic, ask). No sign-in. Spanish official, English available.
 - Every page has a Markdown version: request it with Accept: text/markdown or add .md to the path.
 - Contact: ${WHATSAPP.split("?")[0]} (WhatsApp, ${CONTACT.phone}); ${routeUrl(CONTACT_ROUTE)}
 
@@ -11372,6 +11600,7 @@ async function writeAgentFiles(pages, clusters) {
       description: "Solicita un diagnóstico privado con Sonia McRorey para coaching de imagen, presencia profesional, posicionamiento, imagen empresarial o seguridad profesional.",
       type: "contact",
     },
+    ...answerPages(),
   ]));
   await writeJson(".well-known/agent.json", agentCard(pages));
   await writeJson(".well-known/agent-card.json", a2aAgentCard());
@@ -11447,6 +11676,8 @@ async function writeLlmsSpokes(pages, clusters) {
     intents: INTENT_PAGES.map((page) => page.route),
     comparisons: COMPARISON_PAGES.map((page) => page.route),
     knowledgeLayers: KNOWLEDGE_API_LAYERS,
+    answerPages: answerPages().map((page) => page.route),
+    press: pressCitations().items,
   }, { siteUrl: SITE_URL, whatsapp: WHATSAPP.split("?")[0], phone: CONTACT.phone });
   await mkdir(distPath("llms"), { recursive: true });
   for (const [file, text] of spokes) await writeFile(distPath("llms", file), text);
@@ -11456,7 +11687,7 @@ async function main() {
   // Start from an empty dist so output depends only on source, never on earlier builds.
   await rm(DIST, { recursive: true, force: true });
   const pages = await loadPages();
-  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }].map((page) => page.route));
+  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }, ...answerPages()].map((page) => page.route));
   const clusters = await loadClusters();
   await loadSoniaTeachingLayer();
   IMAGE_DIMENSIONS = await loadImageDimensions();
@@ -11465,7 +11696,7 @@ async function main() {
   await mkdir(DIST, { recursive: true });
   await copyStatic();
   await generateOptimizedImages();
-  await generateSocialCards(pages, SEMANTIC_HUBS, COMPARISON_PAGES, GENERATED_AUTHORITY_PAGES);
+  await generateSocialCards(pages, SEMANTIC_HUBS, COMPARISON_PAGES, [...GENERATED_AUTHORITY_PAGES, ...answerPages()]);
   await writeAgentFiles(pages, clusters);
   for (const page of pages) {
     const out = routeOutputPath(page.route);
@@ -11524,6 +11755,14 @@ async function main() {
   const contactOut = routeOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactOut), { recursive: true });
   await writeFile(contactOut, finalizePageHtml(renderContactPage(), CANONICAL_PAGE_ROUTES, SITE_URL));
+  for (const page of answerPages()) {
+    const out = routeOutputPath(page.route);
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out, finalizePageHtml(page.type === "answers-hub" ? renderAnswersHub(page) : renderAnswersLayer(page), CANONICAL_PAGE_ROUTES, SITE_URL));
+    const markdownOut = markdownOutputPath(page.route);
+    await mkdir(path.dirname(markdownOut), { recursive: true });
+    await writeFile(markdownOut, answersMarkdown(page));
+  }
   const contactMarkdownOut = markdownOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactMarkdownOut), { recursive: true });
   await writeFile(contactMarkdownOut, `# ${contactPage.title}
@@ -11562,7 +11801,11 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
   ${footer()}
   <script src="/assets/script-${SCRIPT_VERSION}.js" defer></script>
 </body></html>`, CANONICAL_PAGE_ROUTES, SITE_URL));
-  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage]));
+  await mkdir(distPath("api/mcp"), { recursive: true });
+  await writeJson("api/mcp/index.json", mcpIndex());
+  await writeJson(".well-known/ai-catalog.json", aiCatalog());
+  await writeJson("agent/press.json", pressCitations());
+  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...answerPages()]));
   await writeFile(distPath("category-sitemap.xml"), sitemap(SEMANTIC_HUBS));
   await writeFile(distPath("service-sitemap.xml"), sitemap([
     { route: "/servicios-asesoria-de-imagen-coaching" },

@@ -65,6 +65,18 @@ Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_P
 
 ## MCP server for agents
 
+### Primary: `https://coachdeimagen.com/mcp` (Pages Function, in this repo)
+
+- Code: `functions/mcp.js`. Streamable HTTP, stateless JSON-RPC, no sign-in, CORS open. `GET` with `Accept: text/event-stream` returns 405 (no server stream).
+- Data: reads only `/api/mcp/index.json` through `env.ASSETS`. The build writes it from the approved answer cards, the English translations, every canonical page's title and description, booking data and verified press.
+- Tools: `search_sonia`, `get_answer_card`, `get_page`, `booking_info`, `request_diagnostic`, `ask`. `ask` forwards at request time to the NLWeb Worker below.
+- Tests: `npm run smoke:functions` covers every tool. MCP Inspector check: `npx @modelcontextprotocol/inspector --cli http://localhost:8788/mcp --transport http --method tools/list` against `wrangler pages dev dist --port 8788`.
+- English: `content/sonia-knowledge/translations/cards-en.json`. Each entry carries the `sourceHash` of the Spanish card; when a Spanish card changes, its English falls back to Spanish until it is retranslated. Spanish is official.
+- Press: `content/sonia-knowledge/press-citations.json`, only items opened and confirmed, each with its URL.
+- Public pages: `/respuestas` and one page per knowledge layer, Spanish first with an English toggle (browser language picks the default).
+
+### Semantic backend: NLWeb Worker
+
 - Endpoint: `https://mcp.coachdeimagen.com/mcp` (streamable HTTP; `/sse` also served). One read-only tool, `ask`.
 - Runs as the Cloudflare Worker `coachdeimagen-sonia-authority-nlweb`, attached to `mcp.coachdeimagen.com` as a Worker custom domain. Its code is not in this repo.
 - Answers come from the Cloudflare AI Search index `coachdeimagen-sonia-authority`, which crawls `coachdeimagen.com`. The index pauses after inactivity; resume it with a sync from the dashboard or the AI Search sync API.
