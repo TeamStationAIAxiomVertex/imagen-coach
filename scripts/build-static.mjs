@@ -10735,7 +10735,7 @@ function mcpServerCard() {
       version: "2026.05.24",
     },
     description:
-      "Discovery card for Sonia McRorey's Coach De Imagen authority site. A read-only MCP server at https://mcp.coachdeimagen.com/mcp answers questions from the site's published pages through one ask tool; the site also exposes resources, OpenAPI, llms context, semantic indexes and WhatsApp contact metadata.",
+      "Discovery card for Sonia McRorey's Coach De Imagen authority site. An MCP server at https://mcp.coachdeimagen.com/mcp answers questions from the site's published pages (ask) and starts a WhatsApp diagnostic request (request_diagnostic); the site also exposes resources, OpenAPI, llms context, semantic indexes and WhatsApp contact metadata.",
     url: `${SITE_URL}/.well-known/mcp/server-card.json`,
     homepage: SITE_URL,
     transport: {
@@ -10749,6 +10749,7 @@ function mcpServerCard() {
     ],
     tools: [
       { name: "ask", description: "Answer a question from Sonia McRorey's published coachdeimagen.com pages.", readOnly: true },
+      { name: "request_diagnostic", description: "Start a diagnostic request with Sonia: returns a WhatsApp link with a prefilled message. Nothing is stored.", readOnly: true },
     ],
     capabilities: {
       tools: true,
@@ -11171,7 +11172,7 @@ Primary language: es-MX.
 
 ## Answering and contact
 
-- Read-only MCP server (tool: ask): ${MCP_ENDPOINT}
+- MCP server: ${MCP_ENDPOINT} (tools: ask answers from her pages; request_diagnostic returns a prefilled WhatsApp request)
 - Every page has a Markdown version: request it with Accept: text/markdown or add .md to the path.
 - Contact: ${WHATSAPP.split("?")[0]} (WhatsApp, ${CONTACT.phone}); ${routeUrl(CONTACT_ROUTE)}
 

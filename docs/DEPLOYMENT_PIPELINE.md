@@ -69,4 +69,6 @@ Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_P
 - Runs as the Cloudflare Worker `coachdeimagen-sonia-authority-nlweb`, attached to `mcp.coachdeimagen.com` as a Worker custom domain. Its code is not in this repo.
 - Answers come from the Cloudflare AI Search index `coachdeimagen-sonia-authority`, which crawls `coachdeimagen.com`. The index pauses after inactivity; resume it with a sync from the dashboard or the AI Search sync API.
 - The site advertises the server in `/.well-known/mcp.json` and `/.well-known/mcp/server-card.json` (`MCP_ENDPOINT` in `scripts/build-static.mjs`).
-- Open issue: each answer carries the NLWeb default "MIT License" notice, which conflicts with the site's `ai-train=no` content signal. Changing it is a Worker change and needs owner approval.
+- Tools: `ask` (answers from the AI Search index) and `request_diagnostic` (builds a prefilled WhatsApp link to +52 33 2592 2500; stores nothing).
+- Worker patch applied 2026-12-11 to the deployed bundle (its source is not in this repo): the NLWeb "MIT License" notice was replaced with Sonia's terms (search and cited answers yes, model training no), the server was renamed "Coach De Imagen - Sonia McRorey" 1.1.0, and `request_diagnostic` was registered after `ask` in `NLWebMcp.init`. Redeployed with `keep_bindings` and `keep_assets`; all five bindings confirmed after deploy.
+- Rollback: Worker version `bdd6320b-6b32-45ac-b1f3-82a634dfa596` is the pre-patch version.
