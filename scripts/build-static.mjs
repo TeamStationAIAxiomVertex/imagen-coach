@@ -11,7 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
-import { ANSWERS_ROUTE, LAYER_EN, bilingual, cardUrl, englishFor, langHead, langToggle, layerRoute, loadEnglish } from "./answer-cards.mjs";
+import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
 
@@ -5135,6 +5135,77 @@ function englishCards() {
   return ENGLISH_CARDS;
 }
 
+let PAGE_CARD_IDS = null;
+function pageCardIds() {
+  PAGE_CARD_IDS ??= new Set(cardsWithPages(soniaOntologyQuestionCards().map((card) => ({ id: card.id, question: card.question }))).map((card) => card.id));
+  return PAGE_CARD_IDS;
+}
+
+function cardPageUrl(card, lang = "es") {
+  if (!pageCardIds().has(card.id)) return cardUrl(SITE_URL, card);
+  return `${SITE_URL}${lang === "en" ? cardRouteEn(card) : cardRoute(card)}/`;
+}
+
+const BUILT_PAGE_META = new Map();
+function builtPageMeta(route) {
+  const clean = route.replace(/\/+$/, "") || "/";
+  if (BUILT_PAGE_META.has(clean)) return BUILT_PAGE_META.get(clean);
+  const file = clean === "/" ? distPath("index.html") : distPath(clean.replace(/^\//, ""), "index.html");
+  let meta = null;
+  if (existsSync(file)) {
+    const html = readFileSync(file, "utf8");
+    const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    meta = {
+      title: decode(html.match(/<title>([^<]*)<\/title>/)?.[1] || clean).replace(/\s*\|\s*Sonia(?: McRorey)?\s*$/, "").trim(),
+      description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""),
+    };
+  }
+  BUILT_PAGE_META.set(clean, meta);
+  return meta;
+}
+
+// Up to six related cards: the card's own related list, then cards that share
+// its topics, then neighbors in the same layer. Deterministic order.
+function relatedForCardPage(card, cards, byId) {
+  const picked = [];
+  const add = (item) => {
+    if (item && item.id !== card.id && !picked.includes(item) && picked.length < 6) picked.push(item);
+  };
+  card.relatedQuestions.forEach((item) => add(byId.get(item.id)));
+  const topics = new Set([card.ontologyNode, ...card.evidenceTopics]);
+  cards.filter((item) => item.layerId === card.layerId && (topics.has(item.ontologyNode) || item.evidenceTopics.some((topic) => topics.has(topic)))).forEach(add);
+  const sameLayer = cards.filter((item) => item.layerId === card.layerId);
+  const at = sameLayer.indexOf(card);
+  for (let step = 1; picked.length < 6 && step < sameLayer.length; step += 1) add(sameLayer[(at + step) % sameLayer.length]);
+  return picked;
+}
+
+async function writeAnswerCardPages() {
+  const cards = soniaKnowledgeCards();
+  const byId = new Map(cards.map((card) => [card.id, card]));
+  const english = englishCards();
+  const entries = [];
+  for (const card of cards.filter((item) => pageCardIds().has(item.id))) {
+    const en = englishFor(card, english);
+    const related = relatedForCardPage(card, cards, byId)
+      .map((item) => {
+        const itemEn = englishFor(item, english);
+        return { url: cardPageUrl(item), urlEn: itemEn ? cardPageUrl(item, "en") : null, question: item.question, answer: item.answer, questionEn: itemEn?.question, answerEn: itemEn?.answer };
+      });
+    const sourcePages = card.relatedRoutes.slice(0, 3).map((item) => ({ ...item, meta: builtPageMeta(item.route) })).filter((item) => item.meta);
+    const base = { siteUrl: SITE_URL, card, en, sourcePages, headExtra: globalSchemaStack(), fitTitle: fitTitleLength, whatsapp: WHATSAPP, layerLabel: card.layerLabel, layerLabelEn: LAYER_EN[card.layerId] || card.layerLabel, related };
+    for (const lang of en ? ["es", "en"] : ["es"]) {
+      const route = lang === "en" ? cardRouteEn(card) : cardRoute(card);
+      await mkdir(distPath(route.replace(/^\//, "")), { recursive: true });
+      await writeFile(distPath(route.replace(/^\//, ""), "index.html"), renderCardPage({ ...base, lang }));
+      await writeFile(distPath(`${route.replace(/^\//, "")}.md`), cardMarkdown({ ...base, lang }));
+    }
+    entries.push({ es: cardPageUrl(card), en: en ? cardPageUrl(card, "en") : null, lastmod: lastmodForRoute(ANSWERS_ROUTE) });
+  }
+  await writeFile(distPath("answers-sitemap.xml"), answersSitemap(SITE_URL, entries));
+  return entries.length;
+}
+
 function pressCitations() {
   return JSON.parse(readFileSync(rootPath("content/sonia-knowledge/press-citations.json"), "utf8"));
 }
@@ -5205,7 +5276,7 @@ function answerCardHtml(card) {
   const en = englishFor(card, englishCards());
   const sources = card.relatedRoutes.slice(0, 3).map((item) => `<a href="${item.route}">${escapeHtml(item.route)}</a>`).join(" · ");
   return `<li class="answer-card" id="${escapeHtml(card.id)}">
-        <h3>${bilingual(escapeHtml(card.question), en && escapeHtml(en.question))}</h3>
+        <h3>${pageCardIds().has(card.id) ? `<a href="${cardPageUrl(card).replace(SITE_URL, "")}" class="lang-es" lang="es">${escapeHtml(card.question)}</a>${en ? `<a href="${cardPageUrl(card, "en").replace(SITE_URL, "")}" class="lang-en" lang="en">${escapeHtml(en.question)}</a>` : ""}` : bilingual(escapeHtml(card.question), en && escapeHtml(en.question))}</h3>
         <p>${bilingual(escapeHtml(card.answer), en && escapeHtml(en.answer))}</p>
         ${sources ? `<p class="answer-sources"><span class="lang-es" lang="es">Fuente:</span><span class="lang-en" lang="en">Source:</span> ${sources}</p>` : ""}
       </li>`;
@@ -5313,7 +5384,8 @@ function mcpIndex() {
         a: card.answer,
         qEn: en?.question || null,
         aEn: en?.answer || null,
-        url: cardUrl(SITE_URL, card),
+        url: cardPageUrl(card),
+        urlEn: en && pageCardIds().has(card.id) ? cardPageUrl(card, "en") : null,
         routes: card.relatedRoutes.map((item) => item.route),
         related: card.relatedQuestions.map((item) => item.id),
       };
@@ -9577,8 +9649,8 @@ function knowledgeCardRecord(card) {
 function knowledgeCardPublicFields(id, layerId, question, answer) {
   const en = englishFor({ id, question, answer }, englishCards());
   return {
-    url: cardUrl(SITE_URL, { id, layerId }),
-    translations: en ? { en: { question: en.question, answer: en.answer, note: "English translation; the Spanish version is official." } } : {},
+    url: cardPageUrl({ id, layerId }),
+    translations: en ? { en: { question: en.question, answer: en.answer, url: pageCardIds().has(id) ? cardPageUrl({ id, layerId }, "en") : null, note: "English translation; the Spanish version is official." } } : {},
   };
 }
 
@@ -11763,6 +11835,7 @@ async function main() {
     await mkdir(path.dirname(markdownOut), { recursive: true });
     await writeFile(markdownOut, answersMarkdown(page));
   }
+  await writeAnswerCardPages();
   const contactMarkdownOut = markdownOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactMarkdownOut), { recursive: true });
   await writeFile(contactMarkdownOut, `# ${contactPage.title}
@@ -11829,7 +11902,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
     ...KNOWLEDGE_API_LAYERS.map((layer) => ({ route: `/api/knowledge/cards/${layer.id}.json` })),
     ...aeoAuthorityCards().map((card) => ({ route: `/aeo/cards/${card.id}.md` })),
   ]));
-  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\n`);
+  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\nSitemap: ${SITE_URL}/answers-sitemap.xml\n`);
   await writeLlmsSpokes(pages, clusters);
   await writeFile(distPath("_routes.json"), PAGES_ROUTES_JSON);
   await writeFile(distPath("_redirects"), `${PATH_REDIRECTS.map(([from, to, status]) => `${from}  ${to}  ${status}`).join("\n")}\n`);
