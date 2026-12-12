@@ -7,7 +7,7 @@ const SERVER_INFO = {
   title: "Coach de Imagen Sonia McRorey",
   version: "2.1.0",
   websiteUrl: "https://coachdeimagen.com/",
-  icons: [{ src: "https://coachdeimagen.com/assets/sonia-icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }],
+  icons: [{ src: "https://coachdeimagen.com/assets/sonia-icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }, { src: "https://coachdeimagen.com/assets/sonia-icon-512.png", mimeType: "image/png", sizes: ["512x512"] }],
 };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INDEX_PATH = "/api/mcp/index.json";
