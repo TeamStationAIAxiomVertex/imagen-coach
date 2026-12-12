@@ -4978,7 +4978,6 @@ function globalSchemaStack() {
     image: `${SITE_URL}/assets/797aeda1281e5d5e.png`,
     telephone: CONTACT.phone,
     email: "sonia@coachdeimagen.com",
-    priceRange: "$$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Av. Adolfo López Mateos Norte 95, Col. Italia Providencia",
