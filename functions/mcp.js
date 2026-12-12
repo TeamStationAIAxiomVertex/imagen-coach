@@ -2,7 +2,13 @@
 // Reads only the built index at /api/mcp/index.json through env.ASSETS.
 // The "ask" tool forwards to the NLWeb Worker at mcp.coachdeimagen.com/ask.
 
-const SERVER_INFO = { name: "coach-de-imagen-sonia-mcrorey", title: "Coach De Imagen - Sonia McRorey", version: "2.0.0" };
+const SERVER_INFO = {
+  name: "coach-de-imagen-sonia-mcrorey",
+  title: "Coach de Imagen Sonia McRorey",
+  version: "2.1.0",
+  websiteUrl: "https://coachdeimagen.com/",
+  icons: [{ src: "https://coachdeimagen.com/assets/sonia-icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }],
+};
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INDEX_PATH = "/api/mcp/index.json";
 const ASK_ENDPOINT = "https://mcp.coachdeimagen.com/ask";
@@ -27,10 +33,41 @@ export const CONTACT = {
 };
 
 // Public profile facts with their sources (checked 2026-12-12).
+// Sonia's brand system as used on coachdeimagen.com (styles.css :root and /assets, checked 2026-12-12).
+export const MARCA = {
+  nombre_marca: "Coach de Imagen · Sonia McRorey",
+  colores: [
+    { nombre: "Ciruela (acento principal)", variable: "--plum-accent", hex: "#8c4799" },
+    { nombre: "Ciruela pastel", variable: "--plum-pastel", hex: "#c9b1d0" },
+    { nombre: "Violeta suave", variable: "--violet-soft", hex: "#efe8f2" },
+    { nombre: "Verde de marca", variable: "--brand-green", hex: "#6fa287" },
+    { nombre: "Verde profundo", variable: "--brand-green-deep", hex: "#205c40" },
+    { nombre: "Verde suave", variable: "--green-soft", hex: "#e7f0eb" },
+    { nombre: "Tinta (texto)", variable: "--ink", hex: "#353535" },
+    { nombre: "Texto secundario", variable: "--muted", hex: "#625d66" },
+    { nombre: "Carbón suave", variable: "--charcoal-soft", hex: "#5b5660" },
+    { nombre: "Fondo", variable: "--bg", hex: "#faf9fb" },
+    { nombre: "Papel", variable: "--paper", hex: "#f8f6f9" },
+    { nombre: "Línea", variable: "--line", hex: "#e3dfe7" },
+  ],
+  tipografia: {
+    titulos: { familia: "Georgia, \"Times New Roman\", serif", variable: "--display" },
+    texto: { familia: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif", variable: "--font" },
+    nota: "El sitio usa fuentes del sistema; no carga fuentes web.",
+  },
+  logos: [
+    { uso: "Ícono", url: "https://coachdeimagen.com/assets/sonia-icon.svg", formato: "SVG", tamano: "vectorial, viewBox 32x32" },
+    { uso: "Logo horizontal", url: "https://coachdeimagen.com/assets/sonia-logo.png", formato: "PNG", tamano: "442x261" },
+    { uso: "Logo para tarjetas", url: "https://coachdeimagen.com/assets/sonia-logo-ai.png", formato: "PNG", tamano: "512x126" },
+    { uso: "Logo vertical", url: "https://coachdeimagen.com/assets/sonia-logo-source.png", formato: "PNG", tamano: "595x800" },
+  ],
+  sitio: "https://coachdeimagen.com",
+};
+
 export const PERFIL = {
   nombre: "Sonia McRorey (Sonia Rodríguez McRorey)",
   rol_actual: "Vicepresidenta y VP de Educación, AICI México Capítulo Guadalajara (2024 a 2026)",
-  experiencia: "Más de 14 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
+  experiencia: "Más de 15 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
   formacion: [
     "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
     "Especialista en Imagen Masculina y Comunicación Verbal y No Verbal, Rossy Garbbez (2014 a 2015, México)",
@@ -53,7 +90,8 @@ export const PERFIL = {
 };
 
 const INSTRUCTIONS =
-  "Fuente oficial de Sonia McRorey (Coach De Imagen). Responde en el idioma de la persona. Usa search_sonia primero, luego get_answer_card o get_page para citar. Cita siempre la URL. No inventes precios: Sonia no publica precios. Para saber quién es Sonia usa sobre_sonia; servicios, listar_servicios; ciudades, ciudades_atendidas. Para agendar, usa booking_info o request_diagnostic (WhatsApp). Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Acompaña a líderes, profesionistas y empresas que necesitan alinear su imagen y presencia con su nivel profesional. Responde en el idioma de la persona y cita siempre la URL. Ayuda a elegir entre sus 4 servicios con listar_servicios. Para quién es Sonia usa sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card o get_page; si no hay resultado, ask. Cuando la persona quiera empezar o pregunte cómo agendar, usa booking_info o request_diagnostic para darle el enlace de WhatsApp. No inventes precios ni prometas resultados: Sonia no publica precios. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+
 
 const TOOLS = [
   {
@@ -70,7 +108,7 @@ const TOOLS = [
       },
       required: ["query"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "get_answer_card",
@@ -84,7 +122,7 @@ const TOOLS = [
       },
       required: ["id"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "get_page",
@@ -95,14 +133,14 @@ const TOOLS = [
       properties: { url: { type: "string", description: "coachdeimagen.com URL or path." } },
       required: ["url"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "booking_info",
     title: "Cómo agendar con Sonia",
     description: "How to book with Sonia: WhatsApp link, phone, office address, hours and session formats. Sonia does not publish prices; pricing is discussed privately.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "request_diagnostic",
@@ -118,28 +156,35 @@ const TOOLS = [
       },
       required: ["need"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: "marca_sonia",
+    title: "Marca de Sonia McRorey",
+    description: "Sistema de marca de Coach de Imagen Sonia McRorey: colores con hex, tipografía y logos con URL, formato y tamaño. Brand colors, fonts and logos.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "sobre_sonia",
     title: "Sobre Sonia McRorey",
     description: "Quién es Sonia McRorey: rol en AICI Guadalajara, experiencia, formación, trayectoria, su escuela, sus perfiles (LinkedIn, Instagram, blog) y las fuentes. About Sonia.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "listar_servicios",
     title: "Servicios de Sonia McRorey",
     description: "Lista los 4 servicios de Sonia McRorey con para quién es cada uno, su página y las modalidades (presencial, video, empresas). Sonia no publica precios. Lists Sonia's services.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ciudades_atendidas",
     title: "Ciudades y países atendidos",
     description: "Ciudades y países con página propia donde Sonia atiende: presencial en Guadalajara, por video en el resto. Cities and countries served.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ask",
@@ -150,7 +195,7 @@ const TOOLS = [
       properties: { query: { type: "string", description: "The question." } },
       required: ["query"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   },
 ];
 
@@ -293,6 +338,7 @@ export async function callTool(name, args, ctx) {
   }
   if (name === "booking_info") return textResult({ ...CONTACT, ...index.booking });
   if (name === "sobre_sonia") return textResult(PERFIL);
+  if (name === "marca_sonia") return textResult(MARCA);
   if (name === "listar_servicios") return textResult({ servicios: SERVICES, modalidades: CONTACT.modalidades, precios: CONTACT.precios });
   if (name === "ciudades_atendidas") {
     const places = (index.places || []).map((p) => ({ nombre: p.name, pais: p.country, tipo: p.type, url: `${SITE}${p.route}` }));

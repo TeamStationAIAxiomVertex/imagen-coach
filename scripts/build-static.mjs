@@ -11164,6 +11164,7 @@ function mcpServerCard() {
       { name: "sobre_sonia", description: "Who Sonia McRorey is: AICI Guadalajara role, training, history, profiles and sources.", readOnly: true },
       { name: "listar_servicios", description: "Sonia's 4 services, who each is for, page URLs and session formats. No published prices.", readOnly: true },
       { name: "ciudades_atendidas", description: "Cities and countries with their own page where Sonia works (in person in Guadalajara, video elsewhere).", readOnly: true },
+      { name: "marca_sonia", description: "Sonia's brand system: colors with hex, fonts and logo files.", readOnly: true },
       { name: "ask", description: "Semantic search over Sonia's published pages (NLWeb).", readOnly: true },
     ],
     capabilities: {
@@ -11231,7 +11232,7 @@ Coach De Imagen publica contenido estático, archivos de descubrimiento y metada
 - API catalog: ${SITE_URL}/.well-known/api-catalog
 - Agent card: ${SITE_URL}/.well-known/agent.json
 - MCP server card: ${SITE_URL}/.well-known/mcp/server-card.json
-- MCP server (solo lectura, sin registro): ${MCP_ENDPOINT} (search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, request_diagnostic, ask)
+- MCP server (solo lectura, sin registro): ${MCP_ENDPOINT} (search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask)
 - OAuth protected resource metadata: ${SITE_URL}/.well-known/oauth-protected-resource
 - OAuth authorization server metadata: ${SITE_URL}/.well-known/oauth-authorization-server
 - Agent registration metadata: ${SITE_URL}/.well-known/agent-registration.json
@@ -11589,7 +11590,7 @@ Primary language: es-MX.
 
 ## Answering and contact
 
-- MCP server: ${MCP_ENDPOINT} (tools: search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, request_diagnostic, ask). No sign-in. Spanish official, English available.
+- MCP server: ${MCP_ENDPOINT} (tools: search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask). No sign-in. Spanish official, English available.
 - Every page has a Markdown version: request it with Accept: text/markdown or add .md to the path.
 - Contact: ${WHATSAPP.split("?")[0]} (WhatsApp, ${CONTACT.phone}); ${routeUrl(CONTACT_ROUTE)}
 
