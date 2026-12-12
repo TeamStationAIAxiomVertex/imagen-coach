@@ -121,7 +121,7 @@ const authorityRoutes = [
 ];
 const contactRoutes = ["/contacto"];
 // Legal pages are not Sonia teaching routes: no Sonia excerpt is required (AGENTS.md, legal text stays separate).
-const legalRoutes = ["/privacidad", "/terminos"];
+const legalRoutes = ["/privacidad", "/terminos", "/servidor-mcp"];
 const answerRoutes = [
   "/respuestas",
   "/respuestas/coaching-de-imagen",
