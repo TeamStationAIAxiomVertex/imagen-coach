@@ -43,6 +43,45 @@ const CONTACT = {
   hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
 };
 const CONTACT_ROUTE = "/contacto";
+
+const PRIVACY_ROUTE = "/privacidad";
+const TERMS_ROUTE = "/terminos";
+const LEGAL_UPDATED = "12 de diciembre de 2026";
+const LEGAL_PAGES = [
+  {
+    route: PRIVACY_ROUTE,
+    crumb: "Privacidad",
+    title: "Aviso de privacidad de Coach de Imagen Sonia McRorey",
+    heading: "Aviso de privacidad",
+    description: "Qué datos recibe coachdeimagen.com y su servidor para asistentes de IA, con quién se comparten, cuánto tiempo se guardan y cómo pedir su borrado.",
+    sections: [
+      ["Quién es responsable", ["Sonia McRorey, Coach de Imagen, Guadalajara, Jalisco, México.", "Contacto: WhatsApp +52 33 2592 2500."]],
+      ["Qué cubre este aviso", ["Este aviso cubre el sitio coachdeimagen.com.", "También cubre el servidor para asistentes de IA en mcp.coachdeimagen.com."]],
+      ["Qué datos recibimos en el sitio", ["El sitio no tiene formularios que envíen datos ni cuentas de usuario.", "Contamos clics en botones, por ejemplo el botón de WhatsApp.", "Cada conteo guarda la página, el botón, la fuente de la visita y el país.", "No guardamos tu nombre, correo ni teléfono en este conteo."]],
+      ["Qué datos recibe el servidor para asistentes de IA", ["El servidor tiene dos herramientas. Las dos solo leen información.", "ask: recibe tu pregunta y busca la respuesta en las páginas públicas del sitio.", "request_diagnostic: recibe lo que necesitas y, si quieres, tu nombre, ciudad y modalidad. Con eso arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "Nuestro código no guarda tus preguntas ni tus datos.", "El servidor no pide tu conversación completa ni tu historial."]],
+      ["Con quién compartimos datos", ["Cloudflare aloja el sitio y el servidor. Cloudflare procesa las preguntas para buscar en las páginas del sitio y guarda datos técnicos de la sesión para que la conexión funcione.", "WhatsApp recibe tu mensaje solo si tú lo envías.", "No vendemos ni rentamos datos."]],
+      ["Cuánto tiempo guardamos datos", ["Los conteos de clics se borran a los 3 meses.", "Los mensajes que nos mandas por WhatsApp quedan en WhatsApp."]],
+      ["Tus opciones", ["Puedes pedir acceso, corrección o borrado de tus datos por WhatsApp.", "Puedes desconectar el servidor en tu asistente de IA cuando quieras."]],
+    ],
+    english: ["Owner: Sonia McRorey, Coach de Imagen, Guadalajara, Mexico. Contact: WhatsApp +52 33 2592 2500.", "The website has no forms that send data and no accounts. We count button clicks with page, button, visit source and country. No name, email or phone.", "The AI assistant server at mcp.coachdeimagen.com has two read only tools. ask takes your question and searches the public site pages. request_diagnostic takes your need and, if you choose, name, city and format, and returns a WhatsApp link. You decide whether to send it.", "Our code does not save your questions or details. The server never asks for your full chat or history.", "Cloudflare hosts the site and server, processes questions to search the site, and keeps technical session data. WhatsApp gets your message only if you send it. We do not sell data.", "Click counts are deleted after 3 months.", "To ask for access, correction or deletion, message us on WhatsApp. You can disconnect the server in your AI app at any time."],
+  },
+  {
+    route: TERMS_ROUTE,
+    crumb: "Términos",
+    title: "Términos de uso de Coach de Imagen Sonia McRorey",
+    heading: "Términos de uso",
+    description: "Qué hace coachdeimagen.com y su servidor para asistentes de IA, qué no hace, uso aceptable y contacto.",
+    sections: [
+      ["Qué es este servicio", ["coachdeimagen.com es el sitio de Sonia McRorey, Coach de Imagen.", "mcp.coachdeimagen.com deja que asistentes de IA lean las páginas públicas del sitio."]],
+      ["Qué hace el servidor para asistentes de IA", ["Responde preguntas con las páginas publicadas del sitio.", "Arma un enlace de WhatsApp para pedir un diagnóstico.", "No agenda citas. Sonia confirma fecha, hora y modalidad por WhatsApp.", "No cobra pagos."]],
+      ["Uso aceptable", ["Usa el servicio para conocer los servicios de Sonia o pedir un diagnóstico.", "No lo uses para enviar spam ni para saturar el servidor.", "Podemos limitar el uso para mantener el servicio estable."]],
+      ["Información", ["Las respuestas salen de las páginas públicas del sitio.", "Si algo no está claro, confirma por WhatsApp antes de decidir.", "Un asistente de IA puede resumir mal una página. La página original manda."]],
+      ["Cambios", ["Podemos cambiar el servicio o estos términos.", "La fecha de arriba muestra la última versión."]],
+      ["Contacto", ["WhatsApp +52 33 2592 2500."]],
+    ],
+    english: ["coachdeimagen.com is Sonia McRorey's site. mcp.coachdeimagen.com lets AI assistants read its public pages.", "The server answers questions from published pages and builds a WhatsApp link to request a diagnostic. It does not book or take payments. Sonia confirms date, time and format on WhatsApp.", "Use it to learn about Sonia's services or request a diagnostic. Do not spam or overload it. We may rate limit use.", "Answers come from public pages. An AI assistant can summarize a page wrong; the original page wins.", "We may change the service or these terms. Contact: WhatsApp +52 33 2592 2500."],
+  },
+];
 const CONTACT_SERVICE_OPTIONS = [
   "Imagen Profesional",
   "Presencia Ejecutiva",
@@ -2809,6 +2848,7 @@ async function generateSocialCards(pages, hubs, comparisons, generatedPages = []
       heroTitle: "Contacto privado para diagnóstico de Coach de Imagen",
       description: "Agenda un diagnóstico privado con Sonia McRorey para imagen, presencia y posicionamiento profesional en México y LATAM.",
     },
+    ...LEGAL_PAGES.map((legal) => ({ route: legal.route, title: legal.title, heroTitle: legal.heading, description: legal.description })),
   ];
   for (const page of routes) {
     const svg = socialCardSvg({
@@ -4944,7 +4984,7 @@ function footer() {
       </div>
     </section>
     <div class="section footer-legal">
-      <p>© ${BUILD_YEAR} Sonia McRorey · ${BRAND_NAME}</p>
+      <p>© ${BUILD_YEAR} Sonia McRorey · ${BRAND_NAME} · <a href="${PRIVACY_ROUTE}">Aviso de privacidad</a> · <a href="${TERMS_ROUTE}">Términos de uso</a></p>
       <p>Coaching de Imagen, Presencia y Posicionamiento Profesional en Guadalajara, México y LATAM.</p>
     </div>
   </footer>`;
@@ -5125,6 +5165,76 @@ function renderContactPage() {
   <script src="/assets/conversion-events-${CONVERSION_SCRIPT_VERSION}.js" defer></script>
 </body>
 </html>`;
+}
+
+function renderLegalPage(legal) {
+  const page = { route: legal.route, title: legal.title, heroTitle: legal.heading, description: legal.description };
+  const metaDescription = metaDescriptionForPage(page, legal.description);
+  const body = legal.sections.map(([heading, lines]) => `      <h2>${escapeHtml(heading)}</h2>\n` + lines.map((line) => `      <p>${escapeHtml(line)}</p>`).join("\n")).join("\n");
+  const english = legal.english.map((line) => `      <p>${escapeHtml(line)}</p>`).join("\n");
+  return `<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(seoTitleForPage(page))}</title>
+  <meta name="description" content="${escapeHtml(metaDescription)}" />
+  <link rel="canonical" href="${absoluteUrl(legal.route)}" />
+  <link rel="alternate" hreflang="es-MX" href="${absoluteUrl(legal.route)}" />
+  <link rel="alternate" hreflang="x-default" href="${absoluteUrl(legal.route)}" />
+  <link rel="service-desc" type="application/openapi+json" href="${SITE_URL}/openapi.json" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms.txt" title="Resumen para asistentes" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms-full.txt" title="Contexto GEO completo para asistentes" />
+  <link rel="alternate" type="text/markdown" href="${SITE_URL}${markdownRoute(legal.route)}" title="Versión Markdown para agentes" />
+  <link rel="agent" type="application/json" href="${SITE_URL}/.well-known/agent.json" />
+  ${socialMetaTags(page, metaDescription, "website")}
+  <link rel="icon" href="/assets/sonia-icon.svg" />
+  ${stylesheetLinks()}
+  ${legalPageSchema(legal)}
+</head>
+<body>
+  ${header(legal.route)}
+  <main id="contenido">
+    <nav class="breadcrumbs section" aria-label="Breadcrumbs"><a href="/">Inicio</a><span>/</span><span aria-current="page">${escapeHtml(legal.crumb)}</span></nav>
+    <article class="section legal-page">
+      <h1>${escapeHtml(legal.heading)}</h1>
+      <p>Última actualización: ${LEGAL_UPDATED}.</p>
+${body}
+      <section lang="en">
+      <h2>English summary</h2>
+${english}
+      </section>
+    </article>
+  </main>
+  ${footer()}
+  <script src="/assets/script-${SCRIPT_VERSION}.js" defer></script>
+  <script src="/assets/conversion-events-${CONVERSION_SCRIPT_VERSION}.js" defer></script>
+</body>
+</html>`;
+}
+
+function legalPageSchema(legal) {
+  const webPage = { "@context": "https://schema.org", "@type": "WebPage", name: legal.title, url: absoluteUrl(legal.route), description: legal.description, inLanguage: "es-MX" };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: legal.crumb, item: absoluteUrl(legal.route) },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(webPage)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
+  ${globalSchemaStack()}`;
+}
+
+function legalMarkdown(legal) {
+  const parts = ["# " + legal.heading, "", "Última actualización: " + LEGAL_UPDATED + ".", ""];
+  for (const [heading, lines] of legal.sections) {
+    parts.push("## " + heading, "", ...lines.map((line) => "- " + line), "");
+  }
+  parts.push("## English summary", "", ...legal.english.map((line) => "- " + line), "");
+  return parts.join("\n");
 }
 
 function breadcrumbs(page) {
@@ -11455,7 +11565,7 @@ async function main() {
   // Start from an empty dist so output depends only on source, never on earlier builds.
   await rm(DIST, { recursive: true, force: true });
   const pages = await loadPages();
-  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }].map((page) => page.route));
+  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }, ...LEGAL_PAGES].map((page) => page.route));
   const clusters = await loadClusters();
   await loadSoniaTeachingLayer();
   IMAGE_DIMENSIONS = await loadImageDimensions();
@@ -11523,6 +11633,14 @@ async function main() {
   const contactOut = routeOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactOut), { recursive: true });
   await writeFile(contactOut, finalizePageHtml(renderContactPage(), CANONICAL_PAGE_ROUTES, SITE_URL));
+  for (const legal of LEGAL_PAGES) {
+    const legalOut = routeOutputPath(legal.route);
+    await mkdir(path.dirname(legalOut), { recursive: true });
+    await writeFile(legalOut, finalizePageHtml(renderLegalPage(legal), CANONICAL_PAGE_ROUTES, SITE_URL));
+    const legalMarkdownOut = markdownOutputPath(legal.route);
+    await mkdir(path.dirname(legalMarkdownOut), { recursive: true });
+    await writeFile(legalMarkdownOut, legalMarkdown(legal));
+  }
   const contactMarkdownOut = markdownOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactMarkdownOut), { recursive: true });
   await writeFile(contactMarkdownOut, `# ${contactPage.title}
@@ -11561,7 +11679,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
   ${footer()}
   <script src="/assets/script-${SCRIPT_VERSION}.js" defer></script>
 </body></html>`, CANONICAL_PAGE_ROUTES, SITE_URL));
-  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage]));
+  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...LEGAL_PAGES]));
   await writeFile(distPath("category-sitemap.xml"), sitemap(SEMANTIC_HUBS));
   await writeFile(distPath("service-sitemap.xml"), sitemap([
     { route: "/servicios-asesoria-de-imagen-coaching" },
