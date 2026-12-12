@@ -11,7 +11,7 @@ in Spanish and English, listed in `answers-sitemap.xml`.
 
 1. Open ChatGPT on the web. Go to Settings, then Apps (or Apps & Connectors), then Advanced settings.
 2. Turn on Developer mode. On Business and Enterprise plans an admin must allow it.
-3. Choose Create app or Create connector. Name: Coach De Imagen - Sonia McRorey. URL: the server URL above. Authentication: none.
+3. Choose Create app or Create connector. Name: Coach de Imagen Sonia McRorey. URL: the server URL above. Authentication: none.
 4. Scan the tools, then create. In a new chat, pick the app from the tools menu and ask a question.
 
 Source: https://help.openai.com/en/articles/12584461 (menu names change; check the page).
