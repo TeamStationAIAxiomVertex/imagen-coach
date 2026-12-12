@@ -57,6 +57,12 @@
 /.well-known/agent-skills/index.json
   Content-Type: application/json; charset=utf-8
 
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8
+
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
+
 /.well-known/mcp/*
   Content-Type: application/json; charset=utf-8
 
