@@ -12,6 +12,42 @@ function isPageRequest(url) {
   return true;
 }
 
+// A request for a .md file. Pages has no file for a missing one: the main
+// site answers its HTML 404 page and raiz answers its HTML home page with 200.
+// Both arrive as text/markdown through _headers, so agents get HTML as markdown.
+function isMarkdownFileRequest(url) {
+  return url.pathname.toLowerCase().endsWith(".md") && !url.pathname.startsWith("/assets/");
+}
+
+function looksLikeHtml(text) {
+  return /^\s*(<!doctype html|<html[\s>])/i.test(text);
+}
+
+function markdownNotFound(request) {
+  const text = "# No encontrado\n\nEste archivo markdown no existe. Índice para agentes: /llms.txt\n";
+  return new Response(request.method === "HEAD" ? null : text, {
+    status: 404,
+    headers: {
+      "content-type": MARKDOWN_CONTENT_TYPE,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+async function serveMarkdownFile(context) {
+  const { request } = context;
+  const response = await context.next(new Request(request.url, { method: "GET", headers: request.headers }));
+  if (response.status === 304) return response;
+  if (!response.ok) return markdownNotFound(request);
+  const text = await response.text();
+  if (looksLikeHtml(text)) return markdownNotFound(request);
+  return new Response(request.method === "HEAD" ? null : text, {
+    status: response.status,
+    headers: response.headers,
+  });
+}
+
 function markdownPath(pathname) {
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   return cleanPath === "/" ? "/index.md" : `${cleanPath}.md`;
@@ -54,6 +90,10 @@ function htmlToMarkdown(html) {
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
+
+  if (["GET", "HEAD"].includes(request.method) && isMarkdownFileRequest(url)) {
+    return serveMarkdownFile(context);
+  }
 
   if (!["GET", "HEAD"].includes(request.method) || !wantsMarkdown(request) || !isPageRequest(url)) {
     return context.next();
