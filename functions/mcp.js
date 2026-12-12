@@ -278,14 +278,31 @@ export function tokens(text) {
   return fold(text).split(/\s+/).filter((t) => t.length > 1 && !STOP.has(t));
 }
 
+// Words from ontology concepts the query touches (ontology/search-concepts.json), minus the query's own words.
+export function expandTerms(index, query) {
+  const own = new Set(tokens(query));
+  const folded = ` ${fold(query).replace(/\s+/g, " ")} `;
+  const extra = new Set();
+  for (const concept of index.concepts || []) {
+    const hit = concept.terms.some((term) => {
+      const t = tokens(term);
+      return t.length > 1 ? folded.includes(` ${t.join(" ")} `) : t.length === 1 && own.has(t[0]);
+    });
+    if (hit) for (const term of concept.terms) for (const t of tokens(term)) if (!own.has(t)) extra.add(t);
+  }
+  return [...extra];
+}
+
 export function searchIndex(index, query, lang = "es", limit = 8) {
   const terms = tokens(query);
   if (!terms.length) return [];
+  const extra = expandTerms(index, query);
   const score = (fields) => {
     let s = 0;
     for (const [text, weight] of fields) {
       const hay = ` ${fold(text)} `;
       for (const t of terms) if (hay.includes(` ${t}`)) s += weight;
+      for (const t of extra) if (hay.includes(` ${t}`)) s += weight * 0.5;
     }
     return s;
   };
@@ -298,7 +315,7 @@ export function searchIndex(index, query, lang = "es", limit = 8) {
     }
   }
   for (const p of index.pages) {
-    const s = score([[p.title, 3], [p.description, 1], [p.route.replace(/[-/]/g, " "), 2]]);
+    const s = score([[p.title, 3], [p.description, 1], [p.route.replace(/[-/]/g, " "), 2], [p.keywords, 1]]);
     if (s > 0) results.push({ s, r: { type: "page", title: p.title, url: `${SITE}${p.route}` } });
   }
   results.sort((a, b) => b.s - a.s || (a.r.url < b.r.url ? -1 : 1));

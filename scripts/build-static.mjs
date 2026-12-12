@@ -5449,6 +5449,20 @@ function answersMarkdown(page) {
   }).join("\n")}`;
 }
 
+// Top body words of a built page, for MCP search. Deterministic: frequency, then alphabetical.
+const ROOT_FOR_ONTOLOGY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const KEYWORD_STOP = new Set("de la el los las un una unos unas y o u en que para por con sin del al es son se lo le les su sus tu tus te mi mis me mas muy como cuando donde este esta estos estas ese esa eso ya no si sobre entre tambien pero porque desde hasta cada todo toda todos todas hay ser estar tiene tienen puede pueden asi nos nuestro nuestra sonia mcrorey coach imagen the and of to in for with on is are you your".split(" "));
+function pageKeywords(html) {
+  const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html;
+  const text = main.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+  const counts = new Map();
+  for (const word of text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ\s]/g, " ").split(/\s+/)) {
+    if (word.length < 4 || KEYWORD_STOP.has(word) || /^\d+$/.test(word)) continue;
+    counts.set(word, (counts.get(word) || 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 80).map(([word]) => word).join(" ");
+}
+
 function mcpIndex() {
   const english = englishCards();
   const pages = [...CANONICAL_PAGE_ROUTES].sort().map((route) => {
@@ -5459,11 +5473,13 @@ function mcpIndex() {
       route,
       title: decode(html.match(/<title>([^<]*)<\/title>/)?.[1] || route),
       description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""),
+      keywords: pageKeywords(html),
     };
   });
   return {
-    schemaVersion: "2026-12-11",
+    schemaVersion: "2026-12-12",
     siteUrl: SITE_URL,
+    concepts: JSON.parse(readFileSync(path.join(ROOT_FOR_ONTOLOGY, "ontology", "search-concepts.json"), "utf8")).concepts,
     language: "es-MX",
     policy: "Búsqueda y respuestas con cita: sí. Entrenamiento de modelos: no (ai-train=no). Sonia no publica precios.",
     booking: {
