@@ -11841,6 +11841,8 @@ async function writeAgentFiles(pages, clusters) {
   await writeJson(".well-known/api-catalog", apiCatalogLinkset());
   // Official MCP Registry HTTP proof for the com.coachdeimagen/* namespace (public key only).
   await writeFile(distPath(".well-known/mcp-registry-auth"), "v=MCPv1; k=ecdsap384; p=Ayn3Wfw3zGFw/ohQVYJIEiKI69f4SuFEkETvRxzMlUkZuF7b+tGhGN9sitS06kJ0iQ==\n");
+  // OpenAI plugin directory domain verification token (public, token only, no newline).
+  await writeFile(distPath(".well-known/openai-apps-challenge"), "x-Zcm5Bg0j3jw_2BMErMD_y3FTIbEe0hBq8Kh-x56yw");
   await writeJson(".well-known/api-catalog.json", apiCatalogLinkset());
   await writeJson("content-signal.json", contentSignalAgent());
   await writeJson("entities.json", entitiesAgent());
