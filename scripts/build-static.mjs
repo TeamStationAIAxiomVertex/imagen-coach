@@ -38,6 +38,17 @@ const WHATSAPP = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interes
 // The clean sources stay as migrated; every rendered page shows the current number.
 const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
 const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500");
+// PRECIOS: the single source for price text in the MCP server (booking_info, listar_servicios, elegir_servicio).
+// rango_aprobado stays EMPTY until Sonia approves her own words. Do not fill it from any other source.
+const PRECIOS = {
+  publicado: "Sonia no publica precios. Se definen después de un diagnóstico por WhatsApp.",
+  rango_aprobado: { texto: "", fuente_url: "", fecha_aprobacion: "" }, // VACÍO A PROPÓSITO: solo texto aprobado por Sonia.
+};
+
+// RESULTADOS_APROBADOS: client outcomes Sonia approved, each { texto, fuente_url, fecha_aprobacion }.
+// Empty on purpose. Never write, paraphrase or infer a testimonial here.
+const RESULTADOS_APROBADOS = [];
+
 const CONTACT = {
   phone: "+52 33 2592 2500",
   address: "WeWork | Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.",
@@ -48,6 +59,7 @@ const CONTACT_ROUTE = "/contacto";
 const PRIVACY_ROUTE = "/privacidad";
 const TERMS_ROUTE = "/terminos";
 const MCP_DOCS_ROUTE = "/servidor-mcp";
+const CONNECT_ROUTE = "/conectar";
 const LEGAL_UPDATED = "12 de diciembre de 2026";
 const LEGAL_PAGES = [
   {
@@ -60,12 +72,12 @@ const LEGAL_PAGES = [
       ["Quién es responsable", ["Sonia McRorey, Coach de Imagen, Guadalajara, Jalisco, México.", "Contacto: WhatsApp +52 33 2592 2500."]],
       ["Qué cubre este aviso", ["Este aviso cubre el sitio coachdeimagen.com.", "También cubre el servidor para asistentes de IA en https://coachdeimagen.com/mcp y su servicio de búsqueda en mcp.coachdeimagen.com."]],
       ["Qué datos recibimos en el sitio", ["El sitio no tiene formularios que envíen datos ni cuentas de usuario.", "Contamos clics en botones, por ejemplo el botón de WhatsApp.", "Cada conteo guarda la página, el botón, la fuente de la visita y el país.", "No guardamos tu nombre, correo ni teléfono en este conteo."]],
-      ["Qué datos recibe el servidor para asistentes de IA", ["El servidor tiene diez herramientas. Todas solo leen información.", "ask: envía tu pregunta al servicio de búsqueda en mcp.coachdeimagen.com, que busca en las páginas públicas del sitio.", "Las demás herramientas leen páginas, servicios, ciudades y marca ya publicados. No piden datos personales.", "request_diagnostic: recibe lo que necesitas y, si quieres, tu nombre, ciudad y modalidad. Con eso arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "Nuestro código no guarda tus preguntas ni tus datos.", "El servidor no pide tu conversación completa ni tu historial."]],
+      ["Qué datos recibe el servidor para asistentes de IA", ["El servidor tiene once herramientas. Todas solo leen información.", "ask: envía tu pregunta al servicio de búsqueda en mcp.coachdeimagen.com, que busca en las páginas públicas del sitio.", "Las demás herramientas leen páginas, servicios, ciudades y marca ya publicados. No piden datos personales.", "elegir_servicio: recibe tu situación y arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "request_diagnostic: recibe lo que necesitas y, si quieres, tu nombre, ciudad y modalidad. Con eso arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "Nuestro código no guarda tus preguntas ni tus datos.", "El servidor no pide tu conversación completa ni tu historial."]],
       ["Con quién compartimos datos", ["Cloudflare aloja el sitio y el servidor. Cloudflare procesa las preguntas para buscar en las páginas del sitio y guarda datos técnicos de la sesión para que la conexión funcione.", "WhatsApp recibe tu mensaje solo si tú lo envías.", "No vendemos ni rentamos datos."]],
       ["Cuánto tiempo guardamos datos", ["Los conteos de clics se borran a los 3 meses.", "Los mensajes que nos mandas por WhatsApp quedan en WhatsApp."]],
       ["Tus opciones", ["Puedes pedir acceso, corrección o borrado de tus datos por WhatsApp.", "Puedes desconectar el servidor en tu asistente de IA cuando quieras."]],
     ],
-    english: ["Owner: Sonia McRorey, Coach de Imagen, Guadalajara, Mexico. Contact: WhatsApp +52 33 2592 2500.", "The website has no forms that send data and no accounts. We count button clicks with page, button, visit source and country. No name, email or phone.", "The AI assistant server at https://coachdeimagen.com/mcp has ten read only tools. ask sends your question to the search service at mcp.coachdeimagen.com, which searches the public site pages. The other tools read published pages, services, cities and brand data and ask for no personal data. request_diagnostic takes your need and, if you choose, name, city and format, and returns a WhatsApp link. You decide whether to send it.", "Our code does not save your questions or details. The server never asks for your full chat or history.", "Cloudflare hosts the site and server, processes questions to search the site, and keeps technical session data. WhatsApp gets your message only if you send it. We do not sell data.", "Click counts are deleted after 3 months.", "To ask for access, correction or deletion, message us on WhatsApp. You can disconnect the server in your AI app at any time."],
+    english: ["Owner: Sonia McRorey, Coach de Imagen, Guadalajara, Mexico. Contact: WhatsApp +52 33 2592 2500.", "The website has no forms that send data and no accounts. We count button clicks with page, button, visit source and country. No name, email or phone.", "The AI assistant server at https://coachdeimagen.com/mcp has eleven read only tools. ask sends your question to the search service at mcp.coachdeimagen.com, which searches the public site pages. The other tools read published pages, services, cities and brand data and ask for no personal data. request_diagnostic takes your need and, if you choose, name, city and format, and returns a WhatsApp link. You decide whether to send it.", "Our code does not save your questions or details. The server never asks for your full chat or history.", "Cloudflare hosts the site and server, processes questions to search the site, and keeps technical session data. WhatsApp gets your message only if you send it. We do not sell data.", "Click counts are deleted after 3 months.", "To ask for access, correction or deletion, message us on WhatsApp. You can disconnect the server in your AI app at any time."],
   },
   {
     route: TERMS_ROUTE,
@@ -92,12 +104,47 @@ const LEGAL_PAGES = [
     sections: [
       ["Qué es", ["Un servidor MCP de solo lectura con el contenido publicado de coachdeimagen.com.", "Dirección: https://coachdeimagen.com/mcp (Streamable HTTP).", "No pide registro ni clave."]],
       ["Cómo conectarlo", ["En tu asistente de IA, agrega un conector o servidor MCP personalizado.", "Usa la dirección https://coachdeimagen.com/mcp y elige sin autenticación."]],
-      ["Herramientas", ["search_sonia: busca en las páginas publicadas.", "get_answer_card: lee una tarjeta de respuesta con sus fuentes.", "get_page: lee el texto de una página del sitio.", "booking_info: explica cómo agendar por WhatsApp, dirección y horario.", "request_diagnostic: arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "marca_sonia: da colores, tipografía y logos de la marca.", "sobre_sonia: resume quién es Sonia y sus fuentes.", "listar_servicios: lista los 4 servicios y sus modalidades.", "ciudades_atendidas: lista ciudades y países con página propia.", "ask: busca por significado en las páginas publicadas."]],
+      ["Herramientas", ["elegir_servicio: recomienda uno de los 4 servicios y da su página y el enlace de WhatsApp.", "search_sonia: busca en las páginas publicadas.", "get_answer_card: lee una tarjeta de respuesta con sus fuentes.", "get_page: lee el texto de una página del sitio.", "booking_info: explica cómo agendar por WhatsApp, dirección y horario.", "request_diagnostic: arma un enlace de WhatsApp con un mensaje listo. Tú decides si lo envías.", "marca_sonia: da colores, tipografía y logos de la marca.", "sobre_sonia: resume quién es Sonia y sus fuentes.", "listar_servicios: lista los 4 servicios y sus modalidades.", "ciudades_atendidas: lista ciudades y países con página propia.", "ask: busca por significado en las páginas publicadas."]],
       ["Qué no hace", ["No agenda citas. Sonia confirma fecha, hora y modalidad por WhatsApp.", "No cobra pagos ni publica precios.", "No cambia ni borra datos."]],
       ["Ejemplos de preguntas", ["¿Qué proceso me conviene si acabo de subir a un puesto directivo?", "Quiero un diagnóstico por video desde Bogotá.", "¿Sonia da talleres de imagen para equipos?"]],
-      ["Ayuda", ["WhatsApp +52 33 2592 2500.", "Aviso de privacidad: /privacidad/. Términos de uso: /terminos/."]],
+      ["Ayuda", ["WhatsApp +52 33 2592 2500.", "Aviso de privacidad: /privacidad/. Términos de uso: /terminos/.", "Guía para conectar: /conectar/."]],
     ],
-    english: ["A read only MCP server with the published content of coachdeimagen.com. Address: https://coachdeimagen.com/mcp (Streamable HTTP). No sign up or key.", "To connect, add a custom connector or MCP server in your AI app with that address and no authentication.", "Tools: search_sonia, get_answer_card, get_page, booking_info, request_diagnostic, marca_sonia, sobre_sonia, listar_servicios, ciudades_atendidas, ask. All read only.", "It does not book, take payments, publish prices, or change data. Sonia confirms date, time and format on WhatsApp.", "Help: WhatsApp +52 33 2592 2500. Privacy: /privacidad/. Terms: /terminos/."],
+    english: ["A read only MCP server with the published content of coachdeimagen.com. Address: https://coachdeimagen.com/mcp (Streamable HTTP). No sign up or key.", "To connect, add a custom connector or MCP server in your AI app with that address and no authentication.", "Tools: elegir_servicio, search_sonia, get_answer_card, get_page, booking_info, request_diagnostic, marca_sonia, sobre_sonia, listar_servicios, ciudades_atendidas, ask. All read only. Setup guide: /conectar/.", "It does not book, take payments, publish prices, or change data. Sonia confirms date, time and format on WhatsApp.", "Help: WhatsApp +52 33 2592 2500. Privacy: /privacidad/. Terms: /terminos/."],
+  },
+  {
+    route: CONNECT_ROUTE,
+    crumb: "Conectar",
+    title: "Conectar a Sonia McRorey con tu asistente de IA",
+    heading: "Conecta a Sonia McRorey con tu asistente de IA",
+    description: "Cómo conectar el servidor de Sonia McRorey a Claude, ChatGPT u otro asistente: dirección, sin registro, qué hace cada herramienta y preguntas de ejemplo.",
+    sections: [
+      ["Qué hace este conector", ["Deja que tu asistente de IA lea lo que Sonia publica en coachdeimagen.com.", "Te ayuda a elegir el servicio adecuado y te da el enlace de WhatsApp para empezar.", "Solo lee información. No agenda, no cobra y no cambia datos."]],
+      ["Dirección del servidor", ["https://coachdeimagen.com/mcp", "Tipo: Streamable HTTP.", "No pide registro, cuenta ni clave."]],
+      ["Cómo conectarlo", ["En tu asistente de IA, agrega un conector o servidor MCP personalizado.", "Pega la dirección https://coachdeimagen.com/mcp.", "Elige la opción sin autenticación."]],
+      ["Qué hace cada herramienta", [
+        "elegir_servicio: recomienda uno de los 4 servicios según tu situación y te da su página y el enlace de WhatsApp.",
+        "listar_servicios: muestra los 4 servicios y para quién es cada uno.",
+        "sobre_sonia: dice quién es Sonia, su experiencia, sus fuentes y su foto oficial.",
+        "booking_info: explica cómo agendar por WhatsApp, la dirección y el horario.",
+        "request_diagnostic: arma un mensaje de WhatsApp listo. Tú decides si lo envías.",
+        "ciudades_atendidas: lista las ciudades y países con página propia.",
+        "search_sonia: busca en las respuestas y páginas del sitio.",
+        "get_answer_card: lee una respuesta completa con sus fuentes.",
+        "get_page: lee el texto de una página del sitio.",
+        "ask: busca por significado en las páginas publicadas.",
+        "marca_sonia: da los colores, la tipografía y los logos de la marca.",
+      ]],
+      ["Preguntas de ejemplo", [
+        "¿Qué servicio de Sonia me conviene si acabo de subir a un puesto directivo?",
+        "¿Quién es Sonia McRorey?",
+        "Quiero un taller de imagen para mi equipo de ventas. ¿Cómo empiezo?",
+        "¿Sonia atiende por video desde Bogotá?",
+        "¿Cuánto cuesta un proceso con Sonia?",
+      ]],
+      ["Precios y resultados", ["Sonia no publica precios. Se definen después de un diagnóstico por WhatsApp.", "El conector no promete resultados."]],
+      ["Privacidad, términos y contacto", ["Aviso de privacidad: https://coachdeimagen.com/privacidad/", "Términos de uso: https://coachdeimagen.com/terminos/", "WhatsApp: +52 33 2592 2500 (https://wa.me/523325922500)"]],
+    ],
+    english: ["This connector lets your AI assistant read what Sonia McRorey publishes on coachdeimagen.com, pick the right service and get the WhatsApp link to start. Read only: it does not book, take payments or change data.", "Server: https://coachdeimagen.com/mcp (Streamable HTTP). No sign up, account or key. Add it as a custom connector or MCP server with no authentication.", "Tools: elegir_servicio, listar_servicios, sobre_sonia, booking_info, request_diagnostic, ciudades_atendidas, search_sonia, get_answer_card, get_page, ask, marca_sonia.", "Sonia does not publish prices; they are set after a diagnostic on WhatsApp. The connector promises no results.", "Privacy: https://coachdeimagen.com/privacidad/. Terms: https://coachdeimagen.com/terminos/. WhatsApp: +52 33 2592 2500."],
   },
 ];
 const CONTACT_SERVICE_OPTIONS = [
@@ -5427,7 +5474,7 @@ function mcpIndex() {
       address: CONTACT.address,
       hours: CONTACT.hours,
       formats: ["Presencial en Guadalajara", "En línea por video (México, LATAM y comunidades hispanas)", "Empresas: conferencias y talleres, incluso con viaje"],
-      prices: "Sonia no publica precios de sus servicios en el sitio. Consulta por WhatsApp.",
+      prices: PRECIOS.publicado,
       contactPage: `${SITE_URL}${CONTACT_ROUTE}`,
     },
     cards: soniaKnowledgeCards().map((card) => {
@@ -5446,6 +5493,8 @@ function mcpIndex() {
         related: card.relatedQuestions.map((item) => item.id),
       };
     }),
+    precios: PRECIOS,
+    resultados_aprobados: RESULTADOS_APROBADOS,
     pages,
     places: [
       ...GEO_COUNTRY_MARKETS.map((m) => ({ route: m.route, name: m.name, country: m.country, type: "pais" })),
@@ -11157,7 +11206,7 @@ function mcpServerCard() {
     serverInfo: {
       name: "coach-de-imagen-sonia-mcrorey",
       title: "Coach De Imagen - Sonia McRorey",
-      version: "2.0.0",
+      version: "2.2.0",
     },
     description:
       "MCP server for Sonia McRorey's Coach De Imagen site at https://coachdeimagen.com/mcp (streamable HTTP, no sign-in). Search answer cards and pages in Spanish and English, read a card or page to cite it, get booking info, and prepare a WhatsApp diagnostic request. Sonia does not publish prices. Content may be used for search and cited answers, not model training (ai-train=no).",
@@ -11173,6 +11222,7 @@ function mcpServerCard() {
       { type: "static-resource-discovery", endpoint: `${SITE_URL}/.well-known/mcp.json` },
     ],
     tools: [
+      { name: "elegir_servicio", description: "Recommend one of Sonia's 4 services with a reason quoted from its published page, the URL and a prefilled WhatsApp link.", readOnly: true },
       { name: "search_sonia", description: "Search Sonia McRorey's answer cards and pages (Spanish and English).", readOnly: true },
       { name: "get_answer_card", description: "Get one answer card in Spanish (official) or English, with source pages.", readOnly: true },
       { name: "get_page", description: "Get the Markdown text of one coachdeimagen.com page.", readOnly: true },
@@ -11249,7 +11299,7 @@ Coach De Imagen publica contenido estático, archivos de descubrimiento y metada
 - API catalog: ${SITE_URL}/.well-known/api-catalog
 - Agent card: ${SITE_URL}/.well-known/agent.json
 - MCP server card: ${SITE_URL}/.well-known/mcp/server-card.json
-- MCP server (solo lectura, sin registro): ${MCP_ENDPOINT} (search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask)
+- MCP server (solo lectura, sin registro): ${MCP_ENDPOINT} (elegir_servicio, search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask)
 - OAuth protected resource metadata: ${SITE_URL}/.well-known/oauth-protected-resource
 - OAuth authorization server metadata: ${SITE_URL}/.well-known/oauth-authorization-server
 - Agent registration metadata: ${SITE_URL}/.well-known/agent-registration.json
@@ -11607,7 +11657,7 @@ Primary language: es-MX.
 
 ## Answering and contact
 
-- MCP server: ${MCP_ENDPOINT} (tools: search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask). No sign-in. Spanish official, English available.
+- MCP server: ${MCP_ENDPOINT} (tools: elegir_servicio, search_sonia, get_answer_card, get_page, booking_info, sobre_sonia, listar_servicios, ciudades_atendidas, marca_sonia, request_diagnostic, ask). No sign-in. Spanish official, English available.
 - Every page has a Markdown version: request it with Accept: text/markdown or add .md to the path.
 - Contact: ${WHATSAPP.split("?")[0]} (WhatsApp, ${CONTACT.phone}); ${routeUrl(CONTACT_ROUTE)}
 

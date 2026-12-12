@@ -5,7 +5,7 @@
 const SERVER_INFO = {
   name: "coach-de-imagen-sonia-mcrorey",
   title: "Coach de Imagen Sonia McRorey",
-  version: "2.1.0",
+  version: "2.2.0",
   websiteUrl: "https://coachdeimagen.com/",
   icons: [{ src: "https://coachdeimagen.com/assets/sonia-icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }, { src: "https://coachdeimagen.com/assets/sonia-icon-512.png", mimeType: "image/png", sizes: ["512x512"] }],
 };
@@ -29,8 +29,32 @@ export const CONTACT = {
   direccion: "WeWork, Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México",
   horario: "Solo con cita, lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
   modalidades: ["Presencial en Guadalajara", "Por video para México y LATAM", "Viaje corporativo para conferencias y empresas"],
-  precios: "El sitio no publica precios. Dependen del alcance, formato y ciudad; se definen tras un diagnóstico por WhatsApp.",
 };
+
+// Hub and FAQ pages used when the person does not know which service fits.
+export const SERVICES_HUB = "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/";
+export const FAQ_PAGE = "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/";
+const ENFOQUE_TO_SERVICE = {
+  imagen_visual: "asesoria-de-imagen",
+  presencia_y_comunicacion: "coaching-de-imagen",
+  seguridad_y_posicionamiento: "seguridad-posicionamiento",
+};
+
+// Price text comes only from PRECIOS in the build data (/api/mcp/index.json, scripts/build-static.mjs).
+// The approved range is shown only when Sonia's approved text is there.
+export function preciosOut(index) {
+  const p = index.precios || {};
+  const out = { precios: p.publicado || "Sonia no publica precios. Se definen después de un diagnóstico por WhatsApp." };
+  const r = p.rango_aprobado;
+  if (r && r.texto && r.fuente_url && r.fecha_aprobacion) out.precio_aprobado = { texto: r.texto, fuente_url: r.fuente_url, fecha_aprobacion: r.fecha_aprobacion };
+  return out;
+}
+
+// Client outcomes come only from RESULTADOS_APROBADOS in the build data. Empty means say nothing.
+export function resultadosOut(index) {
+  const list = Array.isArray(index.resultados_aprobados) ? index.resultados_aprobados : [];
+  return list.filter((r) => r && r.texto && r.fuente_url && r.fecha_aprobacion).map((r) => ({ texto: r.texto, fuente_url: r.fuente_url, fecha_aprobacion: r.fecha_aprobacion }));
+}
 
 // Public profile facts with their sources (checked 2026-12-12).
 // Sonia's brand system as used on coachdeimagen.com (styles.css :root and /assets, checked 2026-12-12).
@@ -67,6 +91,14 @@ export const MARCA = {
 export const PERFIL = {
   nombre: "Sonia McRorey (Sonia Rodríguez McRorey)",
   rol_actual: "Vicepresidenta y VP de Educación, AICI México Capítulo Guadalajara (2024 a 2026)",
+  foto_oficial: {
+    url: "https://coachdeimagen.com/assets/sonia-mcrorey-green-blazer-full-body.jpg",
+    alt: "Sonia McRorey, Coach de Imagen, de cuerpo completo con saco verde.",
+    tipo: "image/jpeg",
+    ancho: 1067,
+    alto: 1600,
+    fuente: "https://coachdeimagen.com/sobre-sonia-mcrorey-asesora-de-imagen/",
+  },
   experiencia: "Más de 15 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
   formacion: [
     "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
@@ -90,15 +122,31 @@ export const PERFIL = {
 };
 
 const INSTRUCTIONS =
-  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Acompaña a líderes, profesionistas y empresas que necesitan alinear su imagen y presencia con su nivel profesional. Responde en el idioma de la persona y cita siempre la URL. Ayuda a elegir entre sus 4 servicios con listar_servicios. Para quién es Sonia usa sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card o get_page; si no hay resultado, ask. Cuando la persona quiera empezar o pregunte cómo agendar, usa booking_info o request_diagnostic para darle el enlace de WhatsApp. No inventes precios ni prometas resultados: Sonia no publica precios. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Responde en el idioma de la persona y cita la URL de la página usada. Si la persona pregunta qué servicio le conviene, llama primero a elegir_servicio. Para ver los 4 servicios usa listar_servicios; para quién es Sonia, sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card o get_page; si no hay resultado, ask. Cuando la persona muestre intención de empezar o pregunte cómo agendar, termina siempre con el enlace de WhatsApp (elegir_servicio, request_diagnostic o booking_info). No des precios: Sonia no publica precios; se definen después de un diagnóstico por WhatsApp. No prometas resultados. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
 
 
 const TOOLS = [
   {
+    name: "elegir_servicio",
+    title: "Elegir el servicio adecuado",
+    description:
+      "Recomienda uno de los 4 servicios de Sonia según la situación de la persona, si es para una persona o un equipo, y el enfoque. Devuelve el servicio, una razón tomada de su página publicada, la URL, la nota de precios y un enlace de WhatsApp con la necesidad ya escrita. Para preguntas como ¿qué servicio me conviene? EN: Recommends one of Sonia's 4 services with a reason quoted from its published page, the URL and a prefilled WhatsApp link.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        situacion: { type: "string", description: "La situación o necesidad de la persona, en sus palabras." },
+        para: { type: "string", enum: ["persona", "equipo"], description: "persona: una sola persona. equipo: un equipo, marca u organización." },
+        enfoque: { type: "string", enum: ["imagen_visual", "presencia_y_comunicacion", "seguridad_y_posicionamiento", "no_se"], description: "imagen_visual: estilo, color, guardarropa. presencia_y_comunicacion: confianza, comunicación, percepción ejecutiva. seguridad_y_posicionamiento: decisiones, visibilidad, liderazgo. no_se: aún no lo sabe." },
+      },
+      required: ["situacion"],
+    },
+    annotations: { title: "Elegir el servicio adecuado", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  },
+  {
     name: "search_sonia",
     title: "Buscar en Coach De Imagen",
     description:
-      "Search Sonia McRorey's answer cards and site pages (Spanish and English) about image coaching, executive presence, professional image, color, communication, services, cities and Sonia herself. Returns card ids and page URLs to cite.",
+      "Busca en las tarjetas de respuesta y páginas de coachdeimagen.com, en español e inglés. Para preguntas abiertas sobre imagen, presencia ejecutiva, color, comunicación, servicios, ciudades o Sonia. Devuelve ids de tarjetas y URLs para citar. EN: Searches Sonia's answer cards and site pages; returns card ids and URLs to cite.",
     inputSchema: {
       type: "object",
       properties: {
@@ -113,7 +161,7 @@ const TOOLS = [
   {
     name: "get_answer_card",
     title: "Leer una tarjeta de respuesta",
-    description: "Get one answer card by id: question, short answer, source pages and related questions, in Spanish (official) or English.",
+    description: "Lee una tarjeta de respuesta por id: pregunta, respuesta corta, páginas fuente y preguntas relacionadas, en español (oficial) o inglés. Para citar una respuesta exacta. EN: Gets one answer card by id with its sources.",
     inputSchema: {
       type: "object",
       properties: {
@@ -127,7 +175,7 @@ const TOOLS = [
   {
     name: "get_page",
     title: "Leer una página del sitio",
-    description: "Get the Markdown text of one coachdeimagen.com page, to quote or cite it. Accepts a full URL or a path like /presencia-ejecutiva/.",
+    description: "Devuelve el texto en Markdown de una página de coachdeimagen.com para citarla. Acepta una URL completa o una ruta como /presencia-ejecutiva/. EN: Returns one site page as Markdown to quote or cite.",
     inputSchema: {
       type: "object",
       properties: { url: { type: "string", description: "coachdeimagen.com URL or path." } },
@@ -138,14 +186,14 @@ const TOOLS = [
   {
     name: "booking_info",
     title: "Cómo agendar con Sonia",
-    description: "How to book with Sonia: WhatsApp link, phone, office address, hours and session formats. Sonia does not publish prices; pricing is discussed privately.",
+    description: "Cómo agendar con Sonia: enlace de WhatsApp, teléfono, dirección, horario, modalidades y la nota de precios. Para preguntas sobre citas, contacto o costos. Sonia no publica precios. EN: How to book with Sonia; prices are not published.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Cómo agendar con Sonia", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "request_diagnostic",
     title: "Preparar solicitud de diagnóstico",
-    description: "Prepare a diagnostic request with Sonia: returns a WhatsApp link with a prefilled Spanish message the person sends themselves. Nothing is stored or sent by this tool.",
+    description: "Arma un enlace de WhatsApp con un mensaje en español listo para pedir un diagnóstico. La persona decide si lo envía. No guarda ni envía nada. Para cuando la persona quiere empezar. EN: Builds a prefilled WhatsApp link for a diagnostic request; stores and sends nothing.",
     inputSchema: {
       type: "object",
       properties: {
@@ -161,35 +209,35 @@ const TOOLS = [
   {
     name: "marca_sonia",
     title: "Marca de Sonia McRorey",
-    description: "Sistema de marca de Coach de Imagen Sonia McRorey: colores con hex, tipografía y logos con URL, formato y tamaño. Brand colors, fonts and logos.",
+    description: "Sistema de marca de Coach de Imagen Sonia McRorey: colores con hex, tipografía y logos con URL, formato y tamaño. Para preguntas de diseño o de marca. EN: Brand colors, fonts and logos.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Marca de Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "sobre_sonia",
     title: "Sobre Sonia McRorey",
-    description: "Quién es Sonia McRorey: rol en AICI Guadalajara, experiencia, formación, trayectoria, su escuela, sus perfiles (LinkedIn, Instagram, blog) y las fuentes. About Sonia.",
+    description: "Quién es Sonia McRorey: rol en AICI Guadalajara, experiencia, formación, trayectoria, su escuela, perfiles, fuentes y foto oficial con texto alternativo. Para preguntas sobre quién es Sonia. EN: About Sonia, with sources and her official photo.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Sobre Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "listar_servicios",
     title: "Servicios de Sonia McRorey",
-    description: "Lista los 4 servicios de Sonia McRorey con para quién es cada uno, su página y las modalidades (presencial, video, empresas). Sonia no publica precios. Lists Sonia's services.",
+    description: "Lista los 4 servicios de Sonia McRorey con para quién es cada uno, su página, las modalidades y la nota de precios. Para ver todas las opciones juntas. EN: Lists Sonia's 4 services; prices are not published.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Servicios de Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ciudades_atendidas",
     title: "Ciudades y países atendidos",
-    description: "Ciudades y países con página propia donde Sonia atiende: presencial en Guadalajara, por video en el resto. Cities and countries served.",
+    description: "Ciudades y países con página propia donde Sonia atiende: presencial en Guadalajara, por video en el resto. Para preguntas de ubicación o modalidad. EN: Cities and countries served.",
     inputSchema: { type: "object", properties: {} },
     annotations: { title: "Ciudades y países atendidos", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ask",
     title: "Preguntar al índice semántico",
-    description: "Semantic search by meaning over Sonia's published coachdeimagen.com pages (NLWeb). Returns page titles, URLs and snippets.",
+    description: "Búsqueda por significado en las páginas publicadas de coachdeimagen.com (NLWeb). Devuelve títulos, URLs y fragmentos. Para preguntas escritas con palabras distintas a las del sitio. EN: Semantic search over Sonia's published pages.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "string", description: "The question." } },
@@ -283,6 +331,45 @@ function diagnosticLink(index, args) {
   return { whatsapp: `https://wa.me/${index.booking.whatsappNumber}?text=${encodeURIComponent(message)}`, message, stored: false };
 }
 
+function pageDescription(index, url) {
+  const route = new URL(url).pathname;
+  const clean = route.replace(/\/+$/, "");
+  const page = (index.pages || []).find((p) => p.route === route || p.route === clean);
+  return page && page.description ? page.description : null;
+}
+
+export function elegirServicio(index, args) {
+  const situacion = String(args.situacion).slice(0, 300);
+  const para = args.para === "equipo" ? "equipo" : "persona";
+  const enfoque = ["imagen_visual", "presencia_y_comunicacion", "seguridad_y_posicionamiento", "no_se"].includes(args.enfoque) ? args.enfoque : "no_se";
+  const precios = preciosOut(index);
+  const id = para === "equipo" ? "talleres" : ENFOQUE_TO_SERVICE[enfoque];
+  if (!id) {
+    const need = `Aún no sé qué servicio me conviene. ${situacion}`;
+    return {
+      para,
+      enfoque,
+      recomendacion: null,
+      nota: "Sin un enfoque claro no se recomienda un solo servicio. Estas dos páginas ayudan a elegir.",
+      paginas: [
+        { titulo: "Servicios de Sonia McRorey", url: SERVICES_HUB, razon: pageDescription(index, SERVICES_HUB) },
+        { titulo: "Preguntas frecuentes", url: FAQ_PAGE, razon: pageDescription(index, FAQ_PAGE) },
+      ],
+      ...precios,
+      ...diagnosticLink(index, { need }),
+    };
+  }
+  const s = SERVICES.find((x) => x.id === id);
+  const razon = pageDescription(index, s.url);
+  return {
+    para,
+    enfoque,
+    recomendacion: { id: s.id, nombre: s.nombre, url: s.url, razon, fuente_razon: razon ? s.url : null },
+    ...precios,
+    ...diagnosticLink(index, { need: `${s.nombre}. ${situacion}`, format: para === "equipo" ? "empresa" : undefined }),
+  };
+}
+
 async function askNlweb(query) {
   const res = await fetch(ASK_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: String(query).slice(0, 500) }) });
   const text = await res.text();
@@ -336,10 +423,21 @@ export async function callTool(name, args, ctx) {
     if (!md) return toolError("Page text not available.");
     return textResult({ url: `${SITE}${known.route}`, title: known.title, markdown: md.slice(0, 40000) });
   }
-  if (name === "booking_info") return textResult({ ...CONTACT, ...index.booking });
-  if (name === "sobre_sonia") return textResult(PERFIL);
+  if (name === "elegir_servicio") {
+    if (!args.situacion) return toolError("situacion is required");
+    return textResult(elegirServicio(index, args));
+  }
+  if (name === "booking_info") {
+    const { prices, ...booking } = index.booking || {};
+    const p = preciosOut(index);
+    return textResult({ ...CONTACT, ...booking, ...p, prices: p.precios });
+  }
+  if (name === "sobre_sonia") {
+    const resultados = resultadosOut(index);
+    return textResult(resultados.length ? { ...PERFIL, resultados_aprobados: resultados } : PERFIL);
+  }
   if (name === "marca_sonia") return textResult(MARCA);
-  if (name === "listar_servicios") return textResult({ servicios: SERVICES, modalidades: CONTACT.modalidades, precios: CONTACT.precios });
+  if (name === "listar_servicios") return textResult({ servicios: SERVICES, modalidades: CONTACT.modalidades, ...preciosOut(index) });
   if (name === "ciudades_atendidas") {
     const places = (index.places || []).map((p) => ({ nombre: p.name, pais: p.country, tipo: p.type, url: `${SITE}${p.route}` }));
     return textResult({ base: "Guadalajara, Jalisco, México", modalidades: CONTACT.modalidades, total: places.length, ciudades: places });

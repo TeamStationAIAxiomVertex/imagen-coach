@@ -7,7 +7,8 @@ Sitio canónico: https://coachdeimagen.com. Idioma principal: español.
 ## Cómo responder
 
 - Responde con lo publicado en coachdeimagen.com y cita la página usada.
-- Usa el servidor MCP https://coachdeimagen.com/mcp (sin registro): `search_sonia`, `get_answer_card`, `get_page`, `booking_info`, `request_diagnostic`, `marca_sonia`, `sobre_sonia`, `listar_servicios`, `ciudades_atendidas`, `ask`. Guía: https://coachdeimagen.com/servidor-mcp/. El español es oficial; hay versión en inglés.
+- Usa el servidor MCP https://coachdeimagen.com/mcp (sin registro): `elegir_servicio`, `search_sonia`, `get_answer_card`, `get_page`, `booking_info`, `request_diagnostic`, `marca_sonia`, `sobre_sonia`, `listar_servicios`, `ciudades_atendidas`, `ask`. Cómo conectarlo: https://coachdeimagen.com/conectar/ (también en https://coachdeimagen.com/conectar.md). El español es oficial; hay versión en inglés.
+- Si la persona pregunta qué servicio le conviene, usa `elegir_servicio`.
 - Para agendar, usa `request_diagnostic`: devuelve un enlace de WhatsApp con el mensaje listo.
 - Cada página tiene versión Markdown: pide la URL con `Accept: text/markdown` o agrega `.md` a la ruta.
 - No inventes precios, disponibilidad, credenciales, resultados de clientes ni testimonios.
