@@ -82,6 +82,10 @@ function checks(asset) {
     { name: "conversion event bad origin", path: "/api/conversion-event", method: "POST", headers: { "content-type": "application/json", origin: "https://evil.example" }, payload: validEvent, status: 403 },
     { name: "unknown route 404", path: "/no-existe-xyz/", status: 404 },
     ...mcpChecks(),
+    { name: "real .md file is markdown", path: "/contacto.md", status: 200, type: "text/markdown", body: (text) => !/<html[\s>]|<!doctype html/i.test(text) && text.trim().length > 0 },
+    { name: "missing .md is markdown 404", path: "/no-existe-xyz.md", status: 404, type: "text/markdown", body: (text) => text.startsWith("# ") && !/<html[\s>]|<!doctype html/i.test(text) },
+    { name: "real .md revalidation not 404", path: "/contacto.md", headers: { "if-none-match": "*" }, status: [200, 304] },
+    { name: "HEAD missing .md is 404", path: "/no-existe-xyz.md", method: "HEAD", status: 404, type: "text/markdown" },
     { name: "legacy redirect", path: "/articulos/aprende-a-resaltar-tus-proporciones", status: 301, location: "/imagen-presencia/aprende-a-resaltar-tus-proporciones" },
   ];
 }
@@ -95,7 +99,8 @@ async function runCheck(base, check) {
   });
   const text = await res.text();
   const problems = [];
-  if (res.status !== check.status) problems.push(`status ${res.status} != ${check.status}`);
+  const statuses = Array.isArray(check.status) ? check.status : [check.status];
+  if (!statuses.includes(res.status)) problems.push(`status ${res.status} != ${check.status}`);
   const type = res.headers.get("content-type") || "";
   if (check.type && !type.startsWith(check.type)) problems.push(`content-type "${type}" !~ ${check.type}`);
   if (check.location && !(res.headers.get("location") || "").includes(check.location)) problems.push(`location "${res.headers.get("location")}"`);

@@ -77,7 +77,7 @@ Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_P
 
 ### Semantic backend: NLWeb Worker
 
-- Endpoint: `https://mcp.coachdeimagen.com/mcp` (streamable HTTP; `/sse` also served). One read-only tool, `ask`.
+- Endpoint: `https://mcp.coachdeimagen.com/mcp` (streamable HTTP; `/sse` also served). Two read-only tools, `ask` and `request_diagnostic`.
 - Runs as the Cloudflare Worker `coachdeimagen-sonia-authority-nlweb`, attached to `mcp.coachdeimagen.com` as a Worker custom domain. Its code is not in this repo.
 - Answers come from the Cloudflare AI Search index `coachdeimagen-sonia-authority`, which crawls `coachdeimagen.com`. The index pauses after inactivity; resume it with a sync from the dashboard or the AI Search sync API.
 - The site advertises the server in `/.well-known/mcp.json` and `/.well-known/mcp/server-card.json` (`MCP_ENDPOINT` in `scripts/build-static.mjs`).

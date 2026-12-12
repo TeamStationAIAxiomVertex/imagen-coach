@@ -120,6 +120,8 @@ const authorityRoutes = [
   "/glosario",
 ];
 const contactRoutes = ["/contacto"];
+// Legal pages are not Sonia teaching routes: no Sonia excerpt is required (AGENTS.md, legal text stays separate).
+const legalRoutes = ["/privacidad", "/terminos"];
 const answerRoutes = [
   "/respuestas",
   "/respuestas/coaching-de-imagen",
@@ -131,7 +133,7 @@ const answerRoutes = [
   "/respuestas/empresas-equipos",
   "/respuestas/mexico-latam",
 ];
-const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes, ...answerRoutes]);
+const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes, ...legalRoutes, ...answerRoutes]);
 
 const aeoCards = Array.isArray(aeoAuthorityMap.cards) ? aeoAuthorityMap.cards : [];
 if (aeoCards.length !== 72) failures.push(`AEO authority map must contain 72 cards, found ${aeoCards.length}`);
@@ -280,6 +282,10 @@ for (const route of contactRoutes) {
 }
 
 for (const route of expectedRoutes) {
+  if (legalRoutes.includes(route)) {
+    if (!existsSync(markdownPathForRoute(route))) failures.push(`Missing machine-readable Markdown output: ${route}`);
+    continue;
+  }
   const markdownPath = markdownPathForRoute(route);
   if (!existsSync(markdownPath)) {
     failures.push(`Missing machine-readable Markdown output: ${route}`);
@@ -643,7 +649,7 @@ for (const route of intentRoutes) {
 for (const route of authorityRoutes) {
   if (!sitemap.includes(`${SITE_URL}${route}`)) failures.push(`Missing authority page in sitemap: ${route}`);
 }
-for (const route of contactRoutes) {
+for (const route of [...contactRoutes, ...legalRoutes]) {
   if (!sitemap.includes(`${SITE_URL}${route}`)) failures.push(`Missing contact page in sitemap: ${route}`);
 }
 
@@ -759,6 +765,7 @@ if (existsSync("dist/agent/sonia-verbatim-route-evidence.json")) {
   const evidence = JSON.parse(await readFile("dist/agent/sonia-verbatim-route-evidence.json", "utf8"));
   const evidenceByRoute = new Map((evidence.routes || []).map((item) => [item.route, item]));
   for (const route of expectedRoutes) {
+    if (legalRoutes.includes(route)) continue;
     const item = evidenceByRoute.get(route);
     if (!item?.excerpts?.length) {
       failures.push(`Verbatim route evidence is missing excerpts for: ${route}`);
