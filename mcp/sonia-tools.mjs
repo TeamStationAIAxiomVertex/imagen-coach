@@ -22,6 +22,32 @@ export const CONTACT = {
   precios: "El sitio no publica precios. Dependen del alcance, formato y ciudad; se definen tras un diagnóstico por WhatsApp.",
 };
 
+// Public profile facts with their sources (checked 2026-12-12).
+export const PERFIL = {
+  nombre: "Sonia McRorey (Sonia Rodríguez McRorey)",
+  rol_actual: "Vicepresidenta y VP de Educación, AICI México Capítulo Guadalajara (2024 a 2026)",
+  experiencia: "Más de 14 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
+  formacion: [
+    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
+    "Especialista en Imagen Masculina y Comunicación Verbal y No Verbal, Rossy Garbbez (2014 a 2015, México)",
+  ],
+  trayectoria: "Formada en Buenos Aires; ejerció en Paraguay, Argentina, Tijuana (Baja California) y hoy en Guadalajara, con clientes en México, LATAM y Estados Unidos.",
+  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2010).",
+  perfiles: {
+    sitio: "https://coachdeimagen.com",
+    linkedin: "https://www.linkedin.com/in/smcasesoradeimagen/",
+    instagram: "https://www.instagram.com/soniamcrorey/",
+    blog: "https://soniamcrorey.com",
+    programa: "https://raiz.coachdeimagen.com/",
+  },
+  fuentes: [
+    "https://www.linkedin.com/in/smcasesoradeimagen/",
+    "https://soniamcrorey.com/2023/08/05/asesor-de-imagen-guadalajara-tijuana/",
+    "https://soniamcrorey.com/2017/07/27/sonia-mcrorey-style-studio-paraguay/",
+    "https://soniamcrorey.com/2025/01/29/reconecta-con-tu-esencia-unica/",
+  ],
+};
+
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const STOP = new Set("de la el en y a los las un una que es por para con como mi tu su se lo al del o no me te le".split(" "));
 
@@ -56,9 +82,9 @@ export function registerSoniaTools(server, z, knowledge) {
   server.tool("contacto_ubicacion_horario", "Dirección, horario, modalidades y WhatsApp de Sonia McRorey en Guadalajara. Where she works, hours and how to contact.", {},
     { title: "Contacto, ubicación y horario", ...RO }, async () => json(CONTACT));
 
-  server.tool("sobre_sonia", "Quién es Sonia McRorey, su enfoque y su método, según su sitio. About Sonia.", {},
+  server.tool("sobre_sonia", "Quién es Sonia McRorey: trayectoria, formación, rol en AICI Guadalajara, enfoque, método y sus perfiles (LinkedIn, Instagram, blog). About Sonia.", {},
     { title: "Sobre Sonia McRorey", ...RO },
-    async () => json({ ...["/sobre-sonia-mcrorey-asesora-de-imagen/", "/metodo-sonia-mcrorey/"].map((r) => byRoute.get(r)).filter(Boolean).reduce((o, p) => ({ ...o, [p.route]: { titulo: p.title, url: p.url, resumen: p.summary } }), {}), programa: knowledge.program }));
+    async () => json({ perfil: PERFIL, ...["/sobre-sonia-mcrorey-asesora-de-imagen/", "/metodo-sonia-mcrorey/"].map((r) => byRoute.get(r)).filter(Boolean).reduce((o, p) => ({ ...o, [p.route]: { titulo: p.title, url: p.url, resumen: p.summary } }), {}), programa: knowledge.program }));
 
   server.tool("buscar_contenido", "Busca en todas las páginas, artículos, respuestas y comparaciones publicadas de coachdeimagen.com. Devuelve títulos, URL y extractos para citar.",
     { consulta: z.string().min(2).max(200), tipo: z.enum(["pagina", "articulo", "respuesta", "servicio", "comparacion"]).optional(), limite: z.number().int().min(1).max(10).optional() },
