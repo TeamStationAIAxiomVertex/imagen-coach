@@ -98,7 +98,7 @@ const TOOLS = [
     name: "search_sonia",
     title: "Buscar en Coach De Imagen",
     description:
-      "Search Sonia McRorey's answer cards and site pages (Spanish and English). Use this first for any question about image coaching, executive presence, professional image, color, communication, services, cities or Sonia herself. Returns card ids and page URLs to cite.",
+      "Search Sonia McRorey's answer cards and site pages (Spanish and English) about image coaching, executive presence, professional image, color, communication, services, cities and Sonia herself. Returns card ids and page URLs to cite.",
     inputSchema: {
       type: "object",
       properties: {
@@ -108,7 +108,7 @@ const TOOLS = [
       },
       required: ["query"],
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Buscar en Coach De Imagen", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "get_answer_card",
@@ -117,12 +117,12 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        id: { type: "string", description: "Card id from search_sonia." },
+        id: { type: "string", description: "Answer card id, as returned in search results." },
         lang: { type: "string", enum: ["es", "en"], description: "Default es." },
       },
       required: ["id"],
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Leer una tarjeta de respuesta", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "get_page",
@@ -133,14 +133,14 @@ const TOOLS = [
       properties: { url: { type: "string", description: "coachdeimagen.com URL or path." } },
       required: ["url"],
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Leer una página del sitio", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "booking_info",
     title: "Cómo agendar con Sonia",
     description: "How to book with Sonia: WhatsApp link, phone, office address, hours and session formats. Sonia does not publish prices; pricing is discussed privately.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Cómo agendar con Sonia", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "request_diagnostic",
@@ -156,46 +156,46 @@ const TOOLS = [
       },
       required: ["need"],
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Preparar solicitud de diagnóstico", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "marca_sonia",
     title: "Marca de Sonia McRorey",
     description: "Sistema de marca de Coach de Imagen Sonia McRorey: colores con hex, tipografía y logos con URL, formato y tamaño. Brand colors, fonts and logos.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Marca de Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "sobre_sonia",
     title: "Sobre Sonia McRorey",
     description: "Quién es Sonia McRorey: rol en AICI Guadalajara, experiencia, formación, trayectoria, su escuela, sus perfiles (LinkedIn, Instagram, blog) y las fuentes. About Sonia.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Sobre Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "listar_servicios",
     title: "Servicios de Sonia McRorey",
     description: "Lista los 4 servicios de Sonia McRorey con para quién es cada uno, su página y las modalidades (presencial, video, empresas). Sonia no publica precios. Lists Sonia's services.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Servicios de Sonia McRorey", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ciudades_atendidas",
     title: "Ciudades y países atendidos",
     description: "Ciudades y países con página propia donde Sonia atiende: presencial en Guadalajara, por video en el resto. Cities and countries served.",
     inputSchema: { type: "object", properties: {} },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title: "Ciudades y países atendidos", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "ask",
     title: "Preguntar al índice semántico",
-    description: "Semantic search over Sonia's published pages (NLWeb). Use when search_sonia finds nothing close. Returns page titles, URLs and snippets.",
+    description: "Semantic search by meaning over Sonia's published coachdeimagen.com pages (NLWeb). Returns page titles, URLs and snippets.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "string", description: "The question." } },
       required: ["query"],
     },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    annotations: { title: "Preguntar al índice semántico", readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   },
 ];
 
