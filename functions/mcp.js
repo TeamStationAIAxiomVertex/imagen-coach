@@ -7,8 +7,53 @@ const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INDEX_PATH = "/api/mcp/index.json";
 const ASK_ENDPOINT = "https://mcp.coachdeimagen.com/ask";
 const SITE = "https://coachdeimagen.com";
+// Sonia's profile, services and contact, copied as is from feat/mcp-structured-tools mcp/sonia-tools.mjs.
+const WA = "https://wa.me/523325922500";
+
+export const SERVICES = [
+  { id: "asesoria-de-imagen", nombre: "Asesoría de Imagen Integral", para: "Ordenar estilo, color, rostro, guardarropa e identidad visual.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/" },
+  { id: "coaching-de-imagen", nombre: "Coaching de Imagen Estratégica", para: "Confianza visible, comunicación y percepción ejecutiva.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/" },
+  { id: "seguridad-posicionamiento", nombre: "Coaching de Seguridad y Posicionamiento Profesional", para: "Sostener decisiones, visibilidad, liderazgo y crecimiento profesional.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/coaching-de-abundancia/" },
+  { id: "talleres", nombre: "Imagen Empresarial y Talleres", para: "Equipos, marcas y organizaciones.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/talleres/" },
+];
+
+export const CONTACT = {
+  whatsapp: WA, telefono: "+52 33 2592 2500", canal_principal: "WhatsApp",
+  pagina_contacto: "https://coachdeimagen.com/contacto/",
+  direccion: "WeWork, Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México",
+  horario: "Solo con cita, lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
+  modalidades: ["Presencial en Guadalajara", "Por video para México y LATAM", "Viaje corporativo para conferencias y empresas"],
+  precios: "El sitio no publica precios. Dependen del alcance, formato y ciudad; se definen tras un diagnóstico por WhatsApp.",
+};
+
+// Public profile facts with their sources (checked 2026-12-12).
+export const PERFIL = {
+  nombre: "Sonia McRorey (Sonia Rodríguez McRorey)",
+  rol_actual: "Vicepresidenta y VP de Educación, AICI México Capítulo Guadalajara (2024 a 2026)",
+  experiencia: "Más de 14 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
+  formacion: [
+    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
+    "Especialista en Imagen Masculina y Comunicación Verbal y No Verbal, Rossy Garbbez (2014 a 2015, México)",
+  ],
+  trayectoria: "Formada en Buenos Aires; ejerció en Paraguay, Argentina, Tijuana (Baja California) y hoy en Guadalajara, con clientes en México, LATAM y Estados Unidos.",
+  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2010).",
+  perfiles: {
+    sitio: "https://coachdeimagen.com",
+    linkedin: "https://www.linkedin.com/in/smcasesoradeimagen/",
+    instagram: "https://www.instagram.com/soniamcrorey/",
+    blog: "https://soniamcrorey.com",
+    programa: "https://raiz.coachdeimagen.com/",
+  },
+  fuentes: [
+    "https://www.linkedin.com/in/smcasesoradeimagen/",
+    "https://soniamcrorey.com/2023/08/05/asesor-de-imagen-guadalajara-tijuana/",
+    "https://soniamcrorey.com/2017/07/27/sonia-mcrorey-style-studio-paraguay/",
+    "https://soniamcrorey.com/2025/01/29/reconecta-con-tu-esencia-unica/",
+  ],
+};
+
 const INSTRUCTIONS =
-  "Fuente oficial de Sonia McRorey (Coach De Imagen). Responde en el idioma de la persona. Usa search_sonia primero, luego get_answer_card o get_page para citar. Cita siempre la URL. No inventes precios: Sonia no publica precios. Para agendar, usa booking_info o request_diagnostic (WhatsApp). Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+  "Fuente oficial de Sonia McRorey (Coach De Imagen). Responde en el idioma de la persona. Usa search_sonia primero, luego get_answer_card o get_page para citar. Cita siempre la URL. No inventes precios: Sonia no publica precios. Para saber quién es Sonia usa sobre_sonia; servicios, listar_servicios; ciudades, ciudades_atendidas. Para agendar, usa booking_info o request_diagnostic (WhatsApp). Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
 
 const TOOLS = [
   {
@@ -73,6 +118,27 @@ const TOOLS = [
       },
       required: ["need"],
     },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "sobre_sonia",
+    title: "Sobre Sonia McRorey",
+    description: "Quién es Sonia McRorey: rol en AICI Guadalajara, experiencia, formación, trayectoria, su escuela, sus perfiles (LinkedIn, Instagram, blog) y las fuentes. About Sonia.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "listar_servicios",
+    title: "Servicios de Sonia McRorey",
+    description: "Lista los 4 servicios de Sonia McRorey con para quién es cada uno, su página y las modalidades (presencial, video, empresas). Sonia no publica precios. Lists Sonia's services.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "ciudades_atendidas",
+    title: "Ciudades y países atendidos",
+    description: "Ciudades y países con página propia donde Sonia atiende: presencial en Guadalajara, por video en el resto. Cities and countries served.",
+    inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
@@ -225,7 +291,13 @@ export async function callTool(name, args, ctx) {
     if (!md) return toolError("Page text not available.");
     return textResult({ url: `${SITE}${known.route}`, title: known.title, markdown: md.slice(0, 40000) });
   }
-  if (name === "booking_info") return textResult(index.booking);
+  if (name === "booking_info") return textResult({ ...CONTACT, ...index.booking });
+  if (name === "sobre_sonia") return textResult(PERFIL);
+  if (name === "listar_servicios") return textResult({ servicios: SERVICES, modalidades: CONTACT.modalidades, precios: CONTACT.precios });
+  if (name === "ciudades_atendidas") {
+    const places = (index.places || []).map((p) => ({ nombre: p.name, pais: p.country, tipo: p.type, url: `${SITE}${p.route}` }));
+    return textResult({ base: "Guadalajara, Jalisco, México", modalidades: CONTACT.modalidades, total: places.length, ciudades: places });
+  }
   if (name === "request_diagnostic") {
     if (!args.need) return toolError("need is required");
     return textResult(diagnosticLink(index, args));
