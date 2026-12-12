@@ -47,6 +47,31 @@ const validEvent = {
   ctaLabel: "Agendar",
 };
 
+const MCP_HEADERS = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+const rpc = (id, method, params) => ({ jsonrpc: "2.0", id, method, params });
+const toolData = (text) => JSON.parse(text).result.structuredContent;
+
+function mcpChecks() {
+  const call = (name, args) => rpc(9, "tools/call", { name, arguments: args });
+  return [
+    { name: "mcp initialize", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: rpc(1, "initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "smoke", version: "1" } }), status: 200, type: "application/json", body: (text) => JSON.parse(text).result.serverInfo.name === "coach-de-imagen-sonia-mcrorey" },
+    { name: "mcp initialized notification", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: { jsonrpc: "2.0", method: "notifications/initialized" }, status: 202 },
+    { name: "mcp tools/list", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: rpc(2, "tools/list"), status: 200, body: (text) => ["search_sonia", "get_answer_card", "get_page", "booking_info", "sobre_sonia", "listar_servicios", "ciudades_atendidas", "request_diagnostic", "ask"].every((name) => JSON.parse(text).result.tools.some((tool) => tool.name === name && tool.annotations?.readOnlyHint === true)) },
+    { name: "mcp search_sonia", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("search_sonia", { query: "presencia ejecutiva" }), status: 200, body: (text) => toolData(text).results.length > 0 },
+    { name: "mcp get_answer_card en", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("get_answer_card", { id: "que-es-coaching-de-imagen", lang: "en" }), status: 200, body: (text) => toolData(text).language === "en" && toolData(text).url.includes("/respuestas/") },
+    { name: "mcp get_page", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("get_page", { url: "https://coachdeimagen.com/presencia-ejecutiva/" }), status: 200, body: (text) => toolData(text).markdown.startsWith("#") },
+    { name: "mcp get_page other host", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("get_page", { url: "https://example.com/" }), status: 200, body: (text) => JSON.parse(text).result.isError === true },
+    { name: "mcp booking_info", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("booking_info", {}), status: 200, body: (text) => toolData(text).whatsappNumber === "523325922500" && /no publica precios/.test(toolData(text).prices) },
+    { name: "mcp booking_info has CONTACT", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("booking_info", {}), status: 200, body: (text) => toolData(text).telefono === "+52 33 2592 2500" && /WeWork/.test(toolData(text).direccion) && toolData(text).modalidades.length === 3 && /no publica precios/.test(toolData(text).precios) },
+    { name: "mcp sobre_sonia", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("sobre_sonia", {}), status: 200, body: (text) => /AICI/.test(toolData(text).rol_actual) && toolData(text).formacion.length === 2 && toolData(text).perfiles.linkedin.includes("smcasesoradeimagen") && toolData(text).fuentes.length > 0 },
+    { name: "mcp listar_servicios", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("listar_servicios", {}), status: 200, body: (text) => toolData(text).servicios.length === 4 && toolData(text).servicios.every((s) => s.para && s.url.startsWith("https://coachdeimagen.com/")) && toolData(text).modalidades.length === 3 && !/\$\s?\d|MXN|USD/.test(text) },
+    { name: "mcp ciudades_atendidas", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("ciudades_atendidas", {}), status: 200, body: (text) => toolData(text).ciudades.some((c) => c.url === "https://coachdeimagen.com/guadalajara") && toolData(text).ciudades.length >= 10 },
+    { name: "mcp request_diagnostic", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: call("request_diagnostic", { need: "presencia ejecutiva" }), status: 200, body: (text) => toolData(text).whatsapp.startsWith("https://wa.me/523325922500?text=") },
+    { name: "mcp unknown method", path: "/mcp", method: "POST", headers: MCP_HEADERS, payload: rpc(3, "nope"), status: 200, body: (text) => JSON.parse(text).error.code === -32601 },
+    { name: "mcp no SSE stream", path: "/mcp", headers: { accept: "text/event-stream" }, status: 405 },
+  ];
+}
+
 function checks(asset) {
   return [
     { name: "html home", path: "/", status: 200, type: "text/html" },
@@ -60,6 +85,7 @@ function checks(asset) {
     { name: "conversion event accepted", path: "/api/conversion-event", method: "POST", headers: { "content-type": "application/json", origin: "https://coachdeimagen.com" }, payload: validEvent, status: 202, body: (text) => JSON.parse(text).accepted === true },
     { name: "conversion event bad origin", path: "/api/conversion-event", method: "POST", headers: { "content-type": "application/json", origin: "https://evil.example" }, payload: validEvent, status: 403 },
     { name: "unknown route 404", path: "/no-existe-xyz/", status: 404 },
+    ...mcpChecks(),
     { name: "real .md file is markdown", path: "/contacto.md", status: 200, type: "text/markdown", body: (text) => !/<html[\s>]|<!doctype html/i.test(text) && text.trim().length > 0 },
     { name: "missing .md is markdown 404", path: "/no-existe-xyz.md", status: 404, type: "text/markdown", body: (text) => text.startsWith("# ") && !/<html[\s>]|<!doctype html/i.test(text) },
     { name: "real .md revalidation not 404", path: "/contacto.md", headers: { "if-none-match": "*" }, status: [200, 304] },

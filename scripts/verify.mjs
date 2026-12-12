@@ -88,7 +88,7 @@ step("only the current phone number", () => {
 });
 step("agent guide complete", () => {
   // llms.txt and llms-full.txt must point agents to the MCP server and the current WhatsApp.
-  const required = ["https://mcp.coachdeimagen.com/mcp", "wa.me/523325922500"];
+  const required = ["https://coachdeimagen.com/mcp", "wa.me/523325922500"];
   for (const file of ["llms.txt", "llms-full.txt"]) {
     const text = readFileSync(path.join(ROOT, "dist", file), "utf8");
     const missing = required.filter((needle) => !text.includes(needle));
@@ -104,7 +104,7 @@ step("llms hub and spokes", () => {
   const hub = readFileSync(path.join(dist, "llms.txt"), "utf8");
   if (Buffer.byteLength(hub) > 6 * 1024) throw new Error("llms.txt hub is over 6 KB");
   const spokes = readdirSync(path.join(dist, "llms")).filter((file) => file.endsWith(".txt")).sort();
-  if (spokes.length !== 7) throw new Error(`expected 7 spokes, found ${spokes.length}`);
+  if (spokes.length !== 8) throw new Error(`expected 8 spokes, found ${spokes.length}`);
   const routeOf = (url) => url.replace(site, "").replace(/\/index\.md$/, "/").replace(/\.md$/, "").replace(/(.)\/$/, "$1");
   const links = (text) => [...text.matchAll(/\((https:\/\/coachdeimagen\.com\/[^)\s]*)\)/g)].map((match) => match[1]);
   const seen = new Map();

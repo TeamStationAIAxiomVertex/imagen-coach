@@ -120,7 +120,20 @@ const authorityRoutes = [
   "/glosario",
 ];
 const contactRoutes = ["/contacto"];
-const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes]);
+// Legal pages are not Sonia teaching routes: no Sonia excerpt is required (AGENTS.md, legal text stays separate).
+const legalRoutes = ["/privacidad", "/terminos"];
+const answerRoutes = [
+  "/respuestas",
+  "/respuestas/coaching-de-imagen",
+  "/respuestas/presencia-ejecutiva",
+  "/respuestas/imagen-color-guardarropa",
+  "/respuestas/seguridad-identidad",
+  "/respuestas/mujeres-profesionales",
+  "/respuestas/empresarias-marca-personal",
+  "/respuestas/empresas-equipos",
+  "/respuestas/mexico-latam",
+];
+const expectedRoutes = new Set([...routeSet, ...semanticHubRoutes, ...comparisonRoutes, ...geoRoutes, ...intentRoutes, ...authorityRoutes, ...contactRoutes, ...legalRoutes, ...answerRoutes]);
 
 const aeoCards = Array.isArray(aeoAuthorityMap.cards) ? aeoAuthorityMap.cards : [];
 if (aeoCards.length !== 72) failures.push(`AEO authority map must contain 72 cards, found ${aeoCards.length}`);
@@ -269,6 +282,10 @@ for (const route of contactRoutes) {
 }
 
 for (const route of expectedRoutes) {
+  if (legalRoutes.includes(route)) {
+    if (!existsSync(markdownPathForRoute(route))) failures.push(`Missing machine-readable Markdown output: ${route}`);
+    continue;
+  }
   const markdownPath = markdownPathForRoute(route);
   if (!existsSync(markdownPath)) {
     failures.push(`Missing machine-readable Markdown output: ${route}`);
@@ -371,6 +388,7 @@ async function walkHtml(directory) {
   return files;
 }
 
+const isCardRoute = (route) => /^\/respuestas\/[a-z0-9-]+\/[a-z0-9-]+$/.test(route) || /^\/en\/answers\/[a-z0-9-]+$/.test(route);
 const htmlFiles = (await walkHtml("dist")).filter((file) => file !== path.join("dist", "404.html"));
 const notFoundFile = "dist/404.html";
 if (!existsSync(notFoundFile)) failures.push("Missing top-level 404.html; hosting may return the homepage for unknown paths");
@@ -383,8 +401,29 @@ const renderedRoutes = new Set(htmlFiles.map((file) => (file === path.join("dist
 for (const route of expectedRoutes) {
   if (!renderedRoutes.has(route)) failures.push(`Expected route did not render HTML: ${route}`);
 }
+// Per-card answer pages (scripts/answer-cards.mjs) have their own contract below.
+const isCardRoute2 = isCardRoute;
 for (const route of renderedRoutes) {
+  if (isCardRoute2(route)) continue;
   if (!expectedRoutes.has(route)) failures.push(`Unexpected rendered route missing from route registry: ${route}`);
+}
+{
+  const cardRoutes = [...renderedRoutes].filter(isCardRoute2);
+  const answersSitemap = existsSync("dist/answers-sitemap.xml") ? await readFile("dist/answers-sitemap.xml", "utf8") : "";
+  if (cardRoutes.length < 1000) failures.push(`Expected 1000+ answer card pages, found ${cardRoutes.length}`);
+  for (const route of cardRoutes) {
+    const html = await readFile(path.join("dist", route, "index.html"), "utf8");
+    const url = `https://coachdeimagen.com${route}/`;
+    const isEn = route.startsWith("/en/");
+    if (!html.includes(`<link rel="canonical" href="${url}" />`)) failures.push(`Card page canonical wrong: ${route}`);
+    if (!html.includes('hreflang="es-MX"') || !html.includes('hreflang="x-default"')) failures.push(`Card page hreflang missing: ${route}`);
+    if (!html.includes(`<html lang="${isEn ? "en" : "es-MX"}">`)) failures.push(`Card page lang wrong: ${route}`);
+    if (!/"@type":"FAQPage"/.test(html)) failures.push(`Card page FAQPage JSON-LD missing: ${route}`);
+    if (!/<h1>[^<]+<\/h1>/.test(html) || !/<title>[^<]+<\/title>/.test(html)) failures.push(`Card page title or h1 missing: ${route}`);
+    if (!html.includes("wa.me/523325922500")) failures.push(`Card page WhatsApp missing: ${route}`);
+    if (!answersSitemap.includes(`<loc>${url}</loc>`)) failures.push(`Card page not in answers-sitemap.xml: ${route}`);
+    if (!existsSync(path.join("dist", `${route}.md`))) failures.push(`Card page Markdown missing: ${route}`);
+  }
 }
 
 for (const file of htmlFiles) {
@@ -573,8 +612,14 @@ for (const file of htmlFiles) {
   ]) {
     if (!html.includes(socialTag)) failures.push(`Missing social metadata in ${file}: ${socialTag}`);
   }
-  if (!html.includes(`content="${expectedSocialImage}"`)) failures.push(`Social image URL mismatch in ${file}: expected ${expectedSocialImage}`);
-  if (!existsSync(socialImagePath)) failures.push(`Missing generated social card for ${route}: ${socialImagePath}`);
+  // Per-card answer pages share their topic page's social image instead of one PNG each.
+  if (isCardRoute(route)) {
+    const shared = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] || "";
+    if (!shared.startsWith(`${SITE_URL}/assets/social/respuestas-`) || !existsSync(path.join("dist", shared.replace(SITE_URL, "")))) failures.push(`Card page social image missing in ${file}: ${shared}`);
+  } else {
+    if (!html.includes(`content="${expectedSocialImage}"`)) failures.push(`Social image URL mismatch in ${file}: expected ${expectedSocialImage}`);
+    if (!existsSync(socialImagePath)) failures.push(`Missing generated social card for ${route}: ${socialImagePath}`);
+  }
   renderedCorpus += ` ${html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")}`;
 }
 
@@ -604,7 +649,7 @@ for (const route of intentRoutes) {
 for (const route of authorityRoutes) {
   if (!sitemap.includes(`${SITE_URL}${route}`)) failures.push(`Missing authority page in sitemap: ${route}`);
 }
-for (const route of contactRoutes) {
+for (const route of [...contactRoutes, ...legalRoutes]) {
   if (!sitemap.includes(`${SITE_URL}${route}`)) failures.push(`Missing contact page in sitemap: ${route}`);
 }
 
@@ -720,6 +765,7 @@ if (existsSync("dist/agent/sonia-verbatim-route-evidence.json")) {
   const evidence = JSON.parse(await readFile("dist/agent/sonia-verbatim-route-evidence.json", "utf8"));
   const evidenceByRoute = new Map((evidence.routes || []).map((item) => [item.route, item]));
   for (const route of expectedRoutes) {
+    if (legalRoutes.includes(route)) continue;
     const item = evidenceByRoute.get(route);
     if (!item?.excerpts?.length) {
       failures.push(`Verbatim route evidence is missing excerpts for: ${route}`);
