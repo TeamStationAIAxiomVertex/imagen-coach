@@ -339,7 +339,7 @@ function pageDescription(index, url) {
 }
 
 export function elegirServicio(index, args) {
-  const situacion = String(args.situacion).slice(0, 300);
+  const situacion = String(args.situacion).slice(0, 300).replace(/[\s.]+$/, "");
   const para = args.para === "equipo" ? "equipo" : "persona";
   const enfoque = ["imagen_visual", "presencia_y_comunicacion", "seguridad_y_posicionamiento", "no_se"].includes(args.enfoque) ? args.enfoque : "no_se";
   const precios = preciosOut(index);
