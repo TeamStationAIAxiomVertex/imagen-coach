@@ -5463,6 +5463,61 @@ function pageKeywords(html) {
   return [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 80).map(([word]) => word).join(" ");
 }
 
+// Sonia's post archive (soniamcrorey.com, 2011 onward) for MCP search, with governance classes.
+// Class C (payment or bank data) and Class D (off-category spiritual framing) stay out of the MCP;
+// they are listed in /api/mcp/archive-review.json for Sonia's review. Short posts stay out too.
+const CLASS_C = /\bclabe\b|cuenta bancaria|datos (para|de) (la )?transferencia|numero de cuenta/;
+const CLASS_D_STRONG = /abundancia|chakra|manifest|ley de atraccion|vibra/g;
+function decodeEntities(text) {
+  return String(text || "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+// Old contact numbers in archived posts are stale (Class C): replace any phone-like number.
+function redactPhones(text) {
+  return String(text || "").replace(/(tel[eé]fono|tel|cel|whatsapp)\.?:?\s*\+?\(?\d[\d\s().-]{4,}\d/gi, "$1: [teléfono antiguo omitido]").replace(/\+?\(?\d[\d\s().-]{6,}\d/g, (m) => {
+    const digits = m.replace(/\D/g, "").length;
+    if (digits < 8 || digits > 14 || /^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/.test(m.trim())) return m;
+    return "[teléfono antiguo omitido]";
+  });
+}
+function foldText(text) {
+  return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function mcpConcepts() {
+  return JSON.parse(readFileSync(path.join(ROOT_FOR_ONTOLOGY, "ontology", "search-concepts.json"), "utf8")).concepts;
+}
+function conceptsFor(text, concepts) {
+  const hay = ` ${foldText(text).replace(/[^a-z0-9ñ\s]/g, " ").replace(/\s+/g, " ")} `;
+  return concepts.filter((c) => c.terms.some((t) => hay.includes(` ${foldText(t)} `))).map((c) => c.id);
+}
+function mcpArchive() {
+  const posts = JSON.parse(readFileSync(path.join(ROOT_FOR_ONTOLOGY, "content", "blog", "soniamcrorey-blog.json"), "utf8")).posts;
+  const concepts = mcpConcepts();
+  const kept = [];
+  const excluded = [];
+  for (const post of [...posts].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id))) {
+    const text = String(post.contentText || "").trim();
+    const folded = foldText(`${post.title} ${text}`);
+    const strong = (folded.match(CLASS_D_STRONG) || []).length;
+    let reason = null;
+    if (text.length < 200) reason = "too_short";
+    else if (CLASS_C.test(folded)) reason = "class_c_payment_data";
+    else if (/abundancia|chakra|manifest|vibra/.test(foldText(post.title)) || strong >= 3) reason = "class_d_off_category";
+    const id = `p${post.id}`;
+    if (reason) { excluded.push({ id, title: decodeEntities(post.title), date: post.date.slice(0, 10), url: post.sourceUrl, reason }); continue; }
+    kept.push({
+      id,
+      title: decodeEntities(post.title),
+      date: post.date.slice(0, 10),
+      url: post.sourceUrl,
+      excerpt: redactPhones(decodeEntities(post.excerpt || text)).replace(/\s+/g, " ").trim().slice(0, 280),
+      keywords: pageKeywords(`<main>${post.contentHtml || text}</main>`).split(" ").slice(0, 40).join(" "),
+      concepts: conceptsFor(`${post.title} ${text}`, concepts),
+      text: redactPhones(decodeEntities(text)),
+    });
+  }
+  return { kept, excluded };
+}
+
 function mcpIndex() {
   const english = englishCards();
   const pages = [...CANONICAL_PAGE_ROUTES].sort().map((route) => {
@@ -5479,7 +5534,9 @@ function mcpIndex() {
   return {
     schemaVersion: "2026-12-12",
     siteUrl: SITE_URL,
-    concepts: JSON.parse(readFileSync(path.join(ROOT_FOR_ONTOLOGY, "ontology", "search-concepts.json"), "utf8")).concepts,
+    concepts: mcpConcepts(),
+    situations: JSON.parse(readFileSync(path.join(ROOT_FOR_ONTOLOGY, "ontology", "client-decision-map.json"), "utf8")).situations,
+    posts: mcpArchive().kept.map(({ text, ...post }) => post),
     language: "es-MX",
     policy: "Búsqueda y respuestas con cita: sí. Entrenamiento de modelos: no (ai-train=no). Sonia no publica precios.",
     booking: {
@@ -12089,6 +12146,9 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
 </body></html>`, CANONICAL_PAGE_ROUTES, SITE_URL));
   await mkdir(distPath("api/mcp"), { recursive: true });
   await writeJson("api/mcp/index.json", mcpIndex());
+  const archive = mcpArchive();
+  await writeJson("api/mcp/posts.json", { source: "soniamcrorey.com", posts: Object.fromEntries(archive.kept.map((post) => [post.id, { title: post.title, date: post.date, url: post.url, text: post.text }])) });
+  await writeJson("api/mcp/archive-review.json", { note: "Posts kept out of the MCP server pending Sonia's review.", excluded: archive.excluded });
   await writeJson(".well-known/ai-catalog.json", aiCatalog());
   await writeJson("agent/press.json", pressCitations());
   await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...LEGAL_PAGES, ...answerPages()]));
