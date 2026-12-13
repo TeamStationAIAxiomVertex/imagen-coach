@@ -142,6 +142,7 @@ const LEGAL_PAGES = [
         "¿Cuánto cuesta un proceso con Sonia?",
       ]],
       ["Precios y resultados", ["Sonia no publica precios. Se definen después de un diagnóstico por WhatsApp.", "El conector no promete resultados."]],
+      ["Directorios donde aparece", ["Registro oficial de servidores MCP: https://registry.modelcontextprotocol.io/v0/servers?search=com.coachdeimagen/sonia", "Glama: https://glama.ai/mcp/connectors/com.coachdeimagen/sonia"]],
       ["Privacidad, términos y contacto", ["Aviso de privacidad: https://coachdeimagen.com/privacidad/", "Términos de uso: https://coachdeimagen.com/terminos/", "WhatsApp: +52 33 2592 2500 (https://wa.me/523325922500)"]],
     ],
     english: ["This connector lets your AI assistant read what Sonia McRorey publishes on coachdeimagen.com, pick the right service and get the WhatsApp link to start. Read only: it does not book, take payments or change data.", "Server: https://coachdeimagen.com/mcp (Streamable HTTP). No sign up, account or key. Add it as a custom connector or MCP server with no authentication.", "Tools: elegir_servicio, listar_servicios, sobre_sonia, booking_info, request_diagnostic, ciudades_atendidas, search_sonia, get_answer_card, get_page, ask, marca_sonia.", "Sonia does not publish prices; they are set after a diagnostic on WhatsApp. The connector promises no results.", "Privacy: https://coachdeimagen.com/privacidad/. Terms: https://coachdeimagen.com/terminos/. WhatsApp: +52 33 2592 2500."],
@@ -5537,10 +5538,15 @@ function aiCatalog() {
   };
 }
 
+// Plain https URLs in legal and setup page lines become links. Trailing punctuation stays outside the link.
+function linkifyLegalLine(line) {
+  return escapeHtml(line).replace(/https:\/\/[^\s<()]+[^\s<().,]/g, (url) => `<a href="${url}">${url}</a>`);
+}
+
 function renderLegalPage(legal) {
   const page = { route: legal.route, title: legal.title, heroTitle: legal.heading, description: legal.description };
   const metaDescription = metaDescriptionForPage(page, legal.description);
-  const body = legal.sections.map(([heading, lines]) => `      <h2>${escapeHtml(heading)}</h2>\n` + lines.map((line) => `      <p>${escapeHtml(line)}</p>`).join("\n")).join("\n");
+  const body = legal.sections.map(([heading, lines]) => `      <h2>${escapeHtml(heading)}</h2>\n` + lines.map((line) => `      <p>${linkifyLegalLine(line)}</p>`).join("\n")).join("\n");
   const english = legal.english.map((line) => `      <p>${escapeHtml(line)}</p>`).join("\n");
   return `<!doctype html>
 <html lang="es-MX">
