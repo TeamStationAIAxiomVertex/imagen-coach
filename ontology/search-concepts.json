@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "2026-12-12",
+  "purpose": "Query expansion for the MCP search tools. Each concept groups words a person may use (es and en) for the same idea, so a question finds pages and answer cards written with different words. Terms only; no claims or answers live here.",
+  "concepts": [
+    { "id": "festejos", "terms": ["fiesta", "fiestas", "festejo", "festejos", "celebracion", "celebraciones", "posada", "posadas", "navidad", "navideño", "navidena", "fin de año", "año nuevo", "evento social", "reunion", "boda", "cena", "party", "christmas", "holiday", "holidays", "celebration", "wedding", "dinner"] },
+    { "id": "vestir", "terms": ["vestir", "vestirte", "vestirme", "ponerme", "ponerte", "ropa", "outfit", "look", "atuendo", "prenda", "prendas", "vestimenta", "guardarropa", "closet", "wear", "dress", "clothes", "clothing", "wardrobe", "attire"] },
+    { "id": "color", "terms": ["color", "colores", "colorimetria", "tono", "tonos", "rojo", "paleta", "subtono", "piel", "colour", "colors", "skin tone", "undertone", "red", "palette"] },
+    { "id": "codigo_vestimenta", "terms": ["codigo de vestimenta", "dress code", "formal", "formalidad", "etiqueta", "casual", "business casual", "coctel", "cocktail", "black tie"] },
+    { "id": "proporciones", "terms": ["proporciones", "silueta", "cuerpo", "figura", "caderas", "hombros", "cortes", "corte", "body shape", "proportions", "silhouette", "fit"] },
+    { "id": "presencia_ejecutiva", "terms": ["presencia ejecutiva", "presencia", "liderazgo", "lider", "directivo", "ejecutivo", "ceo", "autoridad", "executive presence", "leadership", "executive", "authority"] },
+    { "id": "comunicacion", "terms": ["comunicacion", "hablar en publico", "voz", "lenguaje corporal", "postura", "conferencia", "presentacion", "communication", "public speaking", "body language", "presentation"] },
+    { "id": "seguridad", "terms": ["seguridad", "confianza", "autoestima", "inseguridad", "nervios", "confidence", "self esteem", "insecure"] },
+    { "id": "entrevista", "terms": ["entrevista", "entrevista de trabajo", "empleo", "trabajo nuevo", "interview", "job interview", "new job"] },
+    { "id": "marca_personal", "terms": ["marca personal", "posicionamiento", "visibilidad", "linkedin", "redes sociales", "personal brand", "positioning", "visibility"] },
+    { "id": "empresas", "terms": ["empresa", "empresas", "equipo", "equipos", "taller", "talleres", "capacitacion", "corporativo", "company", "team", "workshop", "training", "corporate"] },
+    { "id": "agendar", "terms": ["agendar", "cita", "reservar", "contacto", "whatsapp", "precio", "precios", "costo", "cuanto cuesta", "book", "booking", "appointment", "price", "cost"] }
+  ]
+}
