@@ -11859,6 +11859,8 @@ async function writeAgentFiles(pages, clusters) {
   await writeFile(distPath(".well-known/mcp-registry-auth"), "v=MCPv1; k=ecdsap384; p=Ayn3Wfw3zGFw/ohQVYJIEiKI69f4SuFEkETvRxzMlUkZuF7b+tGhGN9sitS06kJ0iQ==\n");
   // OpenAI plugin directory domain verification token (public, token only, no newline).
   await writeFile(distPath(".well-known/openai-apps-challenge"), "x-Zcm5Bg0j3jw_2BMErMD_y3FTIbEe0hBq8Kh-x56yw");
+  // Glama MCP directory ownership claim (public token, must stay published).
+  await writeFile(distPath(".well-known/glama.json"), "{\n  \"$schema\": \"https://glama.ai/mcp/schemas/connector.json\",\n  \"claim\": \"glama_claim_fSFoTqLGQRlsHxjmnJ4i3wmhLQXcrksj\"\n}\n");
   await writeJson(".well-known/api-catalog.json", apiCatalogLinkset());
   await writeJson("content-signal.json", contentSignalAgent());
   await writeJson("entities.json", entitiesAgent());
