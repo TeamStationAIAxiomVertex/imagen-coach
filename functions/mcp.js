@@ -335,6 +335,10 @@ export function searchIndex(index, query, lang = "es", limit = 8) {
     const s = score([[p.title, 3], [p.description, 1], [p.route.replace(/[-/]/g, " "), 2], [p.keywords, 1]]);
     if (s > 0) results.push({ s, r: { type: "page", title: p.title, url: `${SITE}${p.route}` } });
   }
+  for (const d of index.llms || []) {
+    const s = score([[d.title, 2], [d.description, 1], [d.keywords, 1]]) * 0.7;
+    if (s > 0) results.push({ s, r: { type: "llms", title: d.title, url: `${SITE}${d.route}` } });
+  }
   for (const p of index.posts || []) {
     const s = score([[p.title, 3], [p.excerpt, 1], [p.keywords, 1]]) * 0.8;
     if (s > 0) results.push({ s, r: { type: "publicacion", id: p.id, title: p.title, date: p.date, excerpt: p.excerpt, url: p.url } });
@@ -495,6 +499,12 @@ export async function callTool(name, args, ctx) {
       return toolError("Invalid url");
     }
     const clean = path.replace(/\/+$/, "") || "/";
+    const llmsDoc = (index.llms || []).find((d) => d.route === clean);
+    if (llmsDoc) {
+      const txt = await ctx.fetchAsset(clean);
+      if (!txt) return toolError("Page text not available.");
+      return textResult({ url: `${SITE}${clean}`, title: llmsDoc.title, markdown: txt.slice(0, 40000) });
+    }
     const route = clean === "/" ? "/" : `${clean}/`;
     const known = index.pages.find((p) => p.route === route || p.route === clean);
     if (!known) return toolError(`Unknown page ${path}. Use search_sonia to find pages.`);
