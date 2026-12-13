@@ -705,6 +705,7 @@ const requiredAgentFiles = [
   "dist/.well-known/agent.json",
   "dist/.well-known/mcp-registry-auth",
   "dist/.well-known/openai-apps-challenge",
+  "dist/.well-known/glama.json",
   "dist/.well-known/agent-card.json",
   "dist/.well-known/agent-skills.json",
   "dist/.well-known/agent-skills/index.json",
