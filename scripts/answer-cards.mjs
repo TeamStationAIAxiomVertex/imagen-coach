@@ -212,3 +212,26 @@ export function answersSitemap(siteUrl, entries) {
     })
     .join("\n")}\n</urlset>\n`;
 }
+
+// Plain-text source of every card, Spanish first, English below when current.
+export function cardsText(siteUrl, cards, english, layers) {
+  const out = [
+    "# Respuestas de Sonia McRorey (Coach De Imagen)",
+    "",
+    "Fuente para asistentes de IA. El español es oficial; el inglés es una traducción.",
+    `Sitio: ${siteUrl}/ · WhatsApp: https://wa.me/523325922500 · MCP: ${siteUrl}/mcp`,
+    "",
+  ];
+  for (const layer of layers) {
+    const group = cards.filter((card) => card.layerId === layer.id);
+    if (!group.length) continue;
+    out.push(`## ${layer.label} / ${LAYER_EN[layer.id] || layer.label}`, "");
+    for (const card of group) {
+      const en = englishFor(card, english);
+      out.push(`### ${card.question}`, card.answer);
+      if (en) out.push(`EN: ${en.question}`, en.answer);
+      out.push(`Fuente: ${card.relatedRoutes?.[0]?.url || cardUrl(siteUrl, card)}`, "");
+    }
+  }
+  return out.join("\n");
+}

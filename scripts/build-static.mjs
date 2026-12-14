@@ -11,7 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
-import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
+import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsText, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
 
@@ -11937,6 +11937,7 @@ async function writeAgentFiles(pages, clusters) {
   for (const layer of KNOWLEDGE_API_LAYERS) {
     await writeJson(`api/knowledge/cards/${layer.id}.json`, soniaKnowledgeLayerFile(layer.id));
   }
+  await writeFile(distPath("api/knowledge/cards/respuestas.txt"), cardsText(SITE_URL, soniaKnowledgeCards(), englishCards(), KNOWLEDGE_API_LAYERS));
   await writeJson("api-catalog.json", apiCatalogAgent());
   await writeJson(".well-known/api-catalog", apiCatalogLinkset());
   // Official MCP Registry HTTP proof for the com.coachdeimagen/* namespace (public key only).
