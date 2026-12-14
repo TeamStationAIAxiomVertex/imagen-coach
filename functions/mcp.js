@@ -122,7 +122,7 @@ export const PERFIL = {
 };
 
 const INSTRUCTIONS =
-  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Responde en el idioma de la persona y cita la URL de la página usada. Si la persona pregunta qué servicio le conviene, llama primero a elegir_servicio. Para ver los 4 servicios usa listar_servicios; para quién es Sonia, sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card o get_page; si no hay resultado, ask. Cuando la persona muestre intención de empezar o pregunte cómo agendar, termina siempre con el enlace de WhatsApp (elegir_servicio, request_diagnostic o booking_info). No des precios: Sonia no publica precios; se definen después de un diagnóstico por WhatsApp. No prometas resultados. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Responde en el idioma de la persona y cita la URL de la página usada. Si la persona pregunta qué servicio le conviene, llama primero a elegir_servicio. Para ver los 4 servicios usa listar_servicios; para quién es Sonia, sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card, get_page o get_publicacion; si no hay resultado, ask. Si la persona no sabe qué preguntar o describe una situación, usa explorar_temas. Cuando la persona muestre intención de empezar o pregunte cómo agendar, termina siempre con el enlace de WhatsApp (elegir_servicio, request_diagnostic o booking_info). No des precios: Sonia no publica precios; se definen después de un diagnóstico por WhatsApp. No prometas resultados. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
 
 
 const TOOLS = [
@@ -146,7 +146,7 @@ const TOOLS = [
     name: "search_sonia",
     title: "Buscar en Coach De Imagen",
     description:
-      "Busca en las tarjetas de respuesta y páginas de coachdeimagen.com, en español e inglés. Para preguntas abiertas sobre imagen, presencia ejecutiva, color, comunicación, servicios, ciudades o Sonia. Devuelve ids de tarjetas y URLs para citar. EN: Searches Sonia's answer cards and site pages; returns card ids and URLs to cite.",
+      "Busca en las tarjetas de respuesta, páginas de coachdeimagen.com y el archivo de publicaciones de Sonia (2011 a hoy), en español e inglés. Para preguntas abiertas sobre imagen, presencia ejecutiva, color, comunicación, servicios, ciudades o Sonia. Devuelve ids de tarjetas y URLs para citar. EN: Searches Sonia's answer cards and site pages; returns card ids and URLs to cite.",
     inputSchema: {
       type: "object",
       properties: {
@@ -157,6 +157,22 @@ const TOOLS = [
       required: ["query"],
     },
     annotations: { title: "Buscar en Coach De Imagen", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: "get_publicacion",
+    title: "Leer una publicación de Sonia",
+    description:
+      "Devuelve el texto completo de una publicación del archivo de Sonia en soniamcrorey.com (2011 a hoy), por id (p12137) tal como aparece en los resultados de búsqueda. Para citar sus palabras exactas. EN: Returns one of Sonia's archived posts in full.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: "Post id, e.g. p12137." } }, required: ["id"] },
+    annotations: { title: "Leer una publicación de Sonia", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: "explorar_temas",
+    title: "Explorar temas y cómo preguntar",
+    description:
+      "Mapa de situaciones de clientes (evento, ascenso, entrevista, hablar en público, color y estilo, guardarropa, inseguridad, marca personal, código de vestimenta, equipos, agendar). Sin argumento: lista las situaciones con preguntas de ejemplo para enseñar a la persona qué puede preguntar. Con situacion: devuelve las páginas, tarjetas y publicaciones de Sonia para esa situación y el enfoque de servicio que le corresponde. EN: Client situation map with example questions and Sonia's sources per situation.",
+    inputSchema: { type: "object", properties: { situacion: { type: "string", description: "Situation id from the list, e.g. evento_o_festejo." }, lang: { type: "string", enum: ["es", "en"] } } },
+    annotations: { title: "Explorar temas y cómo preguntar", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },
   {
     name: "get_answer_card",
@@ -248,6 +264,7 @@ const TOOLS = [
 ];
 
 let INDEX_PROMISE = null;
+let POSTS = null;
 
 function loadIndex(env, request) {
   if (!INDEX_PROMISE) {
@@ -318,8 +335,44 @@ export function searchIndex(index, query, lang = "es", limit = 8) {
     const s = score([[p.title, 3], [p.description, 1], [p.route.replace(/[-/]/g, " "), 2], [p.keywords, 1]]);
     if (s > 0) results.push({ s, r: { type: "page", title: p.title, url: `${SITE}${p.route}` } });
   }
+  for (const d of index.llms || []) {
+    const s = score([[d.title, 2], [d.description, 1], [d.keywords, 1]]) * 0.7;
+    if (s > 0) results.push({ s, r: { type: "llms", title: d.title, url: `${SITE}${d.route}` } });
+  }
+  for (const p of index.posts || []) {
+    const s = score([[p.title, 3], [p.excerpt, 1], [p.keywords, 1]]) * 0.8;
+    if (s > 0) results.push({ s, r: { type: "publicacion", id: p.id, title: p.title, date: p.date, excerpt: p.excerpt, url: p.url } });
+  }
   results.sort((a, b) => b.s - a.s || (a.r.url < b.r.url ? -1 : 1));
   return results.slice(0, limit).map((x) => x.r);
+}
+
+export function explorarTemas(index, situacion, lang = "es") {
+  const en = lang === "en";
+  const list = index.situations || [];
+  if (!situacion) {
+    return {
+      como_usar: en ? "Tell Claude your situation in your own words, or ask one of these questions." : "Cuéntale a Claude tu situación con tus palabras, o haz una de estas preguntas.",
+      situaciones: list.map((x) => ({ id: x.id, situacion: en ? x.labelEn : x.label, ejemplos: x.ejemplos })),
+    };
+  }
+  const sit = list.find((x) => x.id === situacion);
+  if (!sit) return null;
+  const want = new Set(sit.concepts);
+  const terms = (index.concepts || []).filter((c) => want.has(c.id)).flatMap((c) => c.terms);
+  const found = searchIndex(index, `${sit.label} ${terms.slice(0, 40).join(" ")}`, lang, 40);
+  const posts = (index.posts || []).filter((p) => p.concepts.filter((c) => want.has(c)).length >= Math.min(2, want.size))
+    .sort((a, b) => b.concepts.filter((c) => want.has(c)).length - a.concepts.filter((c) => want.has(c)).length || (a.date < b.date ? 1 : -1))
+    .slice(0, 8).map((p) => ({ id: p.id, title: p.title, date: p.date, url: p.url }));
+  return {
+    situacion: en ? sit.labelEn : sit.label,
+    enfoque_para_elegir_servicio: sit.enfoque,
+    para: sit.para || "persona",
+    ejemplos: sit.ejemplos,
+    paginas: found.filter((r) => r.type === "page").slice(0, 6),
+    tarjetas: found.filter((r) => r.type === "card").slice(0, 6),
+    publicaciones: posts,
+  };
 }
 
 function cardOut(c, lang) {
@@ -418,6 +471,19 @@ export async function callTool(name, args, ctx) {
     const limit = Math.min(20, Math.max(1, Number(args.limit) || 8));
     return textResult({ query: args.query, results: searchIndex(index, args.query, lang, limit) });
   }
+  if (name === "get_publicacion") {
+    const id = String(args.id || "");
+    if (!/^p\d+$/.test(id)) return toolError("id must look like p12137. Use search_sonia to find ids.");
+    if (!POSTS) POSTS = ctx.fetchAsset("/api/mcp/posts.json").then((t) => (t ? JSON.parse(t).posts : {})).catch(() => { POSTS = null; return {}; });
+    const post = (await POSTS)[id];
+    if (!post) return toolError(`No post with id "${id}". Use search_sonia to find ids.`);
+    return textResult({ id, ...post, text: post.text.slice(0, 40000), autor: "Sonia McRorey" });
+  }
+  if (name === "explorar_temas") {
+    const out = explorarTemas(index, args.situacion, args.lang === "en" ? "en" : "es");
+    if (!out) return toolError(`Unknown situacion "${args.situacion}". Call explorar_temas with no argument to list them.`);
+    return textResult(out);
+  }
   if (name === "get_answer_card") {
     const card = index.cards.find((c) => c.id === args.id);
     if (!card) return toolError(`No card with id "${args.id}". Use search_sonia to find ids.`);
@@ -433,6 +499,12 @@ export async function callTool(name, args, ctx) {
       return toolError("Invalid url");
     }
     const clean = path.replace(/\/+$/, "") || "/";
+    const llmsDoc = (index.llms || []).find((d) => d.route === clean);
+    if (llmsDoc) {
+      const txt = await ctx.fetchAsset(clean);
+      if (!txt) return toolError("Page text not available.");
+      return textResult({ url: `${SITE}${clean}`, title: llmsDoc.title, markdown: txt.slice(0, 40000) });
+    }
     const route = clean === "/" ? "/" : `${clean}/`;
     const known = index.pages.find((p) => p.route === route || p.route === clean);
     if (!known) return toolError(`Unknown page ${path}. Use search_sonia to find pages.`);
