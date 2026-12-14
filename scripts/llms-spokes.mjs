@@ -95,6 +95,7 @@ export function buildLlmsSpokes(distDir, routes, contact) {
     "comparaciones.txt": [["Comparaciones", lines(routes.comparisons)]],
     "preguntas.txt": [
       ["Índices", [`- [Preguntas en Markdown](${siteUrl}/api/knowledge/questions.md)`, `- [Respuestas prioritarias](${siteUrl}/aeo/cards/index.md)`]],
+      ["Páginas de respuestas", lines(routes.answerPages || [])],
       ["Todas las respuestas en texto (español e inglés)", [`- [respuestas.txt](${siteUrl}/api/knowledge/cards/respuestas.txt)`]],
       ["Grupos de respuestas (JSON, con inglés)", routes.knowledgeLayers.map((layer) => `- [${layer.label}](${siteUrl}/api/knowledge/cards/${layer.id}.json)`)],
     ],

@@ -4,8 +4,8 @@ Server URL: `https://coachdeimagen.com/mcp` (after the answer-cards release).
 Until then: `https://mcp.coachdeimagen.com/mcp`.
 
 Most people will not do this. They reach Sonia through normal search inside the assistant:
-Gemini uses Google Search and ChatGPT search uses Bing. The answer cards are source files for AI only
-(no pages): `api/knowledge/cards/*.json` and `api/knowledge/cards/respuestas.txt`, Spanish with English.
+Gemini uses Google Search and ChatGPT search uses Bing. That is why every answer card has its own page,
+in Spanish and English, listed in `answers-sitemap.xml`.
 
 ## ChatGPT (custom connector, developer mode)
 

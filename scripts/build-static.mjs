@@ -11,7 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
-import { LAYER_EN, cardUrl, cardsText, englishFor, loadEnglish } from "./answer-cards.mjs";
+import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsText, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
 
@@ -5239,8 +5239,215 @@ function englishCards() {
   return ENGLISH_CARDS;
 }
 
+let PAGE_CARD_IDS = null;
+function pageCardIds() {
+  PAGE_CARD_IDS ??= new Set(cardsWithPages(soniaOntologyQuestionCards().map((card) => ({ id: card.id, question: card.question }))).map((card) => card.id));
+  return PAGE_CARD_IDS;
+}
+
+function cardPageUrl(card, lang = "es") {
+  if (!pageCardIds().has(card.id)) return cardUrl(SITE_URL, card);
+  return `${SITE_URL}${lang === "en" ? cardRouteEn(card) : cardRoute(card)}/`;
+}
+
+const BUILT_PAGE_META = new Map();
+function builtPageMeta(route) {
+  const clean = route.replace(/\/+$/, "") || "/";
+  if (BUILT_PAGE_META.has(clean)) return BUILT_PAGE_META.get(clean);
+  const file = clean === "/" ? distPath("index.html") : distPath(clean.replace(/^\//, ""), "index.html");
+  let meta = null;
+  if (existsSync(file)) {
+    const html = readFileSync(file, "utf8");
+    const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    meta = {
+      title: decode(html.match(/<title>([^<]*)<\/title>/)?.[1] || clean).replace(/\s*\|\s*Sonia(?: McRorey)?\s*$/, "").trim(),
+      description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""),
+    };
+  }
+  BUILT_PAGE_META.set(clean, meta);
+  return meta;
+}
+
+// Up to six related cards: the card's own related list, then cards that share
+// its topics, then neighbors in the same layer. Deterministic order.
+function relatedForCardPage(card, cards, byId) {
+  const picked = [];
+  const add = (item) => {
+    if (item && item.id !== card.id && !picked.includes(item) && picked.length < 6) picked.push(item);
+  };
+  card.relatedQuestions.forEach((item) => add(byId.get(item.id)));
+  const topics = new Set([card.ontologyNode, ...card.evidenceTopics]);
+  cards.filter((item) => item.layerId === card.layerId && (topics.has(item.ontologyNode) || item.evidenceTopics.some((topic) => topics.has(topic)))).forEach(add);
+  const sameLayer = cards.filter((item) => item.layerId === card.layerId);
+  const at = sameLayer.indexOf(card);
+  for (let step = 1; picked.length < 6 && step < sameLayer.length; step += 1) add(sameLayer[(at + step) % sameLayer.length]);
+  return picked;
+}
+
+async function writeAnswerCardPages() {
+  const cards = soniaKnowledgeCards();
+  const byId = new Map(cards.map((card) => [card.id, card]));
+  const english = englishCards();
+  const entries = [];
+  for (const card of cards.filter((item) => pageCardIds().has(item.id))) {
+    const en = englishFor(card, english);
+    const related = relatedForCardPage(card, cards, byId)
+      .map((item) => {
+        const itemEn = englishFor(item, english);
+        return { url: cardPageUrl(item), urlEn: itemEn ? cardPageUrl(item, "en") : null, question: item.question, answer: item.answer, questionEn: itemEn?.question, answerEn: itemEn?.answer };
+      });
+    const sourcePages = card.relatedRoutes.slice(0, 3).map((item) => ({ ...item, meta: builtPageMeta(item.route) })).filter((item) => item.meta);
+    const base = { siteUrl: SITE_URL, card, en, sourcePages, headExtra: globalSchemaStack(), fitTitle: fitTitleLength, whatsapp: WHATSAPP, layerLabel: card.layerLabel, layerLabelEn: LAYER_EN[card.layerId] || card.layerLabel, related };
+    for (const lang of en ? ["es", "en"] : ["es"]) {
+      const route = lang === "en" ? cardRouteEn(card) : cardRoute(card);
+      await mkdir(distPath(route.replace(/^\//, "")), { recursive: true });
+      await writeFile(distPath(route.replace(/^\//, ""), "index.html"), renderCardPage({ ...base, lang }));
+      await writeFile(distPath(`${route.replace(/^\//, "")}.md`), cardMarkdown({ ...base, lang }));
+    }
+    entries.push({ es: cardPageUrl(card), en: en ? cardPageUrl(card, "en") : null, lastmod: lastmodForRoute(ANSWERS_ROUTE) });
+  }
+  await writeFile(distPath("answers-sitemap.xml"), answersSitemap(SITE_URL, entries));
+  return entries.length;
+}
+
 function pressCitations() {
   return JSON.parse(readFileSync(rootPath("content/sonia-knowledge/press-citations.json"), "utf8"));
+}
+
+function answerLayers() {
+  const cards = soniaKnowledgeCards();
+  return KNOWLEDGE_API_LAYERS.map((layer) => ({ ...layer, labelEn: LAYER_EN[layer.id] || layer.label, cards: cards.filter((card) => card.layerId === layer.id) })).filter((layer) => layer.cards.length);
+}
+
+function answerPages() {
+  return [
+    { route: ANSWERS_ROUTE, title: "Respuestas de Sonia McRorey sobre imagen y presencia", heroTitle: "Respuestas de Sonia McRorey sobre imagen y presencia", description: "Respuestas cortas de Sonia McRorey sobre coaching de imagen, presencia ejecutiva, imagen profesional, color, seguridad y marca personal, con enlace a cada fuente.", type: "answers-hub" },
+    ...answerLayers().map((layer) => ({
+      route: layerRoute(layer.id),
+      title: `${layer.label}: preguntas y respuestas`,
+      heroTitle: `${layer.label}: preguntas y respuestas`,
+      description: `${layer.cards.length} respuestas de Sonia McRorey. ${layer.publicDescription || ""}`.trim().slice(0, 300),
+      type: "answers-layer",
+      layerId: layer.id,
+    })),
+  ];
+}
+
+function answerShell(page, body) {
+  const metaDescription = metaDescriptionForPage(page, page.description);
+  return `<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(fitTitleLength(`${page.title} | Sonia McRorey`, 64))}</title>
+  <meta name="description" content="${escapeHtml(metaDescription)}" />
+  <link rel="canonical" href="${absoluteUrl(page.route)}" />
+  <link rel="alternate" hreflang="es-MX" href="${absoluteUrl(page.route)}" />
+  <link rel="alternate" hreflang="x-default" href="${absoluteUrl(page.route)}" />
+  <link rel="service-desc" type="application/openapi+json" href="${SITE_URL}/openapi.json" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms.txt" title="Resumen para asistentes" />
+  <link rel="alternate" type="text/plain" href="${SITE_URL}/llms-full.txt" title="Contexto GEO completo para asistentes" />
+  <link rel="alternate" type="text/markdown" href="${SITE_URL}${markdownRoute(page.route)}" title="Versión Markdown para agentes" />
+  <link rel="alternate" type="application/json" href="${SITE_URL}/agent/site-profile.json" title="Perfil estructurado para asistentes" />
+  <link rel="agent" type="application/json" href="${SITE_URL}/.well-known/agent.json" />
+  <link rel="api-catalog" type="application/linkset+json" href="${SITE_URL}/.well-known/api-catalog" />
+  ${socialMetaTags(page, metaDescription, "website")}
+  <link rel="icon" href="/assets/sonia-icon.svg" />
+  ${stylesheetLinks()}
+  ${langHead()}
+  ${answerBreadcrumbSchema(page)}
+  ${globalSchemaStack()}
+</head>
+<body>
+  ${header(page.route)}
+  <main id="contenido">
+${body}
+  </main>
+  ${footer()}
+  <script src="/assets/script-${SCRIPT_VERSION}.js" defer></script>
+</body>
+</html>`;
+}
+
+function answerBreadcrumbSchema(page) {
+  const items = [{ "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Respuestas", item: absoluteUrl(ANSWERS_ROUTE) }];
+  if (page.route !== ANSWERS_ROUTE) items.push({ "@type": "ListItem", position: 3, name: page.title, item: absoluteUrl(page.route) });
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items })}</script>`;
+}
+
+function answerCardHtml(card) {
+  const en = englishFor(card, englishCards());
+  const sources = card.relatedRoutes.slice(0, 3).map((item) => `<a href="${item.route}">${escapeHtml(item.route)}</a>`).join(" · ");
+  return `<li class="answer-card" id="${escapeHtml(card.id)}">
+        <h3>${pageCardIds().has(card.id) ? `<a href="${cardPageUrl(card).replace(SITE_URL, "")}" class="lang-es" lang="es">${escapeHtml(card.question)}</a>${en ? `<a href="${cardPageUrl(card, "en").replace(SITE_URL, "")}" class="lang-en" lang="en">${escapeHtml(en.question)}</a>` : ""}` : bilingual(escapeHtml(card.question), en && escapeHtml(en.question))}</h3>
+        <p>${bilingual(escapeHtml(card.answer), en && escapeHtml(en.answer))}</p>
+        ${sources ? `<p class="answer-sources"><span class="lang-es" lang="es">Fuente:</span><span class="lang-en" lang="en">Source:</span> ${sources}</p>` : ""}
+      </li>`;
+}
+
+function answerFaqSchema(cards, route) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: absoluteUrl(route),
+    inLanguage: "es-MX",
+    author: { "@type": "Person", name: "Sonia McRorey", url: `${SITE_URL}/sobre-sonia-mcrorey-asesora-de-imagen` },
+    mainEntity: cards.slice(0, 40).map((card) => ({ "@type": "Question", name: card.question, acceptedAnswer: { "@type": "Answer", text: card.answer } })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+function renderAnswersHub(page) {
+  const layers = answerLayers();
+  const total = layers.reduce((sum, layer) => sum + layer.cards.length, 0);
+  return answerShell(page, `    <nav class="breadcrumbs section" aria-label="Breadcrumbs"><a href="/">Inicio</a><span>/</span><span aria-current="page">Respuestas</span></nav>
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">${bilingual("Preguntas y respuestas", "Questions and answers")}</p>
+        <h1>${bilingual("Respuestas de Sonia McRorey sobre imagen y presencia", "Sonia McRorey's answers on image and presence")}</h1>
+        <p>${bilingual(`${total} respuestas cortas, agrupadas por tema. Cada una enlaza a la página donde Sonia lo explica a fondo.`, `${total} short answers, grouped by topic. Each one links to the page where Sonia explains it in depth.`)}</p>
+        ${langToggle()}
+        <p class="answer-note lang-en" lang="en">English translation. The Spanish version is the official one.</p>
+      </div>
+      <ul class="answer-list">
+${layers.map((layer) => `        <li class="answer-card"><h2><a href="${layerRoute(layer.id)}">${bilingual(escapeHtml(layer.label), escapeHtml(layer.labelEn))}</a></h2><p>${bilingual(`${layer.cards.length} respuestas`, `${layer.cards.length} answers`)}</p></li>`).join("\n")}
+      </ul>
+    </section>
+    <section class="section">
+      <p><a class="btn primary" href="${WHATSAPP}" target="_blank" rel="noopener">${bilingual("Escribir a Sonia por WhatsApp", "Message Sonia on WhatsApp")}</a></p>
+    </section>`).replace("</head>", `${answerFaqSchema(layers.flatMap((layer) => layer.cards.slice(0, 5)), page.route)}\n</head>`);
+}
+
+function renderAnswersLayer(page) {
+  const layer = answerLayers().find((item) => item.id === page.layerId);
+  return answerShell(page, `    <nav class="breadcrumbs section" aria-label="Breadcrumbs"><a href="/">Inicio</a><span>/</span><a href="${ANSWERS_ROUTE}">Respuestas</a><span>/</span><span aria-current="page">${escapeHtml(layer.label)}</span></nav>
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">${bilingual("Preguntas y respuestas", "Questions and answers")}</p>
+        <h1>${bilingual(escapeHtml(layer.label), escapeHtml(layer.labelEn))}</h1>
+        <p>${bilingual(`${layer.cards.length} respuestas de Sonia McRorey. Cada una enlaza a su fuente.`, `${layer.cards.length} answers from Sonia McRorey. Each one links to its source.`)}</p>
+        ${langToggle()}
+        <p class="answer-note lang-en" lang="en">English translation. The Spanish version is the official one.</p>
+      </div>
+      <ul class="answer-list">
+${layer.cards.map(answerCardHtml).join("\n")}
+      </ul>
+    </section>
+    <section class="section">
+      <p><a href="${ANSWERS_ROUTE}">${bilingual("Ver todos los temas", "See all topics")}</a> · <a class="btn primary" href="${WHATSAPP}" target="_blank" rel="noopener">${bilingual("Escribir a Sonia por WhatsApp", "Message Sonia on WhatsApp")}</a></p>
+    </section>`).replace("</head>", `${answerFaqSchema(layer.cards, page.route)}\n</head>`);
+}
+
+function answersMarkdown(page) {
+  if (page.type === "answers-hub") {
+    return `# ${page.title}\n\n${page.description}\n\n${verbatimSoniaMarkdown(page, 2)}\n${answerLayers().map((layer) => `- [${layer.label}](${SITE_URL}${markdownRoute(layerRoute(layer.id))}) (${layer.cards.length})`).join("\n")}\n\nEnglish: each card also has an English translation in ${SITE_URL}/api/knowledge/cards/index.json. The Spanish version is official.\n`;
+  }
+  const layer = answerLayers().find((item) => item.id === page.layerId);
+  return `# ${layer.label}\n\n${page.description}\n\n${verbatimSoniaMarkdown(page, 2)}\n${layer.cards.map((card) => {
+    const en = englishFor(card, englishCards());
+    return `## ${card.question}\n\n${card.answer}\n\nFuente: ${card.relatedRoutes.slice(0, 3).map((item) => item.url).join(", ")}\n${en ? `\nEnglish: **${en.question}** ${en.answer}\n` : ""}`;
+  }).join("\n")}`;
 }
 
 // Top body words of a built page, for MCP search. Deterministic: frequency, then alphabetical.
@@ -5297,7 +5504,8 @@ function mcpIndex() {
         a: card.answer,
         qEn: en?.question || null,
         aEn: en?.answer || null,
-        url: cardUrl(SITE_URL, card),
+        url: cardPageUrl(card),
+        urlEn: en && pageCardIds().has(card.id) ? cardPageUrl(card, "en") : null,
         routes: card.relatedRoutes.map((item) => item.route),
         related: card.relatedQuestions.map((item) => item.id),
       };
@@ -5324,7 +5532,7 @@ function aiCatalog() {
     contentPolicy: { search: "yes", aiInput: "yes", aiTrain: "no", citation: "required" },
     llms: { hub: `${SITE_URL}/llms.txt`, full: `${SITE_URL}/llms-full.txt`, spokes: LLMS_SPOKES.map((spoke) => `${SITE_URL}/llms/${spoke.file}`) },
     mcp: { endpoint: `${SITE_URL}/mcp`, transport: "streamable-http", auth: "none", card: `${SITE_URL}/.well-known/mcp/server-card.json` },
-    answers: { text: `${SITE_URL}/api/knowledge/cards/respuestas.txt`, json: `${SITE_URL}/api/knowledge/cards/index.json`, count: soniaKnowledgeCards().length },
+    answers: { page: `${SITE_URL}${ANSWERS_ROUTE}`, json: `${SITE_URL}/api/knowledge/cards/index.json`, count: soniaKnowledgeCards().length },
     press: `${SITE_URL}/agent/press.json`,
     booking: { whatsapp: WHATSAPP.split("?")[0], contact: `${SITE_URL}${CONTACT_ROUTE}` },
   };
@@ -9643,7 +9851,8 @@ function knowledgeCardRecord(card) {
 function knowledgeCardPublicFields(id, layerId, question, answer) {
   const en = englishFor({ id, question, answer }, englishCards());
   return {
-    translations: en ? { en: { question: en.question, answer: en.answer, note: "English translation; the Spanish version is official." } } : {},
+    url: cardPageUrl({ id, layerId }),
+    translations: en ? { en: { question: en.question, answer: en.answer, url: pageCardIds().has(id) ? cardPageUrl({ id, layerId }, "en") : null, note: "English translation; the Spanish version is official." } } : {},
   };
 }
 
@@ -11677,6 +11886,7 @@ async function writeAgentFiles(pages, clusters) {
       description: "Solicita un diagnóstico privado con Sonia McRorey para coaching de imagen, presencia profesional, posicionamiento, imagen empresarial o seguridad profesional.",
       type: "contact",
     },
+    ...answerPages(),
   ]));
   await writeJson(".well-known/agent.json", agentCard(pages));
   await writeJson(".well-known/agent-card.json", a2aAgentCard());
@@ -11752,6 +11962,7 @@ async function writeLlmsSpokes(pages, clusters) {
     intents: INTENT_PAGES.map((page) => page.route),
     comparisons: COMPARISON_PAGES.map((page) => page.route),
     knowledgeLayers: KNOWLEDGE_API_LAYERS,
+    answerPages: answerPages().map((page) => page.route),
     press: pressCitations().items,
   }, { siteUrl: SITE_URL, whatsapp: WHATSAPP.split("?")[0], phone: CONTACT.phone });
   await mkdir(distPath("llms"), { recursive: true });
@@ -11762,7 +11973,7 @@ async function main() {
   // Start from an empty dist so output depends only on source, never on earlier builds.
   await rm(DIST, { recursive: true, force: true });
   const pages = await loadPages();
-  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }, ...LEGAL_PAGES].map((page) => page.route));
+  CANONICAL_PAGE_ROUTES = new Set([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, { route: CONTACT_ROUTE }, ...LEGAL_PAGES, ...answerPages()].map((page) => page.route));
   const clusters = await loadClusters();
   await loadSoniaTeachingLayer();
   IMAGE_DIMENSIONS = await loadImageDimensions();
@@ -11771,7 +11982,7 @@ async function main() {
   await mkdir(DIST, { recursive: true });
   await copyStatic();
   await generateOptimizedImages();
-  await generateSocialCards(pages, SEMANTIC_HUBS, COMPARISON_PAGES, GENERATED_AUTHORITY_PAGES);
+  await generateSocialCards(pages, SEMANTIC_HUBS, COMPARISON_PAGES, [...GENERATED_AUTHORITY_PAGES, ...answerPages()]);
   await writeAgentFiles(pages, clusters);
   for (const page of pages) {
     const out = routeOutputPath(page.route);
@@ -11838,6 +12049,15 @@ async function main() {
     await mkdir(path.dirname(legalMarkdownOut), { recursive: true });
     await writeFile(legalMarkdownOut, legalMarkdown(legal));
   }
+  for (const page of answerPages()) {
+    const out = routeOutputPath(page.route);
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out, finalizePageHtml(page.type === "answers-hub" ? renderAnswersHub(page) : renderAnswersLayer(page), CANONICAL_PAGE_ROUTES, SITE_URL));
+    const markdownOut = markdownOutputPath(page.route);
+    await mkdir(path.dirname(markdownOut), { recursive: true });
+    await writeFile(markdownOut, answersMarkdown(page));
+  }
+  await writeAnswerCardPages();
   const contactMarkdownOut = markdownOutputPath(CONTACT_ROUTE);
   await mkdir(path.dirname(contactMarkdownOut), { recursive: true });
   await writeFile(contactMarkdownOut, `# ${contactPage.title}
@@ -11880,7 +12100,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
   await writeJson("api/mcp/index.json", mcpIndex());
   await writeJson(".well-known/ai-catalog.json", aiCatalog());
   await writeJson("agent/press.json", pressCitations());
-  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...LEGAL_PAGES]));
+  await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...LEGAL_PAGES, ...answerPages()]));
   await writeFile(distPath("category-sitemap.xml"), sitemap(SEMANTIC_HUBS));
   await writeFile(distPath("service-sitemap.xml"), sitemap([
     { route: "/servicios-asesoria-de-imagen-coaching" },
@@ -11904,7 +12124,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
     ...KNOWLEDGE_API_LAYERS.map((layer) => ({ route: `/api/knowledge/cards/${layer.id}.json` })),
     ...aeoAuthorityCards().map((card) => ({ route: `/aeo/cards/${card.id}.md` })),
   ]));
-  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\n`);
+  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\nSitemap: ${SITE_URL}/answers-sitemap.xml\n`);
   await writeLlmsSpokes(pages, clusters);
   await writeFile(distPath("_routes.json"), PAGES_ROUTES_JSON);
   await writeFile(distPath("_redirects"), `${PATH_REDIRECTS.map(([from, to, status]) => `${from}  ${to}  ${status}`).join("\n")}\n`);
