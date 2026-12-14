@@ -5,7 +5,10 @@ import { createHash } from "node:crypto";
 import { imageSize } from "image-size";
 import { faqIsVisible, pageText, pageUrl } from "./page-seo.mjs";
 
-const manifest = JSON.parse(await readFile("content/clean/manifest.json", "utf8"));
+const manifestSource = JSON.parse(await readFile("content/clean/manifest.json", "utf8"));
+// Retired pages stay in the source manifest but are not built; they 301 to the target.
+const RETIRED_ROUTES = new Map([["/servicios-asesoria-de-imagen-coaching", "/"]]);
+const manifest = { ...manifestSource, pages: manifestSource.pages.filter((page) => !RETIRED_ROUTES.has(page.route)) };
 const strategy = JSON.parse(await readFile("content/strategy/article-clusters.json", "utf8"));
 const aeoAuthorityMap = JSON.parse(await readFile("content/strategy/sonia-aeo-authority-map.json", "utf8"));
 const teachingRouteMap = JSON.parse(await readFile("content/sonia-knowledge/teaching-route-map.json", "utf8"));
@@ -927,14 +930,18 @@ for (const rule of [
   const found = agentRedirects.redirects?.some((redirect) => redirect.from === rule[0] && redirect.to === rule[1] && redirect.status === rule[2]);
   if (!found) failures.push(`agent redirect manifest missing host rule: ${rule.join(" -> ")}`);
 }
+for (const [route, target] of RETIRED_ROUTES) {
+  if (existsSync(`dist${route}/index.html`)) failures.push(`Retired route still rendered: ${route}`);
+  if (!redirects.includes(`${route}/  ${target}  301`)) failures.push(`_redirects missing retired route: ${route}`);
+}
 for (const line of [
   "/sitemap_pages.xml  /sitemap.xml  301",
   "/imagen-presencia/sitemap.xml  /blog-sitemap.xml  301",
-  "/comparaciones/sonia-mcrorey-vs-gaby-vargas  /comparaciones/evolucion-coaching-imagen-mexico-latam  301",
-  "/articulos/tu-color-tu-poder-el-impacto-de-la-colorimetria  /imagen-presencia/tu-color-tu-poder-el-impacto-de-la-colorimetria  301",
-  "/articulos/aprende-a-resaltar-tus-proporciones  /imagen-presencia/aprende-a-resaltar-tus-proporciones  301",
-  "/articulos/la-importancia-de-tu-imagen-personal  /imagen-presencia/la-importancia-de-tu-imagen-personal  301",
-  "/articulos/encuentra-tu-estilo  /imagen-presencia/encuentra-tu-estilo  301",
+  "/comparaciones/sonia-mcrorey-vs-gaby-vargas  /comparaciones/evolucion-coaching-imagen-mexico-latam/  301",
+  "/articulos/tu-color-tu-poder-el-impacto-de-la-colorimetria  /imagen-presencia/tu-color-tu-poder-el-impacto-de-la-colorimetria/  301",
+  "/articulos/aprende-a-resaltar-tus-proporciones  /imagen-presencia/aprende-a-resaltar-tus-proporciones/  301",
+  "/articulos/la-importancia-de-tu-imagen-personal  /imagen-presencia/la-importancia-de-tu-imagen-personal/  301",
+  "/articulos/encuentra-tu-estilo  /imagen-presencia/encuentra-tu-estilo/  301",
 ]) {
   if (!redirects.includes(line)) failures.push(`_redirects missing ${line}`);
 }

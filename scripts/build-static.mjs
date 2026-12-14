@@ -1060,7 +1060,6 @@ const COMPARISON_DEFINITIONS = [
   },
 ];
 const GEO_SERVICE_LINKS = [
-  "/servicios-asesoria-de-imagen-coaching",
   "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen",
   "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen",
   "/servicios-asesoria-de-imagen-coaching/talleres",
@@ -1641,14 +1640,20 @@ const HOST_REDIRECTS = [
   ["https://www.imagencoach.com/imagen-presencia/sitemap.xml", `${SITE_URL}/blog-sitemap.xml`, 301],
   ["https://www.imagencoach.com/*", `${SITE_URL}/:splat`, 301],
 ];
+// Retired pages: not built, not in sitemaps, links point to the target instead.
+const RETIRED_ROUTES = new Map([
+  ["/servicios-asesoria-de-imagen-coaching", "/"],
+]);
 const PATH_REDIRECTS = [
+  ["/servicios-asesoria-de-imagen-coaching/", "/", 301],
+  ["/servicios-asesoria-de-imagen-coaching", "/", 301],
   ["/sitemap_pages.xml", "/sitemap.xml", 301],
   ["/imagen-presencia/sitemap.xml", "/blog-sitemap.xml", 301],
-  ["/comparaciones/sonia-mcrorey-vs-gaby-vargas", "/comparaciones/evolucion-coaching-imagen-mexico-latam", 301],
-  ["/articulos/tu-color-tu-poder-el-impacto-de-la-colorimetria", "/imagen-presencia/tu-color-tu-poder-el-impacto-de-la-colorimetria", 301],
-  ["/articulos/aprende-a-resaltar-tus-proporciones", "/imagen-presencia/aprende-a-resaltar-tus-proporciones", 301],
-  ["/articulos/la-importancia-de-tu-imagen-personal", "/imagen-presencia/la-importancia-de-tu-imagen-personal", 301],
-  ["/articulos/encuentra-tu-estilo", "/imagen-presencia/encuentra-tu-estilo", 301],
+  ["/comparaciones/sonia-mcrorey-vs-gaby-vargas", "/comparaciones/evolucion-coaching-imagen-mexico-latam/", 301],
+  ["/articulos/tu-color-tu-poder-el-impacto-de-la-colorimetria", "/imagen-presencia/tu-color-tu-poder-el-impacto-de-la-colorimetria/", 301],
+  ["/articulos/aprende-a-resaltar-tus-proporciones", "/imagen-presencia/aprende-a-resaltar-tus-proporciones/", 301],
+  ["/articulos/la-importancia-de-tu-imagen-personal", "/imagen-presencia/la-importancia-de-tu-imagen-personal/", 301],
+  ["/articulos/encuentra-tu-estilo", "/imagen-presencia/encuentra-tu-estilo/", 301],
 ];
 const LEGACY_REDIRECTS = [...HOST_REDIRECTS, ...PATH_REDIRECTS];
 const CANONICAL_TERMS = [
@@ -4846,7 +4851,6 @@ function header(currentRoute) {
 
 function footer() {
   const footerServices = [
-    ["/servicios-asesoria-de-imagen-coaching", "Servicios", "Elegir la ruta correcta."],
     ["/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen", "Asesoría integral", "Estilo, color, rostro y guardarropa."],
     ["/servicios-asesoria-de-imagen-coaching/coaching-de-imagen", "Presencia profesional", "Identidad, comunicación y seguridad visible."],
     ["/servicios-asesoria-de-imagen-coaching/talleres", "Talleres", "Imagen y comunicación para marcas y equipos."],
@@ -7952,6 +7956,7 @@ async function loadPages() {
   const manifest = JSON.parse(await readFile(rootPath("content/clean/manifest.json"), "utf8"));
   const pages = [];
   for (const item of manifest.pages) {
+    if (RETIRED_ROUTES.has(item.route)) continue;
     CONTENT_SOURCE_BY_ROUTE.set(item.route, item.clean_path);
     const markdown = withCurrentPhone(await readFile(rootPath(item.clean_path), "utf8"));
     const type = pageType(item.route);
@@ -8435,6 +8440,7 @@ function compactCorpusQuote(item = {}, sourceType = "unknown", index = 0) {
 function sourceRouteEvidence(pages) {
   const routeMap = SONIA_TEACHING_CONFIG.routeMap || {};
   return Object.entries(routeMap)
+    .filter(([route]) => !RETIRED_ROUTES.has(route))
     .map(([route, teachingId]) => {
       const page = pages.find((item) => item.route === route);
       const teaching = SONIA_TEACHINGS_BY_ID.get(teachingId);
@@ -12103,7 +12109,6 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
   await writeFile(distPath("sitemap.xml"), sitemap([...pages, ...SEMANTIC_HUBS, ...COMPARISON_PAGES, ...GENERATED_AUTHORITY_PAGES, contactPage, ...LEGAL_PAGES, ...answerPages()]));
   await writeFile(distPath("category-sitemap.xml"), sitemap(SEMANTIC_HUBS));
   await writeFile(distPath("service-sitemap.xml"), sitemap([
-    { route: "/servicios-asesoria-de-imagen-coaching" },
     ...PILLARS.map((pillar) => ({ route: pillar.route })),
   ]));
   await writeFile(distPath("blog-sitemap.xml"), sitemap(pages.filter((page) => page.type === "article")));
@@ -12124,11 +12129,31 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
     ...KNOWLEDGE_API_LAYERS.map((layer) => ({ route: `/api/knowledge/cards/${layer.id}.json` })),
     ...aeoAuthorityCards().map((card) => ({ route: `/aeo/cards/${card.id}.md` })),
   ]));
-  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\nSitemap: ${SITE_URL}/answers-sitemap.xml\n`);
+  await writeFile(distPath("robots.txt"), `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: Cloudflare-AI-Search\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/blog-sitemap.xml\nSitemap: ${SITE_URL}/category-sitemap.xml\nSitemap: ${SITE_URL}/service-sitemap.xml\nSitemap: ${SITE_URL}/geo-sitemap.xml\nSitemap: ${SITE_URL}/intent-sitemap.xml\nSitemap: ${SITE_URL}/authority-sitemap.xml\nSitemap: ${SITE_URL}/knowledge-sitemap.xml\n`);
   await writeLlmsSpokes(pages, clusters);
   await writeFile(distPath("_routes.json"), PAGES_ROUTES_JSON);
+  await rewriteRetiredLinks(distPath("."));
   await writeFile(distPath("_redirects"), `${PATH_REDIRECTS.map(([from, to, status]) => `${from}  ${to}  ${status}`).join("\n")}\n`);
   console.log(`Built ${pages.length + SEMANTIC_HUBS.length + COMPARISON_PAGES.length + GENERATED_AUTHORITY_PAGES.length + 1} routes into dist`);
+}
+
+// Point every link to a retired page at its target, so no page links to a redirect.
+async function rewriteRetiredLinks(dir) {
+  const { readdir } = await import("node:fs/promises");
+  const exts = /\.(html|xml|json|txt|md)$/;
+  const entries = await readdir(dir, { withFileTypes: true, recursive: true });
+  for (const entry of entries) {
+    if (!entry.isFile() || !exts.test(entry.name)) continue;
+    const file = `${entry.parentPath || entry.path}/${entry.name}`;
+    const text = await readFile(file, "utf8");
+    let next = text;
+    for (const [from, to] of RETIRED_ROUTES) {
+      const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const pattern = new RegExp(`(${SITE_URL.replace(/[.\/]/g, "\\$&")})?${escaped}/?(?=["'\\s)<\\]#,])`, "g");
+      next = next.replace(pattern, (_match, host) => `${host || ""}${to}`);
+    }
+    if (next !== text) await writeFile(file, next);
+  }
 }
 
 main();
