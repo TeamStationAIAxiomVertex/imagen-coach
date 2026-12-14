@@ -73,7 +73,7 @@ Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_P
 - Tests: `npm run smoke:functions` covers every tool. MCP Inspector check: `npx @modelcontextprotocol/inspector --cli http://localhost:8788/mcp --transport http --method tools/list` against `wrangler pages dev dist --port 8788`.
 - English: `content/sonia-knowledge/translations/cards-en.json`. Each entry carries the `sourceHash` of the Spanish card; when a Spanish card changes, its English falls back to Spanish until it is retranslated. Spanish is official.
 - Press: `content/sonia-knowledge/press-citations.json`, only items opened and confirmed, each with its URL.
-- Public pages: `/respuestas` and one page per knowledge layer, Spanish first with an English toggle (browser language picks the default).
+- No public answer pages. Cards ship only as AI source files: `/api/knowledge/cards/*.json` and `/api/knowledge/cards/respuestas.txt` (Spanish, then English).
 
 ### Semantic backend: NLWeb Worker
 
