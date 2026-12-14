@@ -32,7 +32,7 @@ export const CONTACT = {
 };
 
 // Hub and FAQ pages used when the person does not know which service fits.
-export const SERVICES_HUB = "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/";
+export const SERVICES_HUB = "https://coachdeimagen.com/";
 export const FAQ_PAGE = "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/";
 const ENFOQUE_TO_SERVICE = {
   imagen_visual: "asesoria-de-imagen",
@@ -422,7 +422,7 @@ export function elegirServicio(index, args) {
       recomendacion: null,
       nota: "Sin un enfoque claro no se recomienda un solo servicio. Estas dos páginas ayudan a elegir.",
       paginas: [
-        { titulo: "Servicios de Sonia McRorey", url: SERVICES_HUB, razon: pageDescription(index, SERVICES_HUB) },
+        { titulo: "Sonia McRorey, Coach de Imagen", url: SERVICES_HUB, razon: pageDescription(index, SERVICES_HUB) },
         { titulo: "Preguntas frecuentes", url: FAQ_PAGE, razon: pageDescription(index, FAQ_PAGE) },
       ],
       ...precios,
