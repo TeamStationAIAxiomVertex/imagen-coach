@@ -86,7 +86,7 @@ $899 MXN / USD 49
 10% de Descuento a partir del segundo para quienes hayan tomado el primero
 Reservá tu lugar con el 50%
 🎓 ¿Por qué tomar este curso conmigo?
-Soy Sonia McRorey, consultora de imagen, coach de imagen y de abundancia, formadora con más de 14 años de experiencia guiando procesos reales de transformación en Paraguay, Argentina, México, EE.UU. y Europa.
+Soy Sonia McRorey, consultora de imagen, coach de imagen y de abundancia, formadora con más de 15 años de experiencia guiando procesos reales de transformación en Paraguay, Argentina, México, EE.UU. y Europa.
 Trabajo con personas que desean que su imagen refleje su verdad actual, no un molde.
 Mi enfoque une asesoría de imagen, coaching de vida y psicología visual para ayudarte a transformar tu relación con el cuerpo, el espejo y tu presencia.
 👉 Me formé en Maison Aubele, el Colegio de Imagen Pública, Grupo Imagen y con referentes como Rossy Garbbez y Domingo Delgado. Actualmente soy Vicepresidenta y VP de Educación del capítulo Guadalajara de AICI - Asociación Internacional de Consultores de Imagen.
