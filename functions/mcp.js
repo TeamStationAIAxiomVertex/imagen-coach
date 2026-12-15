@@ -133,7 +133,7 @@ const TOOLS = [
     name: "autodiagnostico_presencia",
     title: "Autodiagnóstico de presencia",
     description:
-      "Autodiagnóstico de presencia profesional con el método de Sonia McRorey: 6 afirmaciones en sus 3 áreas (imagen visual, presencia y comunicación, seguridad y posicionamiento), cada una del 1 al 5. Sin respuestas devuelve las afirmaciones para preguntarlas. Con respuestas devuelve el puntaje por área, el área prioritaria, el servicio que corresponde y 3 primeros pasos tomados de las respuestas publicadas de Sonia, con URL. No guarda nada. Es una orientación, no un diagnóstico profesional. EN: Sonia's 6-statement presence check; returns scores by area, the matching service and starting steps from her published answers.",
+      "Autodiagnóstico de presencia profesional con el método de Sonia McRorey: 24 afirmaciones en sus 3 áreas (imagen visual, presencia y comunicación, seguridad y posicionamiento), cada una del 1 al 5. Sin respuestas devuelve las afirmaciones para preguntarlas. Con respuestas devuelve el puntaje por área, el área prioritaria, el servicio que corresponde y 3 primeros pasos tomados de las respuestas publicadas de Sonia, con URL. No guarda nada. Es una orientación, no un diagnóstico profesional. EN: Sonia's 6-statement presence check; returns scores by area, the matching service and starting steps from her published answers.",
     inputSchema: {
       type: "object",
       properties: {
