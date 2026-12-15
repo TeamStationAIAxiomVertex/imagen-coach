@@ -11995,7 +11995,7 @@ async function writeAgentFiles(pages, clusters) {
     auth: { type: "none" },
     api: { type: "openapi", url: `${SITE_URL}/openapi.json` },
     logo_url: `${SITE_URL}/assets/sonia-logo-ai.png`,
-    contact_email: "sonia@coachdeimagen.com",
+    contact_email: "lonnie@teamstation.io",
     legal_info_url: `${SITE_URL}/contacto/`,
   });
   await writeJson(".well-known/agent-skills.json", agentSkillsAgent());
