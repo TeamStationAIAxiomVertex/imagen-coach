@@ -3,5 +3,13 @@
   "name": "coachdeimagen",
   "compatibility_date": "2026-05-23",
   "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": "dist"
+  "pages_build_output_dir": "dist",
+  // MCP tool solicitar_diagnostico (lib/sonia-plugin.mjs). Schema: migrations/0001_solicitudes.sql.
+  "d1_databases": [
+    { "binding": "SOLICITUDES", "database_name": "coachdeimagen-solicitudes", "database_id": "17b31844-a64c-4b00-860e-3c5feaf92875", "migrations_dir": "migrations" }
+  ],
+  // Worker that holds the send_email binding (Pages has none); inbox and sender are fixed there.
+  "services": [
+    { "binding": "SONIA_EMAIL", "service": "coachdeimagen-avisos", "entrypoint": "Avisos" }
+  ]
 }
