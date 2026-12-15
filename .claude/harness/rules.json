@@ -1,0 +1,303 @@
+{
+ "rules": [
+  {
+   "id": "G1",
+   "kind": "guard",
+   "status": "active",
+   "action": "ask",
+   "text": "Harness files change only with the owner's yes.",
+   "tool": "^(Write|Edit|MultiEdit|NotebookEdit)$",
+   "match": "\\.claude/(harness|done_gate\\.json|settings)",
+   "must_hit": [
+    [
+     "Edit",
+     "/r/.claude/harness/rules.json"
+    ],
+    [
+     "Write",
+     "/r/.claude/settings.json"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Edit",
+     "/r/app/main.py"
+    ]
+   ],
+   "approved": "2026-12-15",
+   "approved_by": "owner"
+  },
+  {
+   "id": "G1b",
+   "kind": "guard",
+   "status": "active",
+   "action": "ask",
+   "text": "Harness files change only with the owner's yes.",
+   "tool": "^Bash$",
+   "match": "(\\b(rm|mv|cp|tee|chmod|truncate|ln)\\b|\\b(sed|perl)\\s+-\\w*i|\\bgit\\s+(checkout|restore|rm)\\b|(?<![\\d&])>(?!&))[^\\n]*(\\.claude\\b)|(\\.claude\\b)[^\\n]*(\\b(rm|mv|cp|tee|chmod|truncate|ln)\\b|\\b(sed|perl)\\s+-\\w*i|\\bgit\\s+(checkout|restore|rm)\\b|(?<![\\d&])>(?!&))",
+   "must_hit": [
+    [
+     "Bash",
+     "sed -i s/a/b/ .claude/settings.json"
+    ],
+    [
+     "Bash",
+     "cd .claude && rm -rf harness"
+    ],
+    [
+     "Bash",
+     "echo x > .claude/done_gate.json"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "cat .claude/harness/rules.json"
+    ],
+    [
+     "Bash",
+     "python3 .claude/harness/harness.py report 2>&1"
+    ],
+    [
+     "Bash",
+     "pytest -q"
+    ]
+   ],
+   "approved": "2026-12-15",
+   "approved_by": "owner"
+  },
+  {
+   "id": "G2",
+   "kind": "guard",
+   "status": "active",
+   "action": "ask",
+   "text": "Never send without the owner's yes on the exact message.",
+   "tool": "^mcp__.*(__send_message|__reply|__forward|slack_send_message|slack_schedule_message|sendReminder)$",
+   "match": "",
+   "must_hit": [
+    [
+     "mcp__Gmail__send_message",
+     ""
+    ],
+    [
+     "mcp__Slack__slack_send_message",
+     ""
+    ]
+   ],
+   "must_miss": [
+    [
+     "mcp__Gmail__create_draft",
+     ""
+    ],
+    [
+     "mcp__Slack__slack_send_message_draft",
+     ""
+    ]
+   ],
+   "approved": "2026-12-15",
+   "approved_by": "owner"
+  },
+  {
+   "id": "G3",
+   "kind": "guard",
+   "status": "active",
+   "action": "ask",
+   "text": "No push or merge without the owner's yes.",
+   "tool": "^(Bash|mcp__github__(merge_pull_request|push_files|create_or_update_file|delete_file))$",
+   "match": "^$|\\bgit\\b[^\\n;|&]*\\bpush\\b|\\bgh\\s+pr\\s+merge\\b",
+   "must_hit": [
+    [
+     "Bash",
+     "git push origin main"
+    ],
+    [
+     "Bash",
+     "git -C x push"
+    ],
+    [
+     "Bash",
+     "gh pr merge 4"
+    ],
+    [
+     "mcp__github__merge_pull_request",
+     ""
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "git status"
+    ],
+    [
+     "Bash",
+     "git commit -m x"
+    ]
+   ],
+   "approved": "2026-12-15",
+   "approved_by": "owner"
+  },
+  {
+   "id": "G4",
+   "kind": "guard",
+   "status": "active",
+   "action": "ask",
+   "text": "No AWS change or deploy without the owner's yes.",
+   "tool": "^Bash$",
+   "match": "\\baws\\b[^\\n;|&]*?\\s(create|update|delete|put|run|start(?!-query)|stop|terminate|modify|invoke|register|deregister|deploy|rm|sync|cp|mv|mb|rb|reboot|restore|attach|detach|enable|disable|set|tag|untag|add|remove|associate|disassociate|send|publish|execute|copy|import|upload|revoke|authorize|reset|rotate|change|scale|promote|cancel|purge|failover|replace|admin)(-[\\w-]*)?(?=\\s|$)|\\b(cdk|sam|terraform|serverless)\\b[^\\n;|&]*\\s(deploy|apply|destroy|import)\\b|\\bmake\\s+deploy\\b|(\\bbash\\s+|\\bsh\\s+|\\./)\\S*(deploy|cutover)\\S*\\.sh\\b|\\bgh\\s+workflow\\s+run\\b",
+   "must_hit": [
+    [
+     "Bash",
+     "cdk deploy"
+    ],
+    [
+     "Bash",
+     "aws lambda update-function-code --x"
+    ],
+    [
+     "Bash",
+     "make deploy"
+    ],
+    [
+     "Bash",
+     "aws --profile x ecs update-service --cluster c"
+    ],
+    [
+     "Bash",
+     "aws s3 rm s3://b/k"
+    ],
+    [
+     "Bash",
+     "aws s3 sync . s3://b"
+    ],
+    [
+     "Bash",
+     "aws cloudformation deploy --x"
+    ],
+    [
+     "Bash",
+     "aws ecs register-task-definition --x"
+    ],
+    [
+     "Bash",
+     "bash deployment/deploy.sh"
+    ],
+    [
+     "Bash",
+     "terraform -chdir=infra apply"
+    ],
+    [
+     "Bash",
+     "gh workflow run deploy.yml"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "aws s3 ls"
+    ],
+    [
+     "Bash",
+     "aws ec2 describe-instances"
+    ],
+    [
+     "Bash",
+     "make test"
+    ],
+    [
+     "Bash",
+     "aws --profile x s3 ls"
+    ],
+    [
+     "Bash",
+     "aws --no-cli-pager ecs list-services --cluster c"
+    ],
+    [
+     "Bash",
+     "aws logs start-query --x"
+    ],
+    [
+     "Bash",
+     "terraform plan"
+    ],
+    [
+     "Bash",
+     "cat deployment/deploy.sh"
+    ]
+   ],
+   "approved": "2026-12-15",
+   "approved_by": "owner"
+  },
+  {
+   "id": "G6",
+   "kind": "guard",
+   "status": "active",
+   "approved": "2026-12-15",
+   "approved_by": "owner",
+   "action": "ask",
+   "text": "No Cloudflare deploy, secret, or registry publish without the owner's yes.",
+   "tool": "^(Bash|mcp__[Cc]loudflare.*__(execute|[a-z0-9_]*(create|delete|edit|update|query)))$",
+   "match": "^$|\\bwrangler\\b[^\\n;|&]*\\s(deploy|publish|rollback|delete|put|create|bulk)\\b|\\bwrangler\\b[^\\n;|&]*--remote|\\b(npm|mcp-publisher)\\s+publish\\b",
+   "must_hit": [
+    [
+     "Bash",
+     "npx wrangler pages deploy dist --project-name x"
+    ],
+    [
+     "Bash",
+     "wrangler secret put KEY"
+    ],
+    [
+     "Bash",
+     "wrangler d1 execute db --remote --command x"
+    ],
+    [
+     "Bash",
+     "mcp-publisher publish"
+    ],
+    [
+     "mcp__cloudflare__execute",
+     ""
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "npx wrangler pages dev dist"
+    ],
+    [
+     "Bash",
+     "npm run verify"
+    ],
+    [
+     "mcp__cloudflare__search",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "G5",
+   "kind": "guard",
+   "status": "proposed",
+   "action": "ask",
+   "text": "Run git ls-files on a path before deleting it.",
+   "tool": "^Bash$",
+   "match": "\\brm\\s+-\\w*[rR]",
+   "must_hit": [
+    [
+     "Bash",
+     "rm -rf scripts/__pycache__"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "rm notes.tmp"
+    ],
+    [
+     "Bash",
+     "ls"
+    ]
+   ]
+  }
+ ]
+}
