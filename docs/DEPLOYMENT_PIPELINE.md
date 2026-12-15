@@ -54,7 +54,7 @@ Unverified from the repo: the dashboard build command, production branch and pro
 
 Any change under `functions/` or `lib/` must keep `npm run smoke:functions` passing and should add a check there for new behavior.
 
-Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_PUBLIC_JWK` (optional) and `CONVERSION_EVENTS` (optional Analytics Engine dataset). Nothing else. Secrets set on the Pages projects for removed features (for example the contact concierge's `RESEND_*` and `OPENAI_*`) are unused and should be removed or rotated in the dashboard.
+Bindings and secrets the code reads: `WEB_BOT_AUTH_PRIVATE_JWK`, `WEB_BOT_AUTH_PUBLIC_JWK` (optional) and `CONVERSION_EVENTS` (optional Analytics Engine dataset), and for the MCP tool `solicitar_diagnostico` (lib/sonia-plugin.mjs), all optional: `SOLICITUDES` (D1 database, schema in `migrations/0001_solicitudes.sql`), `SONIA_EMAIL` (send_email binding, Cloudflare Email Service), `SONIA_INBOX` and `SONIA_FROM` (plain variables). Without them the tool returns a WhatsApp link and says the request was not sent. Nothing else. Adding these bindings needs the owner's approval. Secrets set on the Pages projects for removed features (for example the contact concierge's `RESEND_*` and `OPENAI_*`) are unused and should be removed or rotated in the dashboard.
 
 ## Actions that need explicit owner approval
 

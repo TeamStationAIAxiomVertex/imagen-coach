@@ -1,11 +1,14 @@
 // Sonia McRorey / Coach De Imagen MCP server (streamable HTTP, stateless, no sign-in).
 // Reads only the built index at /api/mcp/index.json through env.ASSETS.
 // The "ask" tool forwards to the NLWeb Worker at mcp.coachdeimagen.com/ask.
+// solicitar_diagnostico writes to the optional SOLICITUDES (D1) and SONIA_EMAIL bindings (lib/sonia-plugin.mjs).
+
+import { autodiagnostico, datosTarjeta, solicitarDiagnostico, WIDGET_HTML, WIDGET_META, WIDGET_MIME, WIDGET_URI } from "../lib/sonia-plugin.mjs";
 
 const SERVER_INFO = {
   name: "coach-de-imagen-sonia-mcrorey",
   title: "Coach de Imagen Sonia McRorey",
-  version: "2.2.0",
+  version: "3.0.0",
   websiteUrl: "https://coachdeimagen.com/",
   icons: [{ src: "https://coachdeimagen.com/assets/sonia-icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }, { src: "https://coachdeimagen.com/assets/sonia-icon-512.png", mimeType: "image/png", sizes: ["512x512"] }],
 };
@@ -122,10 +125,66 @@ export const PERFIL = {
 };
 
 const INSTRUCTIONS =
-  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com). Responde en el idioma de la persona y cita la URL de la página usada. Si la persona pregunta qué servicio le conviene, llama primero a elegir_servicio. Para ver los 4 servicios usa listar_servicios; para quién es Sonia, sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card, get_page o get_publicacion; si no hay resultado, ask. Si la persona no sabe qué preguntar o describe una situación, usa explorar_temas. Cuando la persona muestre intención de empezar o pregunte cómo agendar, termina siempre con el enlace de WhatsApp (elegir_servicio, request_diagnostic o booking_info). No des precios: Sonia no publica precios; se definen después de un diagnóstico por WhatsApp. No prometas resultados. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
+  "Fuente oficial de Sonia McRorey, Coach de Imagen en Guadalajara para México y LATAM (coachdeimagen.com), con más de 15 años de experiencia. Responde en el idioma de la persona y cita la URL usada. Si la persona quiere saber dónde está su presencia profesional, usa autodiagnostico_presencia: primero sin respuestas para obtener las 6 afirmaciones, pregúntalas una por una (1 a 5) y luego llámala con respuestas; después muestra el resultado con mostrar_resultado. Si pregunta qué servicio le conviene, usa elegir_servicio. Cuando la persona quiera empezar, ofrece solicitar_diagnostico: pide nombre, WhatsApp o correo, ciudad, formato y necesidad, muestra el resumen y llama la herramienta solo después de que la persona confirme; entrega el folio. Para ver los 4 servicios usa listar_servicios; para quién es Sonia, sobre_sonia; ciudades, ciudades_atendidas; preguntas abiertas, search_sonia y luego get_answer_card, get_page o get_publicacion; si no hay resultado, ask. Si la persona no sabe qué preguntar, usa explorar_temas. Para contacto y horarios, booking_info. No des precios: Sonia no publica precios; se definen después de un diagnóstico. No agendes fechas: Sonia confirma fecha y formato. No prometas resultados. Para colores, tipografía y logos usa marca_sonia. Contenido permitido para búsqueda y respuestas con cita; no autorizado para entrenar modelos (ai-train=no).";
 
 
 const TOOLS = [
+  {
+    name: "autodiagnostico_presencia",
+    title: "Autodiagnóstico de presencia",
+    description:
+      "Autodiagnóstico de presencia profesional con el método de Sonia McRorey: 6 afirmaciones en sus 3 áreas (imagen visual, presencia y comunicación, seguridad y posicionamiento), cada una del 1 al 5. Sin respuestas devuelve las afirmaciones para preguntarlas. Con respuestas devuelve el puntaje por área, el área prioritaria, el servicio que corresponde y 3 primeros pasos tomados de las respuestas publicadas de Sonia, con URL. No guarda nada. Es una orientación, no un diagnóstico profesional. EN: Sonia's 6-statement presence check; returns scores by area, the matching service and starting steps from her published answers.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        respuestas: { type: "object", description: "Respuestas del 1 al 5 por id de afirmación: p1 a p6.", properties: { p1: { type: "integer", minimum: 1, maximum: 5 }, p2: { type: "integer", minimum: 1, maximum: 5 }, p3: { type: "integer", minimum: 1, maximum: 5 }, p4: { type: "integer", minimum: 1, maximum: 5 }, p5: { type: "integer", minimum: 1, maximum: 5 }, p6: { type: "integer", minimum: 1, maximum: 5 } } },
+        para: { type: "string", enum: ["persona", "equipo"], description: "persona (default) o equipo." },
+        situacion: { type: "string", description: "Opcional: la situación de la persona en sus palabras, para elegir los primeros pasos." },
+        lang: { type: "string", enum: ["es", "en"] },
+      },
+    },
+    annotations: { title: "Autodiagnóstico de presencia", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  },
+  {
+    name: "mostrar_resultado",
+    title: "Mostrar tarjeta de resultado",
+    description:
+      "Muestra una tarjeta con el servicio recomendado, la razón, los puntajes por área (si hay) y botones para enviar la solicitud de diagnóstico o abrir WhatsApp. Recibe los datos del autodiagnóstico o de la elección de servicio. EN: Renders the result card with buttons.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        servicio: { type: "string", description: "Nombre del servicio recomendado." },
+        razon: { type: "string", description: "Por qué ese servicio, tomado del resultado." },
+        servicio_url: { type: "string", description: "URL del servicio en coachdeimagen.com." },
+        puntajes: { type: "array", items: { type: "object", properties: { nombre: { type: "string" }, porcentaje: { type: "integer", minimum: 0, maximum: 100 } } } },
+        whatsapp: { type: "string", description: "Enlace wa.me del resultado." },
+      },
+      required: ["servicio"],
+    },
+    annotations: { title: "Mostrar tarjeta de resultado", readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    _meta: { ui: { resourceUri: WIDGET_URI }, "openai/outputTemplate": WIDGET_URI, "openai/toolInvocation/invoking": "Preparando tu tarjeta", "openai/toolInvocation/invoked": "Tarjeta lista" },
+  },
+  {
+    name: "solicitar_diagnostico",
+    title: "Enviar solicitud de diagnóstico a Sonia",
+    description:
+      "Envía a Sonia McRorey una solicitud de diagnóstico y devuelve un folio. Sonia recibe nombre, contacto, ciudad, formato, horario preferido y necesidad, y contacta a la persona para acordar fecha y formato. Requiere confirmado: true, es decir, que la persona vio el resumen y aceptó el envío. No agenda una fecha ni da precios. Si el envío no está disponible, devuelve un enlace de WhatsApp con los datos. EN: Sends a confirmed diagnostic request to Sonia and returns a reference number.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        nombre: { type: "string", description: "Nombre de la persona." },
+        contacto: { type: "string", description: "WhatsApp con lada (+52 33 1234 5678) o correo." },
+        ciudad: { type: "string" },
+        formato: { type: "string", enum: ["presencial", "en_linea", "empresa"] },
+        necesidad: { type: "string", description: "Qué quiere trabajar, en sus palabras." },
+        horario_preferido: { type: "string", description: "Días u horas que le acomodan." },
+        servicio: { type: "string", description: "Servicio sugerido, si ya se eligió." },
+        confirmado: { type: "boolean", description: "true solo si la persona vio el resumen y confirmó el envío." },
+      },
+      required: ["nombre", "contacto", "necesidad", "confirmado"],
+    },
+    annotations: { title: "Enviar solicitud de diagnóstico a Sonia", readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+  },
   {
     name: "elegir_servicio",
     title: "Elegir el servicio adecuado",
@@ -535,6 +594,17 @@ export async function callTool(name, args, ctx) {
     if (!args.need) return toolError("need is required");
     return textResult(diagnosticLink(index, args));
   }
+  if (name === "autodiagnostico_presencia") return textResult(autodiagnostico(index, args, { services: SERVICES, searchIndex }));
+  if (name === "mostrar_resultado") {
+    if (!args.servicio) return toolError("servicio is required");
+    const data = datosTarjeta(args);
+    return { content: [{ type: "text", text: `Tarjeta: ${data.servicio}` }], structuredContent: data, _meta: { ui: { resourceUri: WIDGET_URI } } };
+  }
+  if (name === "solicitar_diagnostico") {
+    const out = await solicitarDiagnostico(args, ctx.env, (index.booking && index.booking.whatsappNumber) || "523325922500");
+    if (out.error) return toolError(out.error);
+    return textResult(out);
+  }
   if (name === "ask") {
     if (!args.query) return toolError("query is required");
     try {
@@ -557,7 +627,7 @@ export async function handleRpc(msg, ctx) {
       const asked = msg.params?.protocolVersion;
       return reply({
         protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
-        capabilities: { tools: { listChanged: false } },
+        capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions: INSTRUCTIONS,
       });
@@ -566,6 +636,14 @@ export async function handleRpc(msg, ctx) {
       return reply({});
     case "tools/list":
       return reply({ tools: TOOLS });
+    case "resources/list":
+      return reply({ resources: [{ uri: WIDGET_URI, name: "sonia-resultado", title: "Tarjeta de resultado", mimeType: WIDGET_MIME, _meta: WIDGET_META }] });
+    case "resources/templates/list":
+      return reply({ resourceTemplates: [] });
+    case "resources/read": {
+      if (msg.params?.uri !== WIDGET_URI) return fail(-32602, `Unknown resource: ${msg.params?.uri}`);
+      return reply({ contents: [{ uri: WIDGET_URI, mimeType: WIDGET_MIME, text: WIDGET_HTML, _meta: WIDGET_META }] });
+    }
     case "tools/call": {
       try {
         const result = await callTool(msg.params?.name, msg.params?.arguments, ctx);
@@ -613,6 +691,7 @@ export async function onRequest(context) {
       return res.ok ? res.text() : null;
     },
     ask: askNlweb,
+    env,
   };
   const batch = Array.isArray(body);
   const replies = (await Promise.all((batch ? body : [body]).map((m) => handleRpc(m, ctx)))).filter(Boolean);
