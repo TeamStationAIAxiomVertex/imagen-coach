@@ -52,7 +52,7 @@ const RESULTADOS_APROBADOS = [];
 const CONTACT = {
   phone: "+52 33 2592 2500",
   address: "WeWork | Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.",
-  hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
+  hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.; sábados en horario a coordinar.",
 };
 const CONTACT_ROUTE = "/contacto";
 
