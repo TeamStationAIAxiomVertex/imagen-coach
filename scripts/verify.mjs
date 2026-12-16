@@ -137,6 +137,7 @@ step("llms hub and spokes", () => {
   if (unreached.length) throw new Error(`${unreached.length} routes not in hub or spokes, e.g. ${unreached.slice(0, 5).join(", ")}`);
   return `hub + ${spokes.length} spokes cover ${canonical.length} routes`;
 });
+step("Sonia ontology", () => run("node", ["scripts/audit-sonia-ontology.mjs"]));
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
 step("determinism (rebuild, compare)", () => {

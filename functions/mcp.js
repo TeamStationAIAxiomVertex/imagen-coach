@@ -624,6 +624,16 @@ export async function callTool(name, args, ctx) {
   return null;
 }
 
+// Read-only entity graph built from Sonia's approved data (lib/sonia-ontology.mjs, written by the site build).
+const ONTOLOGY_PATH = "/agent/sonia-ontologia.jsonld";
+const ONTOLOGY_RESOURCE = {
+  uri: `${SITE}${ONTOLOGY_PATH}`,
+  name: "sonia-ontologia",
+  title: "Ontología de Sonia McRorey",
+  description: "Grafo de entidades con datos aprobados de Sonia McRorey: persona, servicios, diagnóstico inicial, credenciales, ciudades, horario, temas y tarjetas de respuesta, con relaciones tipadas e ids estables. Sin precios ni testimonios.",
+  mimeType: "application/ld+json",
+};
+
 export async function handleRpc(msg, ctx) {
   const reply = (result) => ({ jsonrpc: "2.0", id: msg.id, result });
   const fail = (code, message) => ({ jsonrpc: "2.0", id: msg.id ?? null, error: { code, message } });
@@ -645,10 +655,15 @@ export async function handleRpc(msg, ctx) {
     case "tools/list":
       return reply({ tools: TOOLS });
     case "resources/list":
-      return reply({ resources: [{ uri: WIDGET_URI, name: "sonia-resultado", title: "Tarjeta de resultado", mimeType: WIDGET_MIME, _meta: WIDGET_META }] });
+      return reply({ resources: [{ uri: WIDGET_URI, name: "sonia-resultado", title: "Tarjeta de resultado", mimeType: WIDGET_MIME, _meta: WIDGET_META }, ONTOLOGY_RESOURCE] });
     case "resources/templates/list":
       return reply({ resourceTemplates: [] });
     case "resources/read": {
+      if (msg.params?.uri === ONTOLOGY_RESOURCE.uri) {
+        const text = ctx.fetchAsset ? await ctx.fetchAsset(ONTOLOGY_PATH) : null;
+        if (!text) return fail(-32603, "Ontology not available");
+        return reply({ contents: [{ uri: ONTOLOGY_RESOURCE.uri, mimeType: ONTOLOGY_RESOURCE.mimeType, text }] });
+      }
       if (msg.params?.uri !== WIDGET_URI) return fail(-32602, `Unknown resource: ${msg.params?.uri}`);
       return reply({ contents: [{ uri: WIDGET_URI, mimeType: WIDGET_MIME, text: WIDGET_HTML, _meta: WIDGET_META }] });
     }

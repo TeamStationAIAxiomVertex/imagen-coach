@@ -11,6 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
+import { ONTOLOGY_ROUTE, soniaOntology } from "./sonia-ontology-data.mjs";
 import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsText, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
@@ -11661,6 +11662,7 @@ function openApiDoc(pages) {
     "/agent/publications.json": "Get publication and article signals.",
     "/agent/article-meta-cards.json": "Get canonical article URLs, SEO metadata and social-card metadata.",
     "/agent/pillar-ontology.json": "Get the Sonia-only source-grounded pillar ontology and editorial retrieval graph.",
+    [ONTOLOGY_ROUTE]: "Get Sonia's entity graph: person, services, credentials, cities, hours, topics and answer cards, with typed relations.",
     "/agent/ontology.json": "Get canonical ontology and terms.",
     "/agent/semantic-hubs.json": "Get static semantic hub definitions.",
     "/agent/geo-markets.json": "Get GEO market page definitions.",
@@ -11970,6 +11972,10 @@ async function writeAgentFiles(pages, clusters) {
   await writeJson("agent/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson(".well-known/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson("agent/pillar-ontology.json", pillarOntologyAgent());
+  // Entity graph over the approved December data (lib/sonia-ontology.mjs). Any validation error stops the build.
+  const sonia = soniaOntology();
+  if (sonia.errors.length) throw new Error(`Sonia ontology: ${sonia.errors.join("; ")}`);
+  await writeJson(ONTOLOGY_ROUTE.replace(/^\//, ""), sonia.ontology);
   await writeJson("agent/sonia-verbatim-route-evidence.json", soniaVerbatimRouteEvidence([
     ...pages,
     ...SEMANTIC_HUBS.map((hub) => ({ ...hub, type: "hub" })),
