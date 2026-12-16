@@ -34,6 +34,18 @@ if (stale.length) {
   process.exit(1);
 }
 
+// Owner fact (2026-12-16): the experience claim is "más de 15 años". Migrated articles said 13; no rendered page may.
+const wrongExperience = /(?:más|mas) de (\d+) años de experiencia/gi;
+const staleExperience = ["dist", "dist-raiz"].filter((out) => existsSync(path.join(ROOT, out)))
+  .flatMap((out) => walk(path.join(ROOT, out)))
+  .filter((file) => /\.(html|md|txt|json|jsonld)$/.test(file) && !file.endsWith(path.join("api", "mcp", "posts.json")))
+  .filter((file) => [...readFileSync(file, "utf8").matchAll(wrongExperience)].some((m) => Number(m[1]) !== 15))
+  .map((file) => path.relative(ROOT, file));
+if (staleExperience.length) {
+  console.log(`ERROR experience is not "más de 15 años" in ${staleExperience.length} file(s): ${staleExperience.slice(0, 5).join(", ")}`);
+  process.exit(1);
+}
+
 // The validator must catch each kind of bad fact. Break one thing at a time and expect an error.
 const broken = [
   ["dangling link", (g) => { g["@graph"].find((n) => n["@type"] === "Pregunta").responde_a = { "@id": "sonia:tema/no-existe" }; }],

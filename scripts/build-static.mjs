@@ -41,7 +41,9 @@ const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
 // Owner fact (2026-12-16): Sonia trained at Maison Aubele and started her business in 2011, not 2010.
 // The migrated pages keep their original text; every rendered page shows the corrected year.
 const LEGACY_AUBELE_YEAR = /(Maison Aubele\s*\()2010\)/g;
-const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500").replace(LEGACY_AUBELE_YEAR, "$12011)");
+// Owner fact (2026-12-16): the experience claim is "más de 15 años". Migrated articles said 13.
+const LEGACY_EXPERIENCE = /((?:más|mas) de )(?!15\b)\d+( años de experiencia)/gi;
+const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500").replace(LEGACY_AUBELE_YEAR, "$12011)").replace(LEGACY_EXPERIENCE, "$115$2");
 // PRECIOS: the single source for price text in the MCP server (booking_info, listar_servicios, elegir_servicio).
 // rango_aprobado stays EMPTY until Sonia approves her own words. Do not fill it from any other source.
 const PRECIOS = {
