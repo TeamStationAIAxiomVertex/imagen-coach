@@ -11,6 +11,7 @@ import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
+import { ONTOLOGY_ROUTE, soniaOntology } from "./sonia-ontology-data.mjs";
 import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsText, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
 
 let CANONICAL_PAGE_ROUTES = new Set();
@@ -37,7 +38,12 @@ const WHATSAPP = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interes
 // Sonia's previous WhatsApp number still appears in migrated article text.
 // The clean sources stay as migrated; every rendered page shows the current number.
 const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
-const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500");
+// Owner fact (2026-12-16): Sonia trained at Maison Aubele and started her business in 2011, not 2010.
+// The migrated pages keep their original text; every rendered page shows the corrected year.
+const LEGACY_AUBELE_YEAR = /(Maison Aubele\s*\()2010\)/g;
+// Owner fact (2026-12-16): the experience claim is "más de 15 años". Migrated articles said 13.
+const LEGACY_EXPERIENCE = /((?:más|mas) de )(?!15\b)\d+( años de experiencia)/gi;
+const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500").replace(LEGACY_AUBELE_YEAR, "$12011)").replace(LEGACY_EXPERIENCE, "$115$2");
 // PRECIOS: the single source for price text in the MCP server (booking_info, listar_servicios, elegir_servicio).
 // rango_aprobado stays EMPTY until Sonia approves her own words. Do not fill it from any other source.
 const PRECIOS = {
@@ -52,7 +58,7 @@ const RESULTADOS_APROBADOS = [];
 const CONTACT = {
   phone: "+52 33 2592 2500",
   address: "WeWork | Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México.",
-  hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
+  hours: "Solo con Citas: Lunes a viernes, de 9:00 a.m. a 6:00 p.m.; sábados en horario a coordinar.",
 };
 const CONTACT_ROUTE = "/contacto";
 
@@ -6418,7 +6424,7 @@ function aboutAuthorityContent(pages = [], clusters = []) {
       level: "Formación internacional",
       title: "Asesora de Imagen",
       organization: "Maison Aubele",
-      meta: "2010",
+      meta: "2011",
       region: "Argentina",
       text: "Base profesional en asesoría de imagen, estilo, percepción y lectura visual aplicada.",
     },
@@ -11661,6 +11667,7 @@ function openApiDoc(pages) {
     "/agent/publications.json": "Get publication and article signals.",
     "/agent/article-meta-cards.json": "Get canonical article URLs, SEO metadata and social-card metadata.",
     "/agent/pillar-ontology.json": "Get the Sonia-only source-grounded pillar ontology and editorial retrieval graph.",
+    [ONTOLOGY_ROUTE]: "Get Sonia's entity graph: person, services, credentials, cities, hours, topics and answer cards, with typed relations.",
     "/agent/ontology.json": "Get canonical ontology and terms.",
     "/agent/semantic-hubs.json": "Get static semantic hub definitions.",
     "/agent/geo-markets.json": "Get GEO market page definitions.",
@@ -11970,6 +11977,10 @@ async function writeAgentFiles(pages, clusters) {
   await writeJson("agent/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson(".well-known/sonia-source-corpus.json", soniaSourceCorpusAgent(pages, clusters));
   await writeJson("agent/pillar-ontology.json", pillarOntologyAgent());
+  // Entity graph over the approved December data (lib/sonia-ontology.mjs). Any validation error stops the build.
+  const sonia = soniaOntology();
+  if (sonia.errors.length) throw new Error(`Sonia ontology: ${sonia.errors.join("; ")}`);
+  await writeJson(ONTOLOGY_ROUTE.replace(/^\//, ""), sonia.ontology);
   await writeJson("agent/sonia-verbatim-route-evidence.json", soniaVerbatimRouteEvidence([
     ...pages,
     ...SEMANTIC_HUBS.map((hub) => ({ ...hub, type: "hub" })),

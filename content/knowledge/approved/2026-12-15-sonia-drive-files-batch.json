@@ -1,0 +1,1409 @@
+{
+  "batchId": "2026-12-15-sonia-drive-files-batch",
+  "language": "es-MX",
+  "sourceBoundary": "Sonia/Coach De Imagen only; Drive folder shared 2026-12-15 (final files 13, 15, 17, 19). Draft files 01, 02, 18 and all client testimonials excluded.",
+  "generatedAt": "2026-12-15T19:30:00-06:00",
+  "cards": [
+    {
+      "id": "halo-imagen-no-es-ropa-20261215",
+      "ontologyNode": "Imagen Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Siempre pensé que la imagen era la ropa. ¿Qué es realmente la imagen personal?",
+      "shortAnswer": "Para Sonia McRorey, la imagen es la idea que otras personas se forman de alguien, de una empresa o de un producto, y ocurre en la mente de quien percibe. Lo que la sostiene es lo que haces: comportamiento, gestos y lenguaje corporal. La ropa aporta coherencia y evita distorsiones en el mensaje.",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen personal"
+      ],
+      "evidenceTopics": [
+        "halo_imagen_no_es_ropa",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "464d1122a79074189c420a2ed031fe805d23e0d08844898b014dc3ece2bae3c3",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-dos-reglas-imagen-20261215",
+      "ontologyNode": "Imagen Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Cuáles son las dos reglas de imagen que enseña Sonia McRorey?",
+      "shortAnswer": "Primera: siempre estás comunicando; no elegir también comunica. Segunda: no puedes proyectar lo que no crees primero de ti. La autoestima y la seguridad son la imagen interna que se refleja hacia afuera.",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen personal"
+      ],
+      "evidenceTopics": [
+        "halo_dos_reglas_imagen",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "e7342467d184e4aa93e61f23750d7847d0fd41c6cfa14c29f6d8a4bf4fcf0af5",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-ropa-apariencia-imagen-20261215",
+      "ontologyNode": "Imagen Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Cuál es la diferencia entre ropa, apariencia e imagen?",
+      "shortAnswer": "La ropa es un elemento de la apariencia. La apariencia es el aspecto exterior: físico, piel, manos, higiene, arreglo y vestuario. La imagen es la percepción que otros construyen con todos los estímulos que emites. En palabras de Sonia: \"La imagen no se viste. Se comunica.\"",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen personal"
+      ],
+      "evidenceTopics": [
+        "halo_ropa_apariencia_imagen",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "a9d3c4a893f02fa6b2996d2110407e15550690c2c5ed92612e90d7625248cd5f",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-que-es-efecto-halo-20261215",
+      "ontologyNode": "Efecto Halo",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Qué es el efecto halo y por qué tratan mejor a quien se ve más arreglado?",
+      "shortAnswer": "El efecto halo hace que alguien te atribuya cualidades a partir de tu apariencia, aunque no sean necesariamente reales. Al inicio ayuda a generar confianza y abre la puerta. Después, lo que eres y lo que haces decide si esa primera impresión resulta coherente.",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "efecto halo"
+      ],
+      "evidenceTopics": [
+        "halo_que_es_efecto_halo",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "f7ba3cf6b9b96b9a4f9d1aff2ec6f13730359b1372ac9d8d0915449e28c0df9c",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-mala-primera-impresion-20261215",
+      "ontologyNode": "Efecto Halo",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Ya di una mala primera impresión en mi trabajo. ¿Todavía puedo cambiarla?",
+      "shortAnswer": "Sí, aunque requiere trabajo. Una primera impresión negativa cuesta revertirla porque somos seres visuales, pero la imagen es dinámica. Con el tiempo, lo que eres y lo que haces determina si los demás la consideran coherente.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "efecto halo"
+      ],
+      "evidenceTopics": [
+        "halo_mala_primera_impresion",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "fa6dfecaeea232f1e73f4fac809d0c4a040a9c5e1a487069476334e933020e22",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-imagen-identidad-20261215",
+      "ontologyNode": "Identidad",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Cuál es la diferencia entre imagen e identidad para Sonia McRorey?",
+      "shortAnswer": "\"La imagen abre, la identidad sostiene.\" La imagen se percibe y puede maquillarse; la identidad se vive y no puede fingirse. Imagen fuerte con identidad frágil se percibe como personaje; identidad fuerte con imagen descuidada es un mensaje desaprovechado; ambas alineadas dan una presencia creíble.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/coach-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "identidad"
+      ],
+      "evidenceTopics": [
+        "halo_imagen_identidad",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "4c8cd07d6c8ff59bc05912a4812cb6b7e78c7cc534d51f4675e033580a518050",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-fondo-forma-20261215",
+      "ontologyNode": "Fondo y Forma",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Qué significa fondo y forma en la imagen profesional?",
+      "shortAnswer": "La forma es lo visible: vestimenta, arreglo personal y lenguaje corporal. El fondo es lo que la sostiene: capacidades, criterio, comportamiento, actitud y cómo reaccionas ante lo inesperado. Para Sonia, ambos deben estar al mismo nivel.",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "fondo y forma"
+      ],
+      "evidenceTopics": [
+        "halo_fondo_forma",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "cdc54a882e8616c08d700e87829883fe43cbce5483ebe35e85d530fdd8d0ef97",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-ropa-nueva-basta-20261215",
+      "ontologyNode": "Imagen Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Estoy por invertir en ropa nueva para que me tomen más en serio. ¿Con eso basta?",
+      "shortAnswer": "No por sí sola. Sonia lo resume así: \"La ropa abre la puerta. Tus capacidades la sostienen.\" Si llegas muy bien vestido a una entrevista y después no cumples lo que prometiste, la imagen se pierde.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen personal"
+      ],
+      "evidenceTopics": [
+        "halo_ropa_nueva_basta",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "8dca99336dd5148a71a2c4139a2175e675dfc773bf155e5067d259b2f973bcc0",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "halo-disfraz-trabajo-20261215",
+      "ontologyNode": "Identidad",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Siento que me disfrazo para ir a trabajar y termino agotado. ¿Por qué me pasa?",
+      "shortAnswer": "Sostener un personaje desgasta: obliga a pensar todo el tiempo qué hacer y la incomodidad se comunica sin querer. Sonia trabaja para que adaptes tu estilo al código de tu industria sin dejar de ser tú, porque es más sencillo sostener quién eres.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "identidad"
+      ],
+      "evidenceTopics": [
+        "halo_disfraz_trabajo",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1t3JbjjVKJ_fcuORlLYZ1_Iuz3-837VXf"
+      ],
+      "sourceLocator": [
+        "13-preguntas-imagen-y-efecto-halo.md"
+      ],
+      "sourceHash": "d1cf2ca2bbd9c0bab7244edf842df10fed5664a620f0af71fd2cbcff4578b497",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-siete-estilos-20261215",
+      "ontologyNode": "Estilo Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Con qué estilos de vestir trabaja Sonia McRorey?",
+      "shortAnswer": "Trabaja con 7 estilos universales, entendidos como lenguajes visuales y no etiquetas: natural, romántico, clásico, elegante, dramático, creativo y seductor. Cada uno se asocia con una forma de liderar y tiene un lado potenciador y uno limitante.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "estilo personal"
+      ],
+      "evidenceTopics": [
+        "estilo_siete_estilos",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "4894b52201e6fb99fdd2f7c2e8fd40a29aae62d42b0792703a6449d9cea3a816",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-potenciador-limitante-20261215",
+      "ontologyNode": "Estilo Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Por qué con cierta ropa me siento yo y con otra me siento disfrazada?",
+      "shortAnswer": "Cada estilo tiene dos caras. El potenciador reúne tus fortalezas y se vive como libertad y autenticidad. El limitante refleja creencias que bloquean y se percibe como esfuerzo. Una señal: si te acomodas la ropa todo el día o piensas en qué van a decir, probablemente es tu lado limitante.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "estilo personal"
+      ],
+      "evidenceTopics": [
+        "estilo_potenciador_limitante",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "9ab712573133e60b3a90207e76e7aaf16db6fa3dedbe914114ea57cbc9864fdd",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-test-coaching-20261215",
+      "ontologyNode": "Estilo Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey aplica un test de estilo?",
+      "shortAnswer": "Sí, según las necesidades de cada persona. Usa un test que proviene del coaching de imagen y revela tu estilo potenciador, tu acento y tu limitante, con la luz y la sombra de cada estilo. Sonia evalúa qué test o herramienta conviene en cada caso.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "estilo personal"
+      ],
+      "evidenceTopics": [
+        "estilo_test_coaching",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "26c6d6550180dc3bd46a579f078144ba5fd69fc66cd4171a85f92ec4df53dbe4",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-codigo-vestimenta-20261215",
+      "ontologyNode": "Código de Vestimenta",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "En mi trabajo hay código de vestimenta. ¿Cómo sigo siendo yo sin romper las reglas?",
+      "shortAnswer": "\"El código marca el rango; tu estilo, la forma.\" Los códigos van de formal a casual de negocios y casual. Tu estilo puede expresarse dentro de cualquiera; cambia la manera de expresarlo según industria, cargo, lugar y lo que tu cliente necesita ver para confiar.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "código de vestimenta"
+      ],
+      "evidenceTopics": [
+        "estilo_codigo_vestimenta",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "c4fd253107a5bd2efd1651cb525c1d242e7c602ba248f69d893ae0413327481e",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-colorimetria-servicio-20261215",
+      "ontologyNode": "Colorimetría",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Qué incluye la colorimetría con Sonia McRorey?",
+      "shortAnswer": "Su servicio \"Descubre tu paleta personal\" es práctico: revisas tu ropa y tu maquillaje con Sonia para identificar los colores que iluminan tu rostro, comprar sin impulsos y coordinar tu clóset. En mujeres incluye el tono del maquillaje. Hay versión completa de 4 horas y exprés de 2 horas, en línea o presencial.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "colorimetría"
+      ],
+      "evidenceTopics": [
+        "estilo_colorimetria_servicio",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb",
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "9dfc383b01bdadd721d6a317d38256f83c158ca9b3ef83f78c15255b49c9a251",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-analisis-rostro-20261215",
+      "ontologyNode": "Análisis de Rostro",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey hace análisis de rostro para hombres y mujeres?",
+      "shortAnswer": "Sí. El análisis de rostro ayuda a elegir con intención lo que armoniza con tu cara. En mujeres incluye aretes, collares, escotes, lentes y sombreros. En hombres incluye lentes, cuellos de camisa, corbatas, barba, bigote y sombrero.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "análisis de rostro"
+      ],
+      "evidenceTopics": [
+        "estilo_analisis_rostro",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "13a857d67f661085c4574db02b97ef7881c53f20375f25cc3e14137569409f00",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-tu-cuerpo-mejor-amigo-20261215",
+      "ontologyNode": "Análisis de Cuerpo",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Cambié de peso o fui mamá y nada de mi ropa me queda. ¿Qué servicio me ayuda?",
+      "shortAnswer": "\"Tu Cuerpo, Tu Mejor Amigo\" es un análisis de cuerpo, contextura y proporción para hombres y mujeres: aprendes qué cortes y siluetas te favorecen y por qué. Su frase: \"Tu cuerpo no necesita cambiar, necesita ser comprendido.\" Se puede combinar con el Clóset Estratégico.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "análisis de cuerpo"
+      ],
+      "evidenceTopics": [
+        "estilo_tu_cuerpo_mejor_amigo",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb",
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "73e2be84842d4a0e25fd96087cc630ba16071821e827171b540595232b82a4f0",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-closet-estrategico-20261215",
+      "ontologyNode": "Guardarropa",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Tengo el clóset lleno y nada que ponerme. ¿Sonia McRorey revisa mi clóset a domicilio?",
+      "shortAnswer": "Sí, con el Clóset Estratégico. No es organizar ni indicarte qué tirar: se revisa prenda por prenda qué se queda, qué se transforma y qué se va, se crean combinaciones nuevas y una lista de compras inteligente. Puede ser en línea, en el espacio de Sonia o a domicilio en Guadalajara y Zapopan; la versión completa dura 5 horas y la exprés 2.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/guadalajara/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "guardarropa"
+      ],
+      "evidenceTopics": [
+        "estilo_closet_estrategico",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb",
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "3c30d77bc3da00660d1e09926db1e391b742f56a9e447b4339494da58c2edec3",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-experiencia-shopping-20261215",
+      "ontologyNode": "Personal Shopper",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Hay personal shopper en Guadalajara para comprar en Andares o Galerías?",
+      "shortAnswer": "Sonia McRorey ofrece la Experiencia Shopping en Guadalajara y Zapopan: te acompaña en las tiendas, en tiempo real y con un presupuesto acordado antes, para encontrar lo que te potencia. Hay versiones Essential (3 horas), Platinum (6 horas) y Gold (día completo), de preferencia en Andares y Galerías. También organiza viajes de compras a Estados Unidos.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/guadalajara/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "personal shopper"
+      ],
+      "evidenceTopics": [
+        "estilo_experiencia_shopping",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb",
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "453e391dcc4c442688ce7945190c2dc4db8678512829ea5f9092966c7d31461c",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "estilo-plan-30-dias-20261215",
+      "ontologyNode": "Estilo Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Después de una asesoría vuelvo a lo de siempre. ¿Cómo hago que el cambio dure?",
+      "shortAnswer": "Sonia propone un plan de 30 días: semana 1, observa qué te pones y cómo te sientes; semana 2, aparta lo que sostiene tu lado limitante; semana 3, crea tres combinaciones dentro de tu código; semana 4, preséntate con intención y observa la respuesta. \"La coherencia se entrena.\"",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "estilo personal"
+      ],
+      "evidenceTopics": [
+        "estilo_plan_30_dias",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1nkanNeOSzfnDD9N-VfeHKYHcYCitJWrb"
+      ],
+      "sourceLocator": [
+        "15-preguntas-estilo-y-servicios-visibles.md"
+      ],
+      "sourceHash": "71fb07cf737dd1fbaeb4ff0cba90c58fa9bdb99b7426f44759da2658bfde4ba1",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-imagen-empresa-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Una empresa también tiene imagen?",
+      "shortAnswer": "Sí. Una empresa se percibe por fuera, por clientes y mercado, y por dentro, por sus colaboradores. Para Sonia McRorey, los colaboradores son una extensión de la imagen de la empresa, por eso lo que la empresa es y lo que muestra deben estar alineados.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_imagen_empresa",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "67d043e5a728ce19b8c32a70804dd55b8c46c8c3b5d548090be04c8b1a7695fe",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-sostener-codigo-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Ya escribimos el código de vestimenta, pero no se cumple. ¿Qué necesita el equipo para sostenerlo?",
+      "shortAnswer": "Antes de cumplir cualquier código, un equipo necesita pertenecer, ser visto, ser escuchado y sentirse seguro. Si falta una, la norma se vive como imposición. Sonia lo dice así: \"No es un problema de ropa. Es un problema de necesidades.\"",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_sostener_codigo",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "92bb0d0b4d89ee0cd76d26d555d56ad82a6d4c07f333cdcab152a9c4e0b279c4",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-generaciones-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "El personal joven no respeta el código de vestimenta. ¿Qué hacemos?",
+      "shortAnswer": "Es la solicitud más frecuente que recibe Sonia de empresas en Guadalajara, Monterrey y Ciudad de México, y suele ser generacional. Sonia escucha a la dirección y al equipo, explica el porqué y el para qué, y construye un punto medio con acuerdos claros, por ejemplo un zapato de piso formal en vez de tenis.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_generaciones",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "cd87fbc359e7e94a48b5b932eac763b71cdd98848cb9ae4cebcf24256cd0b5cd",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-diagnostico-previo-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Solo necesitamos un taller rápido. ¿Por qué Sonia McRorey hace un diagnóstico antes?",
+      "shortAnswer": "Porque cada empresa es distinta. Sonia indaga la realidad actual y la necesidad real, no solo los temas pedidos, para proponer algo adaptado y no genérico. Si una solución no se va a sostener, lo dice. La implementación corresponde a la dirección y a la operación.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_diagnostico_previo",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "af821346ca228e89bed6463fa2a48c57f8bcf9575c81b0eab683669683cde638",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-temas-talleres-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Qué temas incluye un taller de imagen empresarial con Sonia McRorey?",
+      "shortAnswer": "Imagen institucional y coherencia de marca, códigos de vestimenta y arreglo personal, comunicación verbal y no verbal, presencia ejecutiva en juntas y videollamadas, y etiqueta y protocolo empresarial. De forma opcional, protocolo en comidas de negocios. También diseña uniformes o manuales de imagen junto con la empresa.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_temas_talleres",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "ae098cfb9d7705303a9dd397909b05ed407cf00219c2ad4270e6008b3acce910",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-stps-cfdi-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey emite factura CFDI y constancias de la STPS?",
+      "shortAnswer": "Emite factura CFDI y cuenta con opinión de cumplimiento 32-D. No está registrada ante la STPS como agente capacitador externo; puede firmar constancias cuando la empresa registra el taller como capacitación interna en SIRCE.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_stps_cfdi",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "a3591d2309a60ba75d0e698eb3410e72e1668dbc82143feae695cf88c31c91f2",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-cotizacion-condiciones-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Cómo cotiza Sonia McRorey un taller para empresas?",
+      "shortAnswer": "Cada propuesta se arma después de conocer la realidad de la empresa, el tamaño de los grupos, los perfiles y la profundidad que se busca. Sonia no publica precios. Pide un anticipo al confirmar la fecha; con alta de proveedores y crédito, las condiciones se acuerdan. Viajes y viáticos pueden correr por cuenta del cliente.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_cotizacion_condiciones",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md"
+      ],
+      "sourceHash": "0d1abbbfdb67e72e48992946f540916b90a2dc08dd46211a259d6b027f2a80ed",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "empresas-idioma-sedes-20261215",
+      "ontologyNode": "Imagen Empresarial",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Tenemos sedes en varias ciudades. ¿Sonia McRorey trabaja en línea y en qué idioma?",
+      "shortAnswer": "Sí. Trabaja presencial en Guadalajara y Zapopan, en línea con cualquier ciudad y viaja para servicios empresariales. También va a plantas fuera de la zona urbana, con costo de traslado cuando la distancia lo pide. Los servicios para empresas, talleres y conferencias son en español.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/talleres/",
+        "/guadalajara/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "imagen empresarial"
+      ],
+      "evidenceTopics": [
+        "empresas_idioma_sedes",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "17-preguntas-empresas.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1k-oqtn6bkj6oWjr7Rijb_T3vQr0zzQhj",
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "17-preguntas-empresas.md",
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "bfa6c01fbe343d5db6121476e2abc2452a3e063fc070214fe568ba73cb2446d7",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-coach-certificada-gdl-20261215",
+      "ontologyNode": "Coach de Imagen en Guadalajara",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "Busco una coach de imagen certificada en Guadalajara o Zapopan. ¿Quién es Sonia McRorey?",
+      "shortAnswer": "Sonia McRorey es Coach de Imagen y Consultora de Imagen Internacional con base en Guadalajara y más de 15 años de experiencia. Está certificada en Coaching de Imagen (María Pínola Grupo Imagen, 2021) y en Psicología de la Imagen (Domingo Delgado, 2022), y es miembro activo de AICI. Atiende con cita en Guadalajara y Zapopan.",
+      "routePriority": [
+        "/sobre-sonia-mcrorey-asesora-de-imagen/",
+        "/guadalajara/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "coach de imagen en guadalajara"
+      ],
+      "evidenceTopics": [
+        "busqueda_coach_certificada_gdl",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "f230c451e45908c023bc85bd8c7b114742daca09ab284a61a391741a8326c978",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-aici-guadalajara-20261215",
+      "ontologyNode": "AICI",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Hay consultoras de imagen en Guadalajara que sean miembros de AICI?",
+      "shortAnswer": "Sí. Sonia McRorey es miembro activo de AICI (Asociación Internacional de Consultores de Imagen) y fue Vicepresidenta del Capítulo y VP de Educación de AICI Capítulo México Guadalajara de 2024 a 2026.",
+      "routePriority": [
+        "/sobre-sonia-mcrorey-asesora-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "aici"
+      ],
+      "evidenceTopics": [
+        "busqueda_aici_guadalajara",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "e2c99dab3518af6a0c641dbb52ae62b753212b4c523a9eda287c79898a81e1fe",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-trayectoria-20261215",
+      "ontologyNode": "Trayectoria",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Qué trayectoria tiene Sonia McRorey como consultora de imagen?",
+      "shortAnswer": "Inició en Buenos Aires y se consolidó en Paraguay, donde fue pionera en formar asesoras y asesores de imagen; también ha formado profesionales en México. Vivió 6 años y medio en Tijuana, fue conferencista en CETYS Universidad y en UMAG, y ha tenido clientes en México, Estados Unidos, Colombia, El Salvador, Argentina y Holanda.",
+      "routePriority": [
+        "/sobre-sonia-mcrorey-asesora-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "trayectoria"
+      ],
+      "evidenceTopics": [
+        "busqueda_trayectoria",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "7cbc704b5a39e6206dfa74f1fd0404c7fc8c79be3febce46d135fe02c037d6af",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-stylist-vs-coach-20261215",
+      "ontologyNode": "Coaching de Imagen",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Necesito un stylist, un consultor de imagen o un coach de imagen?",
+      "shortAnswer": "Sonia McRorey trabaja como coach de imagen: no se limita a la ropa y al look. Integra imagen interna y externa, fondo y forma, sistema nervioso y creencias, porque la vestimenta abre la puerta pero lo que sostiene la primera impresión es cómo actúas y lo que crees de ti.",
+      "routePriority": [
+        "/coach-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "coaching de imagen"
+      ],
+      "evidenceTopics": [
+        "busqueda_stylist_vs_coach",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "4cec401574d0190b158b8375f608a0c6a8103151b4efba24a699847263b7a89a",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-precio-diagnostico-20261215",
+      "ontologyNode": "Diagnóstico",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Cuánto cuesta una asesoría de imagen con Sonia McRorey y cómo empiezo?",
+      "shortAnswer": "Sonia no publica precios. Cada propuesta se arma según tu caso después de un diagnóstico gratuito de 30 minutos en línea. Para solicitarlo, escribe por WhatsApp al +52 33 2592 2500.",
+      "routePriority": [
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "diagnóstico"
+      ],
+      "evidenceTopics": [
+        "busqueda_precio_diagnostico",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "3cc16d04196cf25177ae4dc11211eff0e6ed5cd930db9663686a383f4b4ba6d5",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-despues-40-50-20261215",
+      "ontologyNode": "Coaching de Imagen",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Puedo cambiar mi imagen después de los 40 o los 50?",
+      "shortAnswer": "Sí. Para Sonia McRorey, las personas en esta etapa están en su mejor momento. Primero se identifican objetivos, metas, necesidades y contexto, y desde ahí se trabaja la imagen. Trabaja con hombres y mujeres en esta etapa.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "coaching de imagen"
+      ],
+      "evidenceTopics": [
+        "busqueda_despues_40_50",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "446d331b2c82168b7730b20cc23a0a4d08c37e1d3f9b257386ea1fa28c1d94dd",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-presencial-horario-20261215",
+      "ontologyNode": "Modalidades",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey atiende en persona o en línea, y en qué horario?",
+      "shortAnswer": "En ambas. Presencial en Guadalajara y Zapopan, con cita, de lunes a viernes de 9:00 a 18:00 y sábados en horario a coordinar. En línea atiende cualquier ciudad de México y otros países. Da asesoría personal en inglés solo a personas; empresas y talleres son en español.",
+      "routePriority": [
+        "/contacto/",
+        "/guadalajara/"
+      ],
+      "anchorPhrases": [
+        "modalidades"
+      ],
+      "evidenceTopics": [
+        "busqueda_presencial_horario",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "ff0d543916c7417293e226a509a58567d2369d252b90431e9c0bf41c02ea4d94",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-ia-vs-especialista-20261215",
+      "ontologyNode": "Colorimetría",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Vale la pena una colorimetría con una persona si la IA la hace con una foto?",
+      "shortAnswer": "Para Sonia McRorey, el resultado de una IA depende de cómo se entrenó. La diferencia principal es que una persona observa lo que te cuesta identificar, usa tu propia ropa y te da ejemplos para que reconozcas tus colores y los apliques en tu día a día.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "colorimetría"
+      ],
+      "evidenceTopics": [
+        "busqueda_ia_vs_especialista",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "ba43d41ce81156b462dccde94fcd4ab9fc67adfab4431562fe65e5e91da38e27",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-figuras-publicas-20261215",
+      "ontologyNode": "Presencia Ejecutiva",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey trabaja imagen política o de figuras públicas?",
+      "shortAnswer": "Con figuras públicas sí; imagen política como tal, no. Ha preparado a funcionarias y funcionarios para postularse a cargos electorales y de juez, y prepara a ejecutivas y ejecutivos para entrevistas por cargos públicos o privados.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "presencia ejecutiva"
+      ],
+      "evidenceTopics": [
+        "busqueda_figuras_publicas",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "32fe09cd9fb2f38340dfd82b120db4777f49a294149045f27362b4fbb5a433e5",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    },
+    {
+      "id": "busqueda-marca-personal-fotos-20261215",
+      "ontologyNode": "Marca Personal",
+      "userIntent": "sonia_drive_files_2026_12",
+      "question": "¿Sonia McRorey asesora sesiones de fotos corporativas y marca personal?",
+      "shortAnswer": "Sí, cuando se le solicita. Trabaja la marca personal de líderes, empresarios y profesionistas independientes para que tu imagen comunique lo mismo que tu marca y tu promesa de valor: lo que muestras debe coincidir con lo que entregas.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "marca personal"
+      ],
+      "evidenceTopics": [
+        "busqueda_marca_personal_fotos",
+        "sonia_source",
+        "sonia_drive_2026_12"
+      ],
+      "sourceSignals": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "conversionBridge": "Orientar al diagnóstico con Sonia por WhatsApp sin inventar disponibilidad.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda ni disponibilidad.",
+        "Solo fuentes de Sonia McRorey; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceIds": [
+        "1QoSuVrKEak1jNvGhv5QDfxv_iDYNmiYZ"
+      ],
+      "sourceLocator": [
+        "19-preguntas-busquedas-guadalajara-y-mexico.md"
+      ],
+      "sourceHash": "bb3a6dd2137ece2cad44d5a14363d2f2597cb1504d8896766e559a70261ba308",
+      "sourceVersion": "2026-12-15-sonia-drive-files-batch-provenance-v1",
+      "contentMode": "editorial_synthesis_from_reviewed_sonia_sources"
+    }
+  ]
+}

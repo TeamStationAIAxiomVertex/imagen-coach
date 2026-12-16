@@ -1,0 +1,7 @@
+{
+ "test": "if [ -d node_modules ]; then npm run -s verify; else echo 'GATE-PARTIAL: npm run verify not run, node_modules is missing, run npm ci first'; fi",
+ "timeout": 900,
+ "max_rounds": 5,
+ "tail_lines": 40,
+ "skip": []
+}

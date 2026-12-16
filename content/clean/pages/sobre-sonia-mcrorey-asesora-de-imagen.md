@@ -61,7 +61,7 @@ Guadalajara (
 • Miembro activo de la
 Asociación Internacional de Consultores de Imagen
 (AICI)
-Asesora de Imagen por Maison Aubele (2010) – Argentina
+Asesora de Imagen por Maison Aubele (2011) – Argentina
 Asesora de Imagen Personal y Empresarial por Garbo Imagen (2012) – Uruguay
 Imagen Masculina por Rossy Garbbez (2014) – México
 Comunicación Verbal y No Verbal por Rossy Garbbez (2015) – México

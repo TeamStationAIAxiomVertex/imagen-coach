@@ -1,0 +1,37 @@
+{
+ "hooks": {
+  "SessionStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "timeout": 30
+     }
+    ]
+   }
+  ],
+  "PreToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "timeout": 15
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "timeout": 960
+     }
+    ]
+   }
+  ]
+ }
+}

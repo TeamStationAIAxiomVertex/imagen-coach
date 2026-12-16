@@ -20,18 +20,20 @@ const SITE = "https://coachdeimagen.com";
 const WA = "https://wa.me/523325922500";
 
 export const SERVICES = [
-  { id: "asesoria-de-imagen", nombre: "Asesoría de Imagen Integral", para: "Ordenar estilo, color, rostro, guardarropa e identidad visual.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/" },
-  { id: "coaching-de-imagen", nombre: "Coaching de Imagen Estratégica", para: "Confianza visible, comunicación y percepción ejecutiva.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/" },
+  { id: "asesoria-de-imagen", nombre: "Asesoría de Imagen Integral", para: "Ordenar estilo, color, rostro, guardarropa e identidad visual.", incluye: ["Estilo que Lidera", "Colorimetría: Descubre tu paleta personal", "Análisis de rostro", "Tu Cuerpo, Tu Mejor Amigo (análisis de cuerpo)", "Clóset Estratégico (también a domicilio)", "Experiencia Shopping en Guadalajara y Zapopan"], url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/" },
+  { id: "coaching-de-imagen", nombre: "Coaching de Imagen Estratégica", para: "Confianza visible, comunicación y percepción ejecutiva.", incluye: ["Sesiones individuales en línea de coaching de imagen", "Test de estilo desde el coaching, según cada caso"], url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/" },
   { id: "seguridad-posicionamiento", nombre: "Coaching de Seguridad y Posicionamiento Profesional", para: "Sostener decisiones, visibilidad, liderazgo y crecimiento profesional.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/coaching-de-abundancia/" },
-  { id: "talleres", nombre: "Imagen Empresarial y Talleres", para: "Equipos, marcas y organizaciones.", url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/talleres/" },
+  { id: "talleres", nombre: "Imagen Empresarial y Talleres", para: "Equipos, marcas y organizaciones.", incluye: ["Diagnóstico para empresas", "Talleres: código de vestimenta, comunicación no verbal, presencia ejecutiva, etiqueta y protocolo", "Conferencias", "Experiencias de imagen para marcas", "Uniformes o manuales de imagen, junto con la empresa"], url: "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/talleres/" },
 ];
 
 export const CONTACT = {
   whatsapp: WA, telefono: "+52 33 2592 2500", canal_principal: "WhatsApp",
   pagina_contacto: "https://coachdeimagen.com/contacto/",
   direccion: "WeWork, Av. Adolfo López Mateos Norte 95, Col. Italia Providencia, Guadalajara, Jalisco, 44648, México",
-  horario: "Solo con cita, lunes a viernes, de 9:00 a.m. a 6:00 p.m.",
-  modalidades: ["Presencial en Guadalajara", "Por video para México y LATAM", "Viaje corporativo para conferencias y empresas"],
+  horario: "Solo con cita, lunes a viernes, de 9:00 a.m. a 6:00 p.m.; sábados en horario a coordinar.",
+  primer_paso: "Diagnóstico de 30 minutos en línea, sin costo, para entender el caso y elegir el servicio.",
+  idiomas: "Asesoría personal en español o inglés; servicios para empresas, talleres y conferencias solo en español.",
+  modalidades: ["Presencial en Guadalajara y Zapopan", "Por video para México y LATAM", "Viaje corporativo para conferencias y empresas"],
 };
 
 // Hub and FAQ pages used when the person does not know which service fits.
@@ -104,11 +106,17 @@ export const PERFIL = {
   },
   experiencia: "Más de 15 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
   formacion: [
-    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
+    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2011, Argentina)",
     "Especialista en Imagen Masculina y Comunicación Verbal y No Verbal, Rossy Garbbez (2014 a 2015, México)",
+    "Especialización en Coach de Imagen, María Pínola Grupo Imagen (2021, Argentina, en línea)",
+    "Psicología de la Imagen, Domingo Delgado (2022, España, en línea)",
   ],
+  membresias: "Miembro activo de AICI (Asociación Internacional de Consultores de Imagen).",
+  conferencias: ["CETYS Universidad, Tijuana", "UMAG, Puebla"],
+  experiencia_internacional: "Pionera en la formación de asesoras y asesores de imagen en Paraguay; también ha formado profesionales en México. Vivió 6 años y medio en Tijuana. Clientes en México, Estados Unidos, Colombia, El Salvador, Argentina y Holanda.",
+  atiende: "Mujeres, hombres, empresas y marcas.",
   trayectoria: "Formada en Buenos Aires; ejerció en Paraguay, Argentina, Tijuana (Baja California) y hoy en Guadalajara, con clientes en México, LATAM y Estados Unidos.",
-  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2010).",
+  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2011).",
   perfiles: {
     sitio: "https://coachdeimagen.com",
     linkedin: "https://www.linkedin.com/in/smcasesoradeimagen/",
@@ -616,6 +624,16 @@ export async function callTool(name, args, ctx) {
   return null;
 }
 
+// Read-only entity graph built from Sonia's approved data (lib/sonia-ontology.mjs, written by the site build).
+const ONTOLOGY_PATH = "/agent/sonia-ontologia.jsonld";
+const ONTOLOGY_RESOURCE = {
+  uri: `${SITE}${ONTOLOGY_PATH}`,
+  name: "sonia-ontologia",
+  title: "Ontología de Sonia McRorey",
+  description: "Grafo de entidades con datos aprobados de Sonia McRorey: persona, servicios, diagnóstico inicial, credenciales, ciudades, horario, temas y tarjetas de respuesta, con relaciones tipadas e ids estables. Sin precios ni testimonios.",
+  mimeType: "application/ld+json",
+};
+
 export async function handleRpc(msg, ctx) {
   const reply = (result) => ({ jsonrpc: "2.0", id: msg.id, result });
   const fail = (code, message) => ({ jsonrpc: "2.0", id: msg.id ?? null, error: { code, message } });
@@ -637,10 +655,15 @@ export async function handleRpc(msg, ctx) {
     case "tools/list":
       return reply({ tools: TOOLS });
     case "resources/list":
-      return reply({ resources: [{ uri: WIDGET_URI, name: "sonia-resultado", title: "Tarjeta de resultado", mimeType: WIDGET_MIME, _meta: WIDGET_META }] });
+      return reply({ resources: [{ uri: WIDGET_URI, name: "sonia-resultado", title: "Tarjeta de resultado", mimeType: WIDGET_MIME, _meta: WIDGET_META }, ONTOLOGY_RESOURCE] });
     case "resources/templates/list":
       return reply({ resourceTemplates: [] });
     case "resources/read": {
+      if (msg.params?.uri === ONTOLOGY_RESOURCE.uri) {
+        const text = ctx.fetchAsset ? await ctx.fetchAsset(ONTOLOGY_PATH) : null;
+        if (!text) return fail(-32603, "Ontology not available");
+        return reply({ contents: [{ uri: ONTOLOGY_RESOURCE.uri, mimeType: ONTOLOGY_RESOURCE.mimeType, text }] });
+      }
       if (msg.params?.uri !== WIDGET_URI) return fail(-32602, `Unknown resource: ${msg.params?.uri}`);
       return reply({ contents: [{ uri: WIDGET_URI, mimeType: WIDGET_MIME, text: WIDGET_HTML, _meta: WIDGET_META }] });
     }

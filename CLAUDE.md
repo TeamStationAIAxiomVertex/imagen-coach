@@ -9,6 +9,19 @@ Agent entry point for this repository. Read these before changing anything:
 
 A change is done only when `npm run verify` passes on the final revision and you have read its ledger. Do not report a change as complete, push deploy-facing work, or open a PR on a failing or unrun verify. If a step cannot run here, say which step and why; never substitute a weaker check without saying so.
 
+## Enforced harness
+
+Hooks in `.claude/settings.json` enforce the definition of done. They load when a Claude Code session starts in this folder.
+
+1. **Done gate.** When any file changed, docs and content included, `npm run verify` runs at the end of the turn. A failing step sends the work back, up to 5 rounds. Never weaken a check to pass.
+2. **Say what the gate says.** PASS means verify passed. PARTIAL, UNVERIFIED or FAILED means the work is not complete. Quote the GATE and TOK lines in the report.
+3. **Ask first.** Sends, pushes, merges, Cloudflare deploys, secrets, registry publishing and harness edits need the owner's yes.
+4. **Audit.** Results go in a hash chained log in `.claude/harness/logs/`, which is never committed. Check it with `python3 -B .claude/harness/harness.py verify`.
+5. **Learn.** A step that fails in 2 sessions asks for one lesson. Propose it. Only the owner turns a rule on, in `.claude/harness/rules.json`.
+6. **Before a push**, run `python3 -B .claude/harness/harness.py push`. Do not push if it says STOPPED.
+
+If a permission prompt or safety lock stops a step, name it and continue with the rest. Do not work around it.
+
 ## Order of work
 
 Infrastructure, build and pipeline fixes land on `main` before front-end, SEO or content changes. Front-end branches rebase onto `main` after infrastructure merges and must pass `npm run verify` again.

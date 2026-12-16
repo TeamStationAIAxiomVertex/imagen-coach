@@ -17,7 +17,7 @@ Después de casi 15 años de trayectoria, entendí que mi marca necesitaba refle
 Porque hoy, más que nunca, la imagen no es solo lo que ves… es lo que sostienes.
 De Asesora de Imagen a guía integral en Imagen & Abundancia
 Mi recorrido profesional construido en Argentina, Paraguay y México está sostenido en formación, experiencia y una transformación personal profunda:
-Asesora de Imagen – Maison Aubele (2010)
+Asesora de Imagen – Maison Aubele (2011)
 Imagen Personal y Empresarial – Garbo Imagen (2012)
 Imagen Masculina – Rossy Garbbez (2014)
 Comunicación Verbal y No Verbal – Rossy Garbbez (2015)

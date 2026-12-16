@@ -61,6 +61,15 @@ function report() {
 
 const sourceStatusBefore = git(["status", "--porcelain"]);
 
+// Every tracked browser and build script must parse. The build copies
+// script.js as is, so a syntax error there would otherwise ship unnoticed.
+step("scripts parse (node --check)", () => {
+  const files = git(["ls-files", "*.js", "*.mjs"]).split("\n").filter(Boolean);
+  const broken = files.filter((file) => spawnSync(process.execPath, ["--check", file], { cwd: ROOT }).status !== 0);
+  if (broken.length) throw new Error(`syntax error in ${broken.join(", ")}`);
+  return `${files.length} files`;
+});
+
 step("build main site", () => run("node", ["scripts/build-static.mjs"]));
 step("validate main site", () => run("node", ["scripts/validate-build.mjs"]));
 step("build La Raíz", () => run("node", ["scripts/build-raiz.mjs"]));
@@ -128,6 +137,7 @@ step("llms hub and spokes", () => {
   if (unreached.length) throw new Error(`${unreached.length} routes not in hub or spokes, e.g. ${unreached.slice(0, 5).join(", ")}`);
   return `hub + ${spokes.length} spokes cover ${canonical.length} routes`;
 });
+step("Sonia ontology", () => run("node", ["scripts/audit-sonia-ontology.mjs"]));
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
 step("determinism (rebuild, compare)", () => {
