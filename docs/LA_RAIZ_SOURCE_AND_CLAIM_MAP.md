@@ -25,7 +25,7 @@ This file governs the public program page at `https://raiz.coachdeimagen.com/`. 
 - Author and facilitator: Sonia McRorey.
 - Public experience statement: more than 15 years of professional experience.
 - Public professional role: Vice President and VP of Education, AICI Guadalajara, 2024-2026.
-- Public international formation signals: Maison Aubele (2010), Garbo Imagen (2012), Colegio de Imagen Pública (2019) and Psicología de la Imagen with Domingo Delgado (2022).
+- Public international formation signals: Maison Aubele (2011), Garbo Imagen (2012), Colegio de Imagen Pública (2019) and Psicología de la Imagen with Domingo Delgado (2022).
 - Editorial review date for this edition: July 12, 2026.
 - Approved public testimonials: Ángel, Ana Marce, Mariana, Ángeles, Linda and Loreto, using the complete wording selected by Sonia on pages 16-17 of the July 2026 program presentation.
 - Approved inclusion set: 9 live sessions; exclusive WhatsApp group with weekly audios and activations; digital material with practical exercises; group accompaniment throughout; and a process addressing the relationship with money, body and energy.

@@ -19,6 +19,21 @@ if (existsSync(built) && readFileSync(built, "utf8") !== `${JSON.stringify(ontol
 }
 if (errors.length) process.exit(1);
 
+// Owner fact (2026-12-16): school and business both started in 2011. No rendered page or agent file may say 2010.
+// api/mcp/posts.json is Sonia's verbatim blog archive and keeps its original words.
+const { readdirSync, statSync } = await import("node:fs");
+const walk = (dir) => readdirSync(dir).flatMap((name) => { const full = path.join(dir, name); return statSync(full).isDirectory() ? walk(full) : [full]; });
+const wrongYear = /Aubele[^0-9<]{0,20}2010|desde (el )?2010/i;
+const stale = ["dist", "dist-raiz"].filter((out) => existsSync(path.join(ROOT, out)))
+  .flatMap((out) => walk(path.join(ROOT, out)))
+  .filter((file) => /\.(html|md|txt|json|jsonld)$/.test(file) && !file.endsWith(path.join("api", "mcp", "posts.json")))
+  .filter((file) => wrongYear.test(readFileSync(file, "utf8")))
+  .map((file) => path.relative(ROOT, file));
+if (stale.length) {
+  console.log(`ERROR 2010 start year still rendered in ${stale.length} file(s): ${stale.slice(0, 5).join(", ")}`);
+  process.exit(1);
+}
+
 // The validator must catch each kind of bad fact. Break one thing at a time and expect an error.
 const broken = [
   ["dangling link", (g) => { g["@graph"].find((n) => n["@type"] === "Pregunta").responde_a = { "@id": "sonia:tema/no-existe" }; }],
@@ -29,6 +44,8 @@ const broken = [
   ["wrong start year", (g) => { g["@graph"].find((n) => n["@type"] === "Persona").experiencia = "Dedicada desde 2009."; }],
   ["wrong diagnosis length", (g) => { g["@graph"].find((n) => n["@type"] === "Pregunta").respuesta += " Un diagnóstico gratuito de 45 minutos."; }],
   ["wrong hours", (g) => { g["@graph"].find((n) => n["@type"] === "Pregunta").respuesta += " Atiende de 10:00 a 19:00."; }],
+  ["school year 2010", (g) => { g["@graph"].find((n) => n["@type"] === "Persona").escuela = "Directora de su escuela (desde 2010)."; }],
+  ["credential year 2010", (g) => { const c = g["@graph"].find((n) => n["@type"] === "Credencial"); c.anios = [2010]; }],
   ["duplicate id", (g) => { g["@graph"].push({ ...g["@graph"][0] }); }],
 ];
 const { validateOntology } = await import("../lib/sonia-ontology.mjs");

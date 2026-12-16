@@ -106,7 +106,7 @@ export const PERFIL = {
   },
   experiencia: "Más de 15 años en consultoría y coaching de imagen; dedicada al 100% a la asesoría de imagen desde 2011.",
   formacion: [
-    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2010, Argentina)",
+    "Asesora de Imagen Personal y Empresarial, Maison Aubele (2011, Argentina)",
     "Especialista en Imagen Masculina y Comunicación Verbal y No Verbal, Rossy Garbbez (2014 a 2015, México)",
     "Especialización en Coach de Imagen, María Pínola Grupo Imagen (2021, Argentina, en línea)",
     "Psicología de la Imagen, Domingo Delgado (2022, España, en línea)",
@@ -116,7 +116,7 @@ export const PERFIL = {
   experiencia_internacional: "Pionera en la formación de asesoras y asesores de imagen en Paraguay; también ha formado profesionales en México. Vivió 6 años y medio en Tijuana. Clientes en México, Estados Unidos, Colombia, El Salvador, Argentina y Holanda.",
   atiende: "Mujeres, hombres, empresas y marcas.",
   trayectoria: "Formada en Buenos Aires; ejerció en Paraguay, Argentina, Tijuana (Baja California) y hoy en Guadalajara, con clientes en México, LATAM y Estados Unidos.",
-  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2010).",
+  escuela: "Directora de Sonia McRorey, Escuela de Imagen, Bienestar y Desarrollo Personal (desde 2011).",
   perfiles: {
     sitio: "https://coachdeimagen.com",
     linkedin: "https://www.linkedin.com/in/smcasesoradeimagen/",

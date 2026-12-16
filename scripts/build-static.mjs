@@ -38,7 +38,10 @@ const WHATSAPP = "https://wa.me/523325922500?text=Hola%20Sonia%2C%20me%20interes
 // Sonia's previous WhatsApp number still appears in migrated article text.
 // The clean sources stay as migrated; every rendered page shows the current number.
 const LEGACY_PHONE = /\+\s?52\s?664\s?610\s?5348/g;
-const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500");
+// Owner fact (2026-12-16): Sonia trained at Maison Aubele and started her business in 2011, not 2010.
+// The migrated pages keep their original text; every rendered page shows the corrected year.
+const LEGACY_AUBELE_YEAR = /(Maison Aubele\s*\()2010\)/g;
+const withCurrentPhone = (text) => text.replace(LEGACY_PHONE, "+52 33 2592 2500").replace(LEGACY_AUBELE_YEAR, "$12011)");
 // PRECIOS: the single source for price text in the MCP server (booking_info, listar_servicios, elegir_servicio).
 // rango_aprobado stays EMPTY until Sonia approves her own words. Do not fill it from any other source.
 const PRECIOS = {
@@ -6419,7 +6422,7 @@ function aboutAuthorityContent(pages = [], clusters = []) {
       level: "Formación internacional",
       title: "Asesora de Imagen",
       organization: "Maison Aubele",
-      meta: "2010",
+      meta: "2011",
       region: "Argentina",
       text: "Base profesional en asesoría de imagen, estilo, percepción y lectura visual aplicada.",
     },
