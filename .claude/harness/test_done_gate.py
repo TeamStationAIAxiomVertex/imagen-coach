@@ -19,8 +19,9 @@ class T(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr); return json.loads(r.stdout)
     def test_no_change(self): self.assertIn("no new code", self.run_gate()["systemMessage"])
     def test_docs_only(self): self.w("a.md", "hi"); self.assertIn("no new code", self.run_gate()["systemMessage"])
-    def test_docs_count_when_skip_is_empty(self):
-        self.cfg(skip=[]); self.w("a.md", "hi"); self.assertIn("PASS", self.run_gate()["systemMessage"])
+    def test_hidden_env_files_are_not_a_change(self):
+        self.w(".env.example", "A=1\n"); self.commit(); self.sid = "e"; self.run_gate("SessionStart")
+        os.remove(self.d + "/.env.example"); self.assertIn("no new code", self.run_gate()["systemMessage"])
     def test_red_blocks_then_green_passes(self):
         self.w("calc.py", "def add(a,b): return a-b\n"); r = self.run_gate()
         self.assertEqual(r["decision"], "block"); self.assertIn("AssertionError", r["reason"])

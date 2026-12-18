@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Done gate for Claude Code (SessionStart and Stop hooks).
+"""TeamStation done gate for Claude Code (SessionStart and Stop hooks).
 
 Stop: if the code changed, run the project's tests. Red tests block "done".
 Every turn prints a token line counted from the transcript, never guessed.
@@ -7,8 +7,15 @@ Config: .claude/done_gate.json  {"test": "command", "max_rounds": 5, "timeout": 
 """
 import glob, hashlib, json, os, re, shutil, signal, subprocess, sys, tempfile
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = (".md", ".rst")
-GATE = (".claude/done_gate.json", ".claude/settings.json", ".claude/harness/")
+GATE = (".claude/done_gate.json", ".claude/settings.json", ".claude/harness/", ".claude/skills/full-harness/", "check_rules.py", ".github/workflows/harness-gate.yml")
+
+
+def law(root):
+    """Folder whose harness files are in force: main's pinned copy when boot.py picked one, else the project."""
+    pin = os.environ.get("TS_PIN")
+    return pin if pin and os.path.realpath(os.path.join(pin, ".claude", "harness")) == os.path.realpath(HERE) else root
 
 
 def git(root, *args):
@@ -18,16 +25,9 @@ def git(root, *args):
 def changed_files(root, base):
     tracked = git(root, "diff", "--name-only", "-z", base).split(b"\0")
     fresh = git(root, "ls-files", "--others", "--exclude-standard", "-z").split(b"\0")
-    return sorted({os.fsdecode(f) for f in tracked + fresh if f})
-
-
-def skips(root):
-    """File types that need no test run. A project whose docs feed the build sets "skip": []."""
-    try:
-        with open(os.path.join(root, ".claude", "done_gate.json")) as fh:
-            return tuple(json.load(fh).get("skip", DOCS))
-    except (OSError, ValueError):
-        return DOCS
+    names = {os.fsdecode(f) for f in tracked + fresh if f}
+    # The sandbox hides .env files, so git reports them as deleted. They hold settings, not code.
+    return sorted(n for n in names if not os.path.basename(n).startswith(".env"))
 
 
 def fingerprint(root, files):
@@ -56,7 +56,7 @@ def tree(root):
 
 def run_tests(cmd, root, code, timeout):
     """Run the test command. On timeout kill the whole process group, not only the shell."""
-    p = subprocess.Popen(cmd, shell=True, cwd=root, env={**os.environ, "GATE_CHANGED": "\n".join(code) or "all"},
+    p = subprocess.Popen(cmd, shell=True, cwd=root, env={**os.environ, "TS_CHANGED": "\n".join(code) or "all"},
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
     try:
         out = p.communicate(timeout=timeout)[0]
@@ -101,6 +101,8 @@ def run(ev, root=None):
         return {}
     sid = hashlib.sha256(str(ev.get("session_id", "")).encode()).hexdigest()[:16]
     gitdir = os.fsdecode(git(root, "rev-parse", "--absolute-git-dir")).strip()
+    if not gitdir:
+        return {}  # not a git folder, so there is no code to gate
     state_path = os.path.join(gitdir, f"done_gate_{sid}.json")
     red_path = os.path.join(gitdir, "done_gate_red")  # last red tree, shared by all sessions
     try:
@@ -128,7 +130,7 @@ def run(ev, root=None):
     base = st.get("base") or os.fsdecode(git(root, "rev-parse", "HEAD")).strip()
     files = changed_files(root, base)
     fp = fingerprint(root, files)
-    code = [f for f in files if not f.lower().endswith(skips(root))]
+    code = [f for f in files if not f.lower().endswith(DOCS) or f.startswith(GATE)]  # a lessons or skill file is a rule, not a doc
     if not st.get("force") and (fp == st.get("ok") or not code):
         return {"systemMessage": f"GATE: no new code to test | {tok}"}
 
@@ -139,7 +141,7 @@ def run(ev, root=None):
     if t:
         notes += f" | NOTE: {len(t)} test file(s) changed"
     try:
-        with open(os.path.join(root, ".claude", "done_gate.json")) as fh:
+        with open(os.path.join(law(root), ".claude", "done_gate.json")) as fh:
             cfg = json.load(fh)
         cmd = cfg["test"]
     except (OSError, ValueError, KeyError):

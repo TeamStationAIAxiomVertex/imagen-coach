@@ -3,5 +3,8 @@
  "timeout": 900,
  "max_rounds": 5,
  "tail_lines": 40,
- "skip": []
+ "skip": [],
+ "lock": {
+  "skill": "full-harness"
+ }
 }

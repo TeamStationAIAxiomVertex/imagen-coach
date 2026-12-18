@@ -1,0 +1,10 @@
+{
+ "test": "python3 -B \"${TS_PIN:-.}/check_rules.py\"",
+ "timeout": 900,
+ "max_rounds": 5,
+ "tail_lines": 30,
+ "known_red": [],
+ "lock": {
+  "skill": "full-harness"
+ }
+}

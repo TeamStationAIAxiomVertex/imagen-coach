@@ -1,0 +1,36 @@
+name: Harness gate
+
+# The hard lock. The same rule checks the Stop hook runs, on GitHub, where no session can skip or edit them.
+# It binds once branch protection on main requires the check named "gate".
+# It never deploys and holds no cloud access.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harness-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - name: Harness tests
+        run: |
+          for t in .claude/harness/test_*.py; do
+            echo "== $t"
+            python3 -B "$t" || exit 1
+          done
+      - name: Rule examples replay
+        run: python3 -B .claude/harness/harness.py check
+      - name: Rule checker on this change
+        if: github.event_name == 'pull_request'
+        run: TS_CI=1 python3 -B check_rules.py

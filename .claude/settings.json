@@ -5,8 +5,19 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
       "timeout": 30
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
+      "timeout": 10
      }
     ]
    }
@@ -16,10 +27,22 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
       "timeout": 15
      }
     ]
+   }
+  ],
+  "PostToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
+      "timeout": 15
+     }
+    ],
+    "matcher": "Read|Skill"
    }
   ],
   "Stop": [
@@ -27,11 +50,41 @@
     "hooks": [
      {
       "type": "command",
-      "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/harness/harness.py\"",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
       "timeout": 960
      }
     ]
    }
+  ],
+  "ConfigChange": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/harness/hook.sh\"",
+      "timeout": 10
+     }
+    ],
+    "matcher": "project_settings|local_settings|user_settings"
+   }
+  ]
+ },
+ "permissions": {
+  "ask": [
+   "Bash(git push)",
+   "Bash(git push *)",
+   "Bash(gh pr merge *)",
+   "Bash(gh workflow run *)",
+   "Edit(/.claude/harness/**)",
+   "Edit(/.claude/settings.json)",
+   "Edit(/.claude/done_gate.json)",
+   "Edit(/check_rules.py)",
+   "Edit(/.github/workflows/harness-gate.yml)",
+   "mcp__*__send_message",
+   "mcp__*__slack_send_message",
+   "mcp__*__slack_schedule_message",
+   "mcp__*__merge_pull_request",
+   "mcp__*__push_files"
   ]
  }
 }
