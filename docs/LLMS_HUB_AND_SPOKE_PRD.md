@@ -121,3 +121,9 @@ Spoke rules:
 - Spokes drift from pages: prevented because the build generates them from page data.
 - Doorway look on 48 city pages: the markets spoke lists them grouped by country with their own descriptions, not repeated templates.
 - License conflict: the MCP server still labels answers "MIT License". Fix in the Worker before promoting the MCP link widely.
+
+## RAH enforcement (added 2026-12-20)
+
+- Every change to this repo starts with `python3 -B .claude/harness/rah.py`. The gates are root check, receipt, self-test and done gate.
+- The done gate needs a plan in `.harness-plans/` with Intent, Context, PRD, Plan, Tests and Skills, plus a hook record of each skill load.
+- Objective and skill map: `harness/sonia-objective.md`, `harness/skills-index.json`. Daily record: `docs/SONIA_SITE_LOG.md`.
