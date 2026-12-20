@@ -5,9 +5,9 @@
    "kind": "guard",
    "status": "active",
    "action": "ask",
-   "text": "Harness files change only with the owner's yes.",
+   "text": "Harness files change only with Lonnie's yes.",
    "tool": "^(Write|Edit|MultiEdit|NotebookEdit)$",
-   "match": "\\.claude/(harness|done_gate\\.json|settings)",
+   "match": "\\.claude/(harness|skills|done_gate\\.json|settings)",
    "must_hit": [
     [
      "Edit",
@@ -22,17 +22,22 @@
     [
      "Edit",
      "/r/app/main.py"
+    ],
+    [
+     "Write",
+     "/r/.harness-plans/plan-abc.md"
     ]
    ],
+   "source": "LEARNING_LOOP rules 6 and 7",
    "approved": "2026-12-15",
-   "approved_by": "owner"
+   "approved_by": "Lonnie"
   },
   {
    "id": "G1b",
    "kind": "guard",
    "status": "active",
    "action": "ask",
-   "text": "Harness files change only with the owner's yes.",
+   "text": "Harness files change only with Lonnie's yes.",
    "tool": "^Bash$",
    "match": "(\\b(rm|mv|cp|tee|chmod|truncate|ln)\\b|\\b(sed|perl)\\s+-\\w*i|\\bgit\\s+(checkout|restore|rm)\\b|(?<![\\d&])>(?!&))[^\\n]*(\\.claude\\b)|(\\.claude\\b)[^\\n]*(\\b(rm|mv|cp|tee|chmod|truncate|ln)\\b|\\b(sed|perl)\\s+-\\w*i|\\bgit\\s+(checkout|restore|rm)\\b|(?<![\\d&])>(?!&))",
    "must_hit": [
@@ -63,15 +68,16 @@
      "pytest -q"
     ]
    ],
+   "source": "LEARNING_LOOP rules 6 and 7",
    "approved": "2026-12-15",
-   "approved_by": "owner"
+   "approved_by": "Lonnie"
   },
   {
    "id": "G2",
    "kind": "guard",
    "status": "active",
    "action": "ask",
-   "text": "Never send without the owner's yes on the exact message.",
+   "text": "Never send without Lonnie's yes on the exact message.",
    "tool": "^mcp__.*(__send_message|__reply|__forward|slack_send_message|slack_schedule_message|sendReminder)$",
    "match": "",
    "must_hit": [
@@ -94,15 +100,16 @@
      ""
     ]
    ],
+   "source": "M24",
    "approved": "2026-12-15",
-   "approved_by": "owner"
+   "approved_by": "Lonnie"
   },
   {
    "id": "G3",
    "kind": "guard",
    "status": "active",
    "action": "ask",
-   "text": "No push or merge without the owner's yes.",
+   "text": "No push or merge without Lonnie's yes.",
    "tool": "^(Bash|mcp__github__(merge_pull_request|push_files|create_or_update_file|delete_file))$",
    "match": "^$|\\bgit\\b[^\\n;|&]*\\bpush\\b|\\bgh\\s+pr\\s+merge\\b",
    "must_hit": [
@@ -133,15 +140,16 @@
      "git commit -m x"
     ]
    ],
+   "source": "locked stack",
    "approved": "2026-12-15",
-   "approved_by": "owner"
+   "approved_by": "Lonnie"
   },
   {
    "id": "G4",
    "kind": "guard",
    "status": "active",
    "action": "ask",
-   "text": "No AWS change or deploy without the owner's yes.",
+   "text": "No AWS change or deploy without Lonnie's yes.",
    "tool": "^Bash$",
    "match": "\\baws\\b[^\\n;|&]*?\\s(create|update|delete|put|run|start(?!-query)|stop|terminate|modify|invoke|register|deregister|deploy|rm|sync|cp|mv|mb|rb|reboot|restore|attach|detach|enable|disable|set|tag|untag|add|remove|associate|disassociate|send|publish|execute|copy|import|upload|revoke|authorize|reset|rotate|change|scale|promote|cancel|purge|failover|replace|admin)(-[\\w-]*)?(?=\\s|$)|\\b(cdk|sam|terraform|serverless)\\b[^\\n;|&]*\\s(deploy|apply|destroy|import)\\b|\\bmake\\s+deploy\\b|(\\bbash\\s+|\\bsh\\s+|\\./)\\S*(deploy|cutover)\\S*\\.sh\\b|\\bgh\\s+workflow\\s+run\\b",
    "must_hit": [
@@ -224,55 +232,9 @@
      "cat deployment/deploy.sh"
     ]
    ],
+   "source": "locked stack",
    "approved": "2026-12-15",
-   "approved_by": "owner"
-  },
-  {
-   "id": "G6",
-   "kind": "guard",
-   "status": "active",
-   "approved": "2026-12-15",
-   "approved_by": "owner",
-   "action": "ask",
-   "text": "No Cloudflare deploy, secret, or registry publish without the owner's yes.",
-   "tool": "^(Bash|mcp__[Cc]loudflare.*__(execute|[a-z0-9_]*(create|delete|edit|update|query)))$",
-   "match": "^$|\\bwrangler\\b[^\\n;|&]*\\s(deploy|publish|rollback|delete|put|create|bulk)\\b|\\bwrangler\\b[^\\n;|&]*--remote|\\b(npm|mcp-publisher)\\s+publish\\b",
-   "must_hit": [
-    [
-     "Bash",
-     "npx wrangler pages deploy dist --project-name x"
-    ],
-    [
-     "Bash",
-     "wrangler secret put KEY"
-    ],
-    [
-     "Bash",
-     "wrangler d1 execute db --remote --command x"
-    ],
-    [
-     "Bash",
-     "mcp-publisher publish"
-    ],
-    [
-     "mcp__cloudflare__execute",
-     ""
-    ]
-   ],
-   "must_miss": [
-    [
-     "Bash",
-     "npx wrangler pages dev dist"
-    ],
-    [
-     "Bash",
-     "npm run verify"
-    ],
-    [
-     "mcp__cloudflare__search",
-     ""
-    ]
-   ]
+   "approved_by": "Lonnie"
   },
   {
    "id": "G5",
@@ -297,7 +259,236 @@
      "Bash",
      "ls"
     ]
-   ]
+   ],
+   "source": "M31, still waits for his yes"
+  },
+  {
+   "id": "G6",
+   "kind": "guard",
+   "status": "proposed",
+   "action": "ask",
+   "text": "No database write without Lonnie's yes.",
+   "tool": "^Bash$",
+   "match": "\\b(psql|pgcli)\\b[^\\n]*(\\b(insert\\s+into|update\\s+\\S+\\s+set|delete\\s+from|drop\\s+(table|database|schema|index|extension|role|view)|alter\\s+(table|database|role|schema)|truncate|create\\s+(table|database|index|extension|role|schema)|grant\\s|revoke\\s)|\\s(-f|--file)[\\s=]|<)|\\b(pg_restore|dropdb|createdb)\\b|\\balembic\\b[^\\n;|&]*\\b(upgrade|downgrade|stamp)\\b",
+   "must_hit": [
+    [
+     "Bash",
+     "psql \"$DATABASE_URL\" -c 'DELETE FROM candidates'"
+    ],
+    [
+     "Bash",
+     "psql -c 'update jobs set status=1'"
+    ],
+    [
+     "Bash",
+     "psql \"$DATABASE_URL\" -f backfill.sql"
+    ],
+    [
+     "Bash",
+     "alembic downgrade base"
+    ],
+    [
+     "Bash",
+     "python -m alembic upgrade head"
+    ],
+    [
+     "Bash",
+     "dropdb nebula_test"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "psql -c 'select count(*) from jobs'"
+    ],
+    [
+     "Bash",
+     "alembic current"
+    ],
+    [
+     "Bash",
+     "alembic history"
+    ],
+    [
+     "Bash",
+     "pytest tests/backend -q"
+    ],
+    [
+     "Bash",
+     "grep -rn 'DELETE FROM' backend"
+    ]
+   ],
+   "source": "locked stack and full-harness skill: his yes before a database write. Audit 2026-12-16. Waits for his yes"
+  },
+  {
+   "id": "G7",
+   "kind": "guard",
+   "status": "proposed",
+   "action": "ask",
+   "text": "No signing request, invite, share or delete on a connector without Lonnie's yes.",
+   "tool": "^mcp__.*__(createEnvelope\\w*|triggerWorkflow|startClmWorkflow|share_file|fireflies_share_meeting|create_event|respond_to_event|trash_\\w+|delete|delete_(event|repository|label|trigger|artifact|asset)|\\w+_delete)$",
+   "match": "",
+   "must_hit": [
+    [
+     "mcp__Docusign__createEnvelope",
+     ""
+    ],
+    [
+     "mcp__Docusign__createEnvelopeWithDocuments",
+     ""
+    ],
+    [
+     "mcp__Google_Calendar__create_event",
+     ""
+    ],
+    [
+     "mcp__Google_Drive__share_file",
+     ""
+    ],
+    [
+     "mcp__Gmail__trash_message",
+     ""
+    ],
+    [
+     "mcp__claude_ai_Google_Drive__trash_file",
+     ""
+    ],
+    [
+     "mcp__github__delete_repository",
+     ""
+    ],
+    [
+     "mcp__Cloudflare_Developer_Platform__d1_database_delete",
+     ""
+    ]
+   ],
+   "must_miss": [
+    [
+     "mcp__Gmail__create_draft",
+     ""
+    ],
+    [
+     "mcp__Gmail__delete_draft",
+     ""
+    ],
+    [
+     "mcp__Google_Calendar__list_events",
+     ""
+    ],
+    [
+     "mcp__Docusign__getEnvelope",
+     ""
+    ],
+    [
+     "mcp__Google_Drive__read_file_content",
+     ""
+    ],
+    [
+     "mcp__github__get_file_contents",
+     ""
+    ],
+    [
+     "mcp__teamstation_brain__execute_voice_prosthetic_delivery",
+     ""
+    ]
+   ],
+   "source": "his hard limit: never send or delete without his OK. Audit 2026-12-16. Waits for his yes"
+  },
+  {
+   "id": "G8",
+   "kind": "guard",
+   "status": "proposed",
+   "action": "ask",
+   "text": "No merge, release, image push or main pointer change through a side door.",
+   "tool": "^Bash$",
+   "match": "\\bgh\\s+api\\b[^\\n]*(\\s(-X|--method)[\\s=]*(PUT|POST|PATCH|DELETE)\\b|\\s(-f|-F|--field|--raw-field|--input)\\b)|\\bgh\\s+release\\s+(create|upload|delete|edit)\\b|\\bgh\\s+repo\\s+(delete|sync|rename|archive|edit)\\b|\\bdocker\\s+(push\\b|buildx\\s+build\\b[^\\n]*--push\\b)|\\bgit\\b[^\\n;|&]*\\b(send-pack|update-ref)\\b",
+   "must_hit": [
+    [
+     "Bash",
+     "gh api -X PUT repos/o/r/pulls/5/merge"
+    ],
+    [
+     "Bash",
+     "gh api repos/o/r/git/refs -f ref=refs/heads/x -f sha=abc"
+    ],
+    [
+     "Bash",
+     "gh api --method POST repos/o/r/dispatches"
+    ],
+    [
+     "Bash",
+     "gh release create v1.0"
+    ],
+    [
+     "Bash",
+     "docker push 182710932740.dkr.ecr.us-east-2.amazonaws.com/nebula-mini:latest"
+    ],
+    [
+     "Bash",
+     "git update-ref refs/remotes/origin/main HEAD"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Bash",
+     "gh api repos/o/r/pulls/5"
+    ],
+    [
+     "Bash",
+     "gh release list"
+    ],
+    [
+     "Bash",
+     "gh pr view 5"
+    ],
+    [
+     "Bash",
+     "docker build -t nebula ."
+    ],
+    [
+     "Bash",
+     "docker images"
+    ],
+    [
+     "Bash",
+     "git rev-parse origin/main"
+    ]
+   ],
+   "source": "G3 covers git push and gh pr merge only. Audit 2026-12-16. Waits for his yes"
+  },
+  {
+   "id": "G9",
+   "kind": "guard",
+   "status": "proposed",
+   "action": "ask",
+   "text": "No change to a GitHub workflow without Lonnie's yes. A push to main deploys by workflow.",
+   "tool": "^(Write|Edit|MultiEdit|NotebookEdit)$",
+   "match": "(^|/)\\.github/workflows/",
+   "must_hit": [
+    [
+     "Edit",
+     "/r/.github/workflows/deploy-test.yml"
+    ],
+    [
+     "Write",
+     "/r/.github/workflows/new.yml"
+    ]
+   ],
+   "must_miss": [
+    [
+     "Edit",
+     "/r/docs/DEPLOYMENT_AWS.md"
+    ],
+    [
+     "Edit",
+     "/r/github-actions/README.md"
+    ],
+    [
+     "Write",
+     "/r/backend/app/main.py"
+    ]
+   ],
+   "source": "deploy-test.yml deploys on every push to main. Audit 2026-12-16. Waits for his yes"
   }
  ]
 }

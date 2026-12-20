@@ -1,0 +1,113 @@
+{
+ "files": {
+  ".claude/done_gate.json": {
+   "sha256": "cc902d8156b728728c1e2eb96db47f546784884b517f335822905c4ee356267b",
+   "size": 267
+  },
+  ".claude/harness/.gitignore": {
+   "sha256": "96731671afe640d782dff36b82a3ad8d1ce0ebe4a7b174f6506f251395941e2f",
+   "size": 6
+  },
+  ".claude/harness/LESSONS.md": {
+   "sha256": "571ae193cf5bab06358a755b34f2e2abd5119b10e17c75de5ffcb80a09beda19",
+   "size": 1151
+  },
+  ".claude/harness/boot.py": {
+   "sha256": "89f6650698ccb07eafae229153259edf07ae4c7ce9f2af73d2993df03c9f764a",
+   "size": 3499
+  },
+  ".claude/harness/done_gate.py": {
+   "sha256": "2a3ff2f2adae4cc50f7cc2b75ee66c4b9d4c5c1b8ae55014202d53d5551d8268",
+   "size": 8478
+  },
+  ".claude/harness/harness.py": {
+   "sha256": "fe51aebb2327b654fe2771232a622d4237aef7dcfb03ebcc68ac9d8113446923",
+   "size": 25395
+  },
+  ".claude/harness/harness_receipt.py": {
+   "sha256": "ce8eb5a004f645b12e4a574a47b38825c59093c0716063b6bbef655c8c01cb4f",
+   "size": 3731
+  },
+  ".claude/harness/hook.sh": {
+   "sha256": "776c0782dd2691055679eb7d8f1c5a9307d80796724e7e992ee4f9935314d0f1",
+   "size": 1535
+  },
+  ".claude/harness/install.py": {
+   "sha256": "2d7415a67a0880c44de58f4ca55e4976e6c506fa134e4f43648e074f7eb1c921",
+   "size": 8775
+  },
+  ".claude/harness/kit/SKILL.md": {
+   "sha256": "2ebe4b00e083c489ed0b58247b3cbd418d4d5c334c2c191936dbc658277f11b0",
+   "size": 2317
+  },
+  ".claude/harness/kit/done_gate.json": {
+   "sha256": "2d3b5f9bab82dd765eb1d9b1dc940803e296b102f8f1a20c57ad84fc9cc6c56a",
+   "size": 171
+  },
+  ".claude/harness/kit/harness-gate.yml": {
+   "sha256": "7a64eab463416625549c509fef66baa747d5d08810103c1ef9046ff8a39735e6",
+   "size": 1007
+  },
+  ".claude/harness/kit/plans.gitignore": {
+   "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+   "size": 14
+  },
+  ".claude/harness/lock.py": {
+   "sha256": "343063beca90df12aa8721a51a2ebde355fcae31eabd3ab40de3bb682bf3cd08",
+   "size": 10471
+  },
+  ".claude/harness/rah.py": {
+   "sha256": "31433489cc0d06eba30ac65d2291b435137de5feb67b7307a9e106f16c9f9c55",
+   "size": 2993
+  },
+  ".claude/harness/rules.json": {
+   "sha256": "3c656424b3fede5472f44b6fa80994ad8d73d69f9da6bc2e00376f001ce13374",
+   "size": 10624
+  },
+  ".claude/harness/test_check_rules.py": {
+   "sha256": "af31456b21b3ea8993274b87f5a5661a42de01d36416efde1efa960265e6c94e",
+   "size": 6545
+  },
+  ".claude/harness/test_done_gate.py": {
+   "sha256": "a8b885dd3d48279ae6f5ed6c73d4708ae7a3c10be4266aa735e1259f8c0ea31e",
+   "size": 6169
+  },
+  ".claude/harness/test_harness.py": {
+   "sha256": "73be7fe5cd2ca252c56122cf36cafc15ae09656c4b1b9ca3d68c2201717c3576",
+   "size": 12416
+  },
+  ".claude/harness/test_harness_receipt.py": {
+   "sha256": "9261707c75ffcdf2ff61a7e59d7c5221cc7ab494409eba0e616193e7a45894e9",
+   "size": 5305
+  },
+  ".claude/harness/test_lockdown.py": {
+   "sha256": "ddc667cff9f922e572490425f840219ce86d361cc4b966684ec45861a4ea658a",
+   "size": 40974
+  },
+  ".claude/harness/test_rah.py": {
+   "sha256": "6ecb21e8a0aa4335550a4ac320b3cd774312336de343a7f06246d817181fb21c",
+   "size": 7103
+  },
+  ".claude/harness/verify_gate.py": {
+   "sha256": "0996bc3f6bfde5acd3c9ee0357819252a8a3fa9f3cfeb9c60402fa6f67fd07bd",
+   "size": 2442
+  },
+  ".claude/settings.json": {
+   "sha256": "4d5ffcd640d5c995182b187eb5be16a5824d9460280952e466190f9e0a281795",
+   "size": 1975
+  },
+  ".claude/skills/full-harness/SKILL.md": {
+   "sha256": "2ebe4b00e083c489ed0b58247b3cbd418d4d5c334c2c191936dbc658277f11b0",
+   "size": 2317
+  },
+  ".github/workflows/harness-gate.yml": {
+   "sha256": "7a64eab463416625549c509fef66baa747d5d08810103c1ef9046ff8a39735e6",
+   "size": 1007
+  },
+  "check_rules.py": {
+   "sha256": "177e40f5c1480e786b95e46fd26996c6ba1a8010b9e22138d669abdce1b9cbe1",
+   "size": 10560
+  }
+ },
+ "version": 1
+}

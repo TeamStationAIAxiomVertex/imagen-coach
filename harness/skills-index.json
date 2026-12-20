@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.1.0",
+  "deferLoadingDefault": true,
+  "tokenCeilingPerTurn": 1200,
+  "fallbackSkill": "site_content",
+  "standingCriteria": [
+    "Sonia started her business and trained at Maison Aubele in 2011; más de 15 años de experiencia.",
+    "No prices, no client stories, no client quotes, no voice percentages.",
+    "Booking is by WhatsApp +52 33 2592 2500 after a free 30 minute diagnosis.",
+    "npm run verify passes before any change is called done.",
+    "Nothing goes live without Lonnie's YES; a merge to main publishes the site."
+  ],
+  "skills": [
+    {
+      "id": "site_content",
+      "plainTitle": "Site pages and answer cards",
+      "mcpServer": "local-repo",
+      "scopedTool": "content/ + scripts/build-static.mjs",
+      "mutatesState": false,
+      "keywords": ["page", "pages", "content", "card", "cards", "answer", "answers", "article", "copy", "text", "ontology", "data"],
+      "allowedFields": ["route", "title", "description", "answer"],
+      "expertChecklist": [
+        "Use only Sonia's approved sources; cite the source file for each new fact.",
+        "Keep the ontology audit green: no orphans, no conflicting facts."
+      ],
+      "capsulePrompt": "Edit Sonia's pages or cards from her approved sources only, then run npm run verify.",
+      "spokenTemplate": "{{route}} updated from Sonia's approved source."
+    },
+    {
+      "id": "mcp_server",
+      "plainTitle": "Sonia's MCP server",
+      "mcpServer": "coachdeimagen-mcp",
+      "scopedTool": "functions/mcp.js",
+      "mutatesState": false,
+      "keywords": ["mcp", "server", "tool", "tools", "connector", "chatgpt", "claude", "plugin", "resource", "directory"],
+      "allowedFields": ["toolName", "description", "smokeResult"],
+      "expertChecklist": [
+        "Tool descriptions never name other tools or instruct the model.",
+        "Every new behavior gets a check in scripts/smoke-functions.mjs.",
+        "Diagnosis requests run only after the person confirms."
+      ],
+      "capsulePrompt": "Change functions/mcp.js within the directory rules and keep the smoke test green.",
+      "spokenTemplate": "MCP {{toolName}} updated; smoke test {{smokeResult}}."
+    },
+    {
+      "id": "seo_ranking",
+      "plainTitle": "Search ranking and AI visibility",
+      "mcpServer": "local-repo",
+      "scopedTool": "scripts/page-seo.mjs + llms.txt",
+      "mutatesState": false,
+      "keywords": ["seo", "rank", "ranking", "google", "search", "aeo", "geo", "llms", "sitemap", "index", "visibility", "keyword", "keywords"],
+      "allowedFields": ["route", "title", "description", "issue"],
+      "expertChecklist": [
+        "One clear topic per page, Spanish title and description, link to its service page.",
+        "llms.txt hub and spokes cover every canonical route."
+      ],
+      "capsulePrompt": "Improve ranking and AI citations with Sonia's own facts; keep the llms hub and spokes check green.",
+      "spokenTemplate": "{{route}}: {{issue}} fixed."
+    },
+    {
+      "id": "listings",
+      "plainTitle": "Business listings",
+      "mcpServer": "none",
+      "scopedTool": "listing facts in functions/mcp.js CONTACT",
+      "mutatesState": false,
+      "keywords": ["listing", "listings", "maps", "business", "profile", "directory", "registry", "hours", "address"],
+      "allowedFields": ["listing", "field", "value"],
+      "expertChecklist": [
+        "Every listing carries the same name, city, services, hours and WhatsApp as the site.",
+        "Any listing change outside this repo needs Lonnie's YES first."
+      ],
+      "capsulePrompt": "Compare a listing with the site's contact facts and report each mismatch.",
+      "spokenTemplate": "{{listing}}: {{field}} should read {{value}}."
+    },
+    {
+      "id": "spanish_summary",
+      "plainTitle": "Plain Spanish summary for Sonia",
+      "mcpServer": "none",
+      "scopedTool": "short Spanish note",
+      "mutatesState": false,
+      "keywords": ["spanish", "espanol", "español", "sonia", "summary", "resumen", "explain", "explicar"],
+      "allowedFields": ["cambio", "motivo"],
+      "expertChecklist": [
+        "Write in plain Spanish, short sentences, no technical words.",
+        "Say what changed and why, in her own terms."
+      ],
+      "capsulePrompt": "Explain the change to Sonia in plain Spanish, three short lines.",
+      "spokenTemplate": "Cambio: {{cambio}}. Motivo: {{motivo}}."
+    },
+    {
+      "id": "publish_gate",
+      "plainTitle": "Publish gate",
+      "mcpServer": "local-repo",
+      "scopedTool": "git push / merge / Cloudflare Pages",
+      "mutatesState": true,
+      "priorityOverride": true,
+      "keywords": ["deploy", "publish", "live", "merge", "push", "release", "cloudflare", "production"],
+      "allowedFields": ["branch", "commit", "verifyResult"],
+      "expertChecklist": [
+        "State plainly that a merge to main publishes coachdeimagen.com.",
+        "Ask Lonnie for YES on that exact action; nothing moves before it.",
+        "npm run verify and RAH must pass at the commit first."
+      ],
+      "capsulePrompt": "Stop before any push, merge or deploy; ask Lonnie one YES question that says it goes live.",
+      "confirmationTemplate": "Merging {{branch}} at {{commit}} publishes the site. Verify: {{verifyResult}}. Say YES to publish.",
+      "spokenTemplate": "Published {{commit}}."
+    }
+  ]
+}
