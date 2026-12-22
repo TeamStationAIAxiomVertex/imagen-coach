@@ -1,0 +1,296 @@
+{
+  "batchId": "2026-12-22-search-gap-answers-batch",
+  "language": "es-MX",
+  "sourceBoundary": "Sonia/Coach De Imagen only; approved coachdeimagen.com page text (FAQ, asesoría de imagen, beneficios). No new claims.",
+  "generatedAt": "2026-12-22T16:30:00-06:00",
+  "cards": [
+    {
+      "id": "gap-duracion-asesoria-imagen-20261222",
+      "ontologyNode": "Asesoría de Imagen Integral",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cuánto dura una asesoría de imagen con Sonia McRorey?",
+      "shortAnswer": "La duración no es un paquete fijo. Sonia McRorey la define a partir de tus objetivos reales, tu contexto profesional y el nivel de exposición que manejas. Hay procesos individuales, otros más focalizados e intervenciones estratégicas para líderes dentro de organizaciones. El primer paso es un diagnóstico gratuito de 30 minutos.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "cuánto dura una asesoría de imagen",
+        "diagnóstico gratuito de 30 minutos"
+      ],
+      "evidenceTopics": [
+        "gap_duracion_asesoria",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-agendar-whatsapp-20261222",
+      "ontologyNode": "Asesoría de Imagen Integral",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cómo agendar una asesoría de imagen con Sonia McRorey por WhatsApp?",
+      "shortAnswer": "Escribe a Sonia McRorey por WhatsApp al +52 33 2592 2500 y pide tu diagnóstico gratuito de 30 minutos. Sonia confirma la fecha y el formato contigo; el horario es con cita, de lunes a viernes de 9:00 a 18:00 h, y sábados por acuerdo. Se puede trabajar en línea o de forma presencial en Guadalajara.",
+      "routePriority": [
+        "/contacto/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/"
+      ],
+      "anchorPhrases": [
+        "agendar asesoría de imagen por WhatsApp",
+        "diagnóstico gratuito de 30 minutos"
+      ],
+      "evidenceTopics": [
+        "gap_agendar_whatsapp",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "conversionBridge": "Dirigir a WhatsApp; Sonia confirma fecha y formato.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-hombres-asesoria-imagen-20261222",
+      "ontologyNode": "Hombres Profesionales",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Sonia McRorey ofrece asesoría de imagen para hombres?",
+      "shortAnswer": "Sí. En los procesos de Sonia McRorey aparecen hombres y mujeres por igual, y el trabajo incluye también decisiones propias de ellos, como la barba o el bigote, junto con color, estilo y proporciones. Se trabaja desde tu contexto profesional y lo que necesitas sostener, no desde una fórmula única.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "asesoría de imagen para hombres",
+        "imagen profesional para hombres en México"
+      ],
+      "evidenceTopics": [
+        "gap_hombres_asesoria",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "imagen-presencia-beneficios-de-asesoria-de-imagen.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "imagen-presencia-beneficios-de-asesoria-de-imagen.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-personal-shopper-coach-imagen-20261222",
+      "ontologyNode": "Asesoría de Imagen Integral",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Un coach de imagen ofrece personal shopper?",
+      "shortAnswer": "En la asesoría de imagen integral de Sonia McRorey, la experiencia de shopping es la etapa de ejecución práctica. No es una salida de compras tradicional: se compra con intención, con un presupuesto definido contigo y priorizando piezas que se combinan entre sí. En modalidad en línea se adapta con tiendas virtuales o acompañamiento por WhatsApp.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "personal shopper",
+        "experiencia de shopping con asesora de imagen"
+      ],
+      "evidenceTopics": [
+        "gap_personal_shopper",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-elegir-coach-imagen-20261222",
+      "ontologyNode": "Coaching de Imagen",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cómo elegir un coach de imagen?",
+      "shortAnswer": "Fíjate en el punto de partida. Sonia McRorey explica que su enfoque no comienza por la ropa, sino por cómo decides, te percibes y te posicionas, y se apoya en psicología de la imagen y coaching de imagen. Revisa también que el alcance se defina según tus objetivos, no como un paquete cerrado, y que exista un primer diagnóstico para ver si hay buen ajuste.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "cómo elegir un coach de imagen",
+        "coaching de imagen vs asesoría de imagen"
+      ],
+      "evidenceTopics": [
+        "gap_elegir_coach",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-presencia-hablar-publico-20261222",
+      "ontologyNode": "Seguridad Profesional",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cómo se trabaja la presencia al hablar en público?",
+      "shortAnswer": "Sonia McRorey no busca enseñar posturas ni corregir gestos. Revisa contigo cómo comunicas de forma natural y ajusta lo necesario para que sea claro, congruente y creíble en tu contexto. Un cuerpo cómodo vuelve la presencia más clara, segura y creíble, tanto en espacios presenciales como digitales.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/como-proyectar-autoridad/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "presencia al hablar en público",
+        "seguridad personal y presencia profesional"
+      ],
+      "evidenceTopics": [
+        "gap_presencia_hablar",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-mejorar-imagen-profesional-20261222",
+      "ontologyNode": "Imagen Profesional",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cómo mejorar mi imagen profesional?",
+      "shortAnswer": "Empieza por revisar si la forma en que hoy te presentas acompaña lo que decides, comunicas y representas. Para Sonia McRorey no se trata de verte mejor, sino de cerrar la brecha entre quién eres hoy y cómo te perciben, con decisiones visuales conscientes de color, estilo, proporciones y clóset que puedas sostener.",
+      "routePriority": [
+        "/como-mejorar-mi-presencia-profesional/",
+        "/servicios-asesoria-de-imagen-coaching/asesoria-de-imagen/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "cómo mejorar mi imagen profesional",
+        "imagen profesional coherente"
+      ],
+      "evidenceTopics": [
+        "gap_mejorar_imagen",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md",
+        "servicios-asesoria-de-imagen-coaching-asesoria-de-imagen.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    },
+    {
+      "id": "gap-nueva-etapa-cambio-imagen-20261222",
+      "ontologyNode": "Coaching de Imagen",
+      "userIntent": "search_gap_answers_2026_12_22",
+      "question": "¿Cómo cambiar mi imagen para una nueva etapa profesional?",
+      "shortAnswer": "La asesoría de imagen es especialmente valiosa cuando sostienes o te preparas para sostener un nuevo nivel de responsabilidad, visibilidad o decisiones. No hace falta estar en crisis: muchas personas llegan ya posicionadas para ordenar y afinar su presencia. El objetivo no es transformarte, sino hacer visible con claridad quién ya eres.",
+      "routePriority": [
+        "/servicios-asesoria-de-imagen-coaching/coaching-de-imagen/",
+        "/servicios-asesoria-de-imagen-coaching/preguntas-frequentes/",
+        "/contacto/"
+      ],
+      "anchorPhrases": [
+        "cambio de imagen para una nueva etapa profesional",
+        "asesoría de imagen en una transición"
+      ],
+      "evidenceTopics": [
+        "gap_nueva_etapa",
+        "sonia_source",
+        "search_gap_2026_12_22"
+      ],
+      "sourceSignals": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "conversionBridge": "Invitar al diagnóstico gratuito de 30 minutos por WhatsApp sin prometer fechas.",
+      "guardrails": [
+        "No inventar precios, garantías, fechas, agenda, disponibilidad ni estado de contacto.",
+        "Solo fuentes de Sonia McRorey y páginas aprobadas de coachdeimagen.com; sin datos privados ni empresas externas.",
+        "Sin terapia, diagnóstico médico ni promesas de resultados."
+      ],
+      "sourceLocator": [
+        "servicios-asesoria-de-imagen-coaching-preguntas-frequentes.md"
+      ],
+      "sourceVersion": "2026-12-22-search-gap-answers-provenance-v1",
+      "contentMode": "editorial_synthesis_from_approved_site_pages"
+    }
+  ]
+}
