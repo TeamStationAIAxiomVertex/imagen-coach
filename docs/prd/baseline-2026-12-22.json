@@ -1,0 +1,109 @@
+{
+  "site": "https://coachdeimagen.com",
+  "results": [
+    {
+      "id": "A1",
+      "outcome": "AEO",
+      "target": "8 named AI bots allowed and ai-train=no",
+      "actual": "missing=[] policy=true",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A2",
+      "outcome": "AEO",
+      "target": "llms.txt 200, says no invented prices, links /mcp",
+      "actual": "status=200 noPrices=true mcp=true",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A3a",
+      "outcome": "AEO",
+      "target": "MCP lists >= 16 tools",
+      "actual": "16 tools",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A3b",
+      "outcome": "AEO",
+      "target": "No tool description names another tool",
+      "actual": "offenders=[]",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A3c",
+      "outcome": "AEO",
+      "target": "tools/list answers in <= 1500 ms",
+      "actual": "73 ms",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A4",
+      "outcome": "AEO",
+      "target": ">= 9 of 10 buyer questions answered on topic (no nav text, no raw JSON-LD)",
+      "actual": "7/10",
+      "status": "FAIL",
+      "note": "weak: ¿Qué servicios ofrece Sonia McRorey? | ¿Dónde está Sonia? | ¿Cómo mejoro mi presencia profesional?"
+    },
+    {
+      "id": "S1",
+      "outcome": "SEO",
+      "target": "every sitemap page is 200",
+      "actual": "130/130 fetched, non-200=0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S2",
+      "outcome": "SEO",
+      "target": "every page: title 1..70 chars, description 70..170, one h1, canonical, lang es",
+      "actual": "title=0 desc=0 h1=0 canon=0 lang=0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3",
+      "outcome": "SEO",
+      "target": "no duplicate titles; all JSON-LD parses",
+      "actual": "duplicateTitles=0 badJsonLd=0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S4",
+      "outcome": "SEO",
+      "target": "home HTML in <= 800 ms",
+      "actual": "104 ms",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "R1",
+      "outcome": "MANUAL",
+      "target": "Google top 10 for 6 head queries in Mexico (needs Search Console, Lonnie's grant)",
+      "actual": "not measured",
+      "status": "UNVERIFIED",
+      "note": ""
+    },
+    {
+      "id": "R2",
+      "outcome": "MANUAL",
+      "target": "Share of 20 fixed prompts that cite coachdeimagen.com in ChatGPT, Claude, Perplexity, Gemini (needs a person or API run)",
+      "actual": "not measured",
+      "status": "UNVERIFIED",
+      "note": ""
+    },
+    {
+      "id": "R3",
+      "outcome": "MANUAL",
+      "target": "Google Business Profile claimed and matches site NAP (needs Sonia's login)",
+      "actual": "not measured",
+      "status": "UNVERIFIED",
+      "note": ""
+    }
+  ]
+}
