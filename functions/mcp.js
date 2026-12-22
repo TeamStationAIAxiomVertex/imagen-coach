@@ -507,6 +507,36 @@ export function elegirServicio(index, args) {
   };
 }
 
+// Questions the site answers from its own approved facts. The search backend returns page text, which is
+// often navigation, so these intents get a clean answer first. Never add prices here.
+const SERVICES_URL = "https://coachdeimagen.com/servicios-asesoria-de-imagen-coaching/";
+export function factAnswer(query) {
+  const q = fold(query);
+  const card = (title, url, snippet) => ({ title, url, snippet });
+  if (/\b(servicio|servicios|ofrece|ofrecen|hace|trabaja)\b/.test(q) && !/\bcuanto\b/.test(q)) {
+    return card("Servicios de Sonia McRorey", SERVICES_URL, "Sonia ofrece 4 servicios: " + SERVICES.map((x) => `${x.nombre} (${x.para})`).join(" ") + " El primer paso es un diagnóstico gratuito de 30 minutos en línea.");
+  }
+  if (/\b(donde|ubicada|ubicacion|direccion|ciudad|ciudades|presencial|linea|atiende|zapopan|latam)\b/.test(q)) {
+    return card("Dónde atiende Sonia McRorey", CONTACT.pagina_contacto, `${CONTACT.modalidades.join("; ")}. Oficina: ${CONTACT.direccion}. ${CONTACT.horario}`);
+  }
+  if (/\b(presencia|seguridad|posicionamiento|confianza|liderazgo)\b/.test(q)) {
+    return card("Presencia profesional con Sonia McRorey", SERVICES[1].url, `${SERVICES[1].nombre}: ${SERVICES[1].para} Para sostener decisiones y visibilidad en el trabajo: ${SERVICES[2].nombre}. Hay un autodiagnóstico gratuito de presencia en coachdeimagen.com y un diagnóstico de 30 minutos con Sonia.`);
+  }
+  return null;
+}
+
+export function cleanSnippet(text) {
+  let t = String(text || "")
+    .replace(/Ver todos los temas\s*See all topics/gi, " ")
+    .replace(/Escribir a Sonia por WhatsApp\s*Message Sonia on WhatsApp/gi, " ")
+    .replace(/Fuente:\s*Source:/gi, " ")
+    .replace(/---\s*(description|title):[^\n]*/gi, " ")
+    .replace(/\{[^{}]*"@(context|type)"[^{}]*\}/g, " ")
+    .replace(/[·\s]{2,}/g, " ")
+    .trim();
+  return t.length < 40 ? "" : t.slice(0, 400);
+}
+
 async function askNlweb(query) {
   const res = await fetch(ASK_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: String(query).slice(0, 500) }) });
   const text = await res.text();
@@ -615,11 +645,14 @@ export async function callTool(name, args, ctx) {
   }
   if (name === "ask") {
     if (!args.query) return toolError("query is required");
+    const fact = factAnswer(args.query);
+    let found = [];
     try {
-      return textResult({ query: args.query, results: await ctx.ask(args.query) });
+      found = (await ctx.ask(args.query)).map((r) => ({ ...r, snippet: cleanSnippet(r.snippet) })).filter((r) => r.snippet);
     } catch {
-      return toolError("Semantic search is unavailable; use search_sonia.");
+      if (!fact) return toolError("Semantic search is unavailable; use search_sonia.");
     }
+    return textResult({ query: args.query, results: fact ? [fact, ...found].slice(0, 6) : found });
   }
   return null;
 }
