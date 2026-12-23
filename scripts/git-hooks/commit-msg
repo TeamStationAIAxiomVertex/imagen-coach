@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stops a commit whose message has a Co-Authored-By line (repo rule, owner 2026-11-04).
+# Install once, with the owner's yes: git config core.hooksPath scripts/git-hooks
+if grep -qi '^[[:space:]]*co-authored-by:' "$1"; then
+  echo "FAIL commit message has a Co-Authored-By line. Remove it. Repo rule." >&2
+  exit 1
+fi

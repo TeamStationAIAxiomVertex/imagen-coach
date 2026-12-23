@@ -40,8 +40,8 @@ const broken = {
   "a percentage": (g) => { first(g, "Pregunta").respuesta += " El 38% es voz."; },
   "a client quote": (g) => { first(g, "Pregunta").respuesta += " Una de mis clientas me dijo que cambió."; },
   "a start year other than 2011": (g) => { first(g, "Persona").experiencia = "Dedicada desde 2009."; },
-  "a school year of 2010": (g) => { first(g, "Persona").escuela = "Directora de su escuela (desde 2010)."; },
-  "a credential year of 2010": (g) => { first(g, "Credencial").anios = [2010]; },
+  "a trayectoria since 2010": (g) => { first(g, "Persona").trayectoria = "Consultora desde 2010."; },
+  "a credential year of 2009": (g) => { first(g, "Credencial").anios = [2009]; },
   "a 45 minute diagnosis": (g) => { first(g, "Pregunta").respuesta += " Un diagnóstico gratuito de 45 minutos."; },
   "hours that differ from the MCP": (g) => { first(g, "Pregunta").respuesta += " Atiende de 10:00 a 19:00."; },
 };

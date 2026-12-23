@@ -72,6 +72,7 @@ step("scripts parse (node --check)", () => {
 
 step("build main site", () => run("node", ["scripts/build-static.mjs"]));
 step("validate main site", () => run("node", ["scripts/validate-build.mjs"]));
+step("past-error checks", () => run("node", ["scripts/past-errors.mjs", "repo"]));
 step("build La Raíz", () => run("node", ["scripts/build-raiz.mjs"]));
 step("validate La Raíz", () => run("node", ["scripts/validate-raiz.mjs"]));
 step("test conversion events", () => run("node", ["scripts/test-conversion-events.mjs"]));
@@ -140,6 +141,7 @@ step("llms hub and spokes", () => {
 step("Sonia ontology", () => run("node", ["scripts/audit-sonia-ontology.mjs"]));
 step("Sonia ontology tests", () => run("node", ["--test", "tests/sonia-ontology.test.mjs"]));
 step("MCP ask tests", () => run("node", ["--test", "tests/mcp-ask.test.mjs"]));
+step("past-error check tests", () => run("node", ["--test", "tests/past-errors.test.mjs"]));
 step("Sonia harness tests", () => run("python3", ["-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"]));
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
