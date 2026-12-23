@@ -10,6 +10,7 @@ import sharp from "sharp";
 import { finalizePageHtml, pageUrl } from "./page-seo.mjs";
 import { BUILD_YEAR } from "./build-clock.mjs";
 import { PAGES_ROUTES_JSON } from "./pages-routes.mjs";
+import { withCorrection } from "../lib/sonia-facts.mjs";
 import { LLMS_SPOKES, buildLlmsSpokes } from "./llms-spokes.mjs";
 import { ONTOLOGY_ROUTE, soniaOntology } from "./sonia-ontology-data.mjs";
 import { ANSWERS_ROUTE, LAYER_EN, answersSitemap, bilingual, cardMarkdown, cardRoute, cardRouteEn, cardUrl, cardsText, cardsWithPages, englishFor, langHead, langToggle, layerRoute, loadEnglish, renderCardPage } from "./answer-cards.mjs";
@@ -12204,7 +12205,7 @@ El contacto operativo se realiza por WhatsApp desde la ruta pública de contacto
 </body></html>`, CANONICAL_PAGE_ROUTES, SITE_URL));
   await mkdir(distPath("api/mcp"), { recursive: true });
   const archive = mcpArchive();
-  await writeJson("api/mcp/posts.json", { source: "soniamcrorey.com", posts: Object.fromEntries(archive.kept.map((post) => [post.id, { title: post.title, date: post.date, url: post.url, text: post.text }])) });
+  await writeJson("api/mcp/posts.json", { source: "soniamcrorey.com", posts: Object.fromEntries(archive.kept.map((post) => [post.id, { title: post.title, date: post.date, url: post.url, text: withCorrection(post.text) }])) });
   await writeJson("api/mcp/archive-review.json", { note: "Posts kept out of the MCP server pending Sonia's review.", excluded: archive.excluded });
   await writeJson(".well-known/ai-catalog.json", aiCatalog());
   await writeJson("agent/press.json", pressCitations());

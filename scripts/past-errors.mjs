@@ -24,11 +24,7 @@ export function mergeBlockers(checkRuns) {
 }
 
 // E3. Wrong facts. Owner fact 2026-12-23: she studied in 2010, launched services in 2011, has 15 years. Never services since 2010, never 14 years of experience.
-const WRONG_FACTS = [
-  [/(asesora|consultora|coach|negocio|servicios|business|practice|working)[^.\n]{0,40}(desde (el )?|since )2010/i, "services since 2010 (right: studied 2010, services since 2011)"],
-  [/14\s+(años|years)\s+(de\s+|of\s+)?(experiencia|trayectoria|experience)/i, "14 years of experience (right: más de 15)"],
-  [/(más de|mas de|over|more than)\s+14\s+(años|years)\s+(como|as|en|in)\s+(asesora|coach|consultora|image)/i, "14 years as coach (right: más de 15)"],
-];
+import { CORRECTION, WRONG_FACTS } from "../lib/sonia-facts.mjs";
 export function wrongFacts(text) {
   return WRONG_FACTS.filter(([re]) => re.test(text)).map(([, why]) => why);
 }
@@ -95,13 +91,18 @@ function repoChecks() {
   }
   const scanned = ["dist", "dist-raiz", "functions", "lib", "ontology"].flatMap((d) => walk(path.join(ROOT, d)))
     .concat(["llms.txt", "agent.md", "skill.md"].map((f) => path.join(ROOT, f)).filter(existsSync))
-    .filter((f) => /\.(html|md|txt|json|js|mjs|xml)$/.test(f));
-  // Old blog text from Sonia's own archive reaches the MCP posts feed. It is listed, not hidden, and waits for Lonnie's decision.
-  const KNOWN = new Set(["dist/api/mcp/posts.json"]);
-  const bad = [], known = [];
-  for (const f of scanned) for (const why of wrongFacts(readFileSync(f, "utf8"))) (KNOWN.has(path.relative(ROOT, f)) ? known : bad).push(`${path.relative(ROOT, f)}: ${why}`);
+    .filter((f) => /\.(html|md|txt|json|js|mjs|xml)$/.test(f) && !f.endsWith(path.join("lib", "sonia-facts.mjs"))); // that file holds the patterns themselves
+  // Old blog posts keep Sonia's words but the feed must put the current fact first. A post with a wrong fact and no correction fails.
+  const POSTS = "dist/api/mcp/posts.json";
+  const bad = [], fixed = [];
+  for (const f of scanned) {
+    const rel = path.relative(ROOT, f), text = readFileSync(f, "utf8");
+    if (rel === POSTS) {
+      for (const [id, p] of Object.entries(readJson(f)?.posts ?? {})) (wrongFacts(p.text).length ? (p.text.startsWith(CORRECTION) ? fixed : bad) : []).push(`${rel}: ${id}`);
+    } else for (const why of wrongFacts(text)) bad.push(`${rel}: ${why}`);
+  }
   rows.push(["E3 no wrong facts (2010, 14 years)", bad.length ? "FAIL" : scanned.length ? "PASS" : "UNVERIFIED", bad.slice(0, 5).join(" | ") || `${scanned.length} files`]);
-  if (known.length) rows.push(["E3 known old blog text, needs decision", "KNOWN", known.join(" | ")]);
+  if (fixed.length) rows.push(["E3 old blog posts carry the current fact", "KNOWN", `${fixed.length} posts have the correction first`]);
   const miss = hooksRegistered(readJson(path.join(ROOT, ".claude/settings.json")));
   rows.push(["E6 hooks registered", miss.length ? "FAIL" : "PASS", miss.join(", ")]);
   return rows;
