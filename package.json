@@ -6,6 +6,7 @@
   },
   "scripts": {
     "verify": "node scripts/verify.mjs",
+    "check:past-errors": "node scripts/past-errors.mjs repo && node scripts/past-errors.mjs session",
     "smoke:functions": "node scripts/smoke-functions.mjs",
     "audit:authority": "node scripts/generate-authority-audit.mjs",
     "audit:content": "node scripts/audit-content-density.mjs",
