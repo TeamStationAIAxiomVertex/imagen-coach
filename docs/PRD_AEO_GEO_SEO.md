@@ -103,12 +103,11 @@ Test: Lighthouse JSON with LCP 2.5 s or less, CLS 0.1 or less, performance 90 or
 Gates: no push, merge, send, submission or Cloudflare change without Lonnie's YES for that action.
 
 ## 7. Open items and risks
-- `harness/sonia-objective.md`, `harness/skills-index.json` and lesson S03 still say she studied in 2011. They are harness files, so changing them needs Lonnie's YES.
+- `harness/sonia-objective.md`, `harness/skills-index.json` and lesson S03 were corrected on 2026-12-24 with Lonnie's YES.
 - Sonia approved the 24 presence statements by email on 2026-12-24.
 - Her 7 review questions are unanswered; WP2 depth depends on them.
 - One ChatGPT run is weak proof. Answers vary. Compare averages of 2 or more runs.
 - Search Console shows the URL prefix property only.
 
 ## 8. Needs from Lonnie
-1. YES to fix the three harness files that say 2011.
-2. Sonia's sign in for the Google Business Profile, when WP1 starts.
+1. Sonia's sign in for the Google Business Profile, when WP1 starts.
