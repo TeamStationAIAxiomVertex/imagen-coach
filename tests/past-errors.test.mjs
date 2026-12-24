@@ -44,6 +44,9 @@ test("E3 wrong facts: 2010 and 14 years", () => {
   assert.equal(wrongFacts("Sonia has 14 years of experience").length, 1);
   assert.equal(wrongFacts("Sonia tiene 14 años de experiencia").length, 1);
   assert.equal(wrongFacts("Soy consultora de imagen desde el 2010").length, 1);
+  assert.equal(wrongFacts("te comparto mi experiencia trabajando con clientes desde hace 14 años").length, 1);
+  assert.equal(wrongFacts("Después de 14 años trabajando en el mundo de la imagen").length, 1);
+  assert.deepEqual(wrongFacts("aprender a convivir de nuevo despues de 14 años y esta vez en medio de una pandemia"), []);
   assert.deepEqual(wrongFacts("Estudió en 2010 y desde 2011 ofrece sus servicios. Más de 15 años de experiencia. Empezó en 2011. Hace más de 14 años, un curso en Buenos Aires."), []);
 });
 
@@ -111,8 +114,9 @@ test("a bad commit in a throwaway repo makes the repo command fail", () => {
   run("add", ".");
   run("commit", "-qm", "work\n\nCo-Authored-By: Claude <noreply@anthropic.com>");
   const copy = path.join(dir, "scripts");
-  execFileSync("mkdir", ["-p", copy, path.join(dir, ".claude")]);
+  execFileSync("mkdir", ["-p", copy, path.join(dir, ".claude"), path.join(dir, "lib")]);
   execFileSync("cp", [SCRIPT, copy]);
+  execFileSync("cp", [path.resolve("lib/sonia-facts.mjs"), path.join(dir, "lib")]);
   writeFileSync(path.join(dir, ".claude/settings.json"), "{}");
   const r = spawnSync("node", [path.join(copy, "past-errors.mjs"), "repo"], { cwd: dir, encoding: "utf8", env: ENV });
   assert.equal(r.status, 1);
@@ -127,4 +131,13 @@ test("E1 commit-msg hook blocks a co-author line and allows a clean message", ()
   writeFileSync(good, "work\n\nClaude-Session: https://example.com\n");
   assert.equal(spawnSync("sh", [hook, bad]).status, 1);
   assert.equal(spawnSync("sh", [hook, good]).status, 0);
+});
+
+test("E3 the MCP feed puts the current fact first on old posts", async () => {
+  const { withCorrection, CORRECTION } = await import("../lib/sonia-facts.mjs");
+  const old = "Soy consultora de imagen desde el 2010 en estos años me he seguido formando";
+  assert.ok(withCorrection(old).startsWith(CORRECTION));
+  assert.ok(withCorrection(old).includes(old));
+  assert.equal(withCorrection(withCorrection(old)), withCorrection(old));
+  assert.equal(withCorrection("Un texto sin datos de años"), "Un texto sin datos de años");
 });

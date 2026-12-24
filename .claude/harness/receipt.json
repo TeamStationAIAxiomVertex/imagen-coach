@@ -1,8 +1,8 @@
 {
  "files": {
   ".claude/done_gate.json": {
-   "sha256": "cc902d8156b728728c1e2eb96db47f546784884b517f335822905c4ee356267b",
-   "size": 267
+   "sha256": "035862ba4c4ba3f56aca686b39bc6e646f56fbd71d365f8a201d797ac6eb5ea6",
+   "size": 431
   },
   ".claude/harness/.gitignore": {
    "sha256": "96731671afe640d782dff36b82a3ad8d1ce0ebe4a7b174f6506f251395941e2f",

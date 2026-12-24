@@ -6,5 +6,6 @@
  "skip": [],
  "lock": {
   "skill": "full-harness"
- }
+ },
+ "project_test": "if [ -d node_modules ]; then npm run -s verify; else echo 'GATE-PARTIAL: npm run verify not run, node_modules is missing, run npm ci first'; fi"
 }
