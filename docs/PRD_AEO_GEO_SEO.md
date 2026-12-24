@@ -1,87 +1,115 @@
-# PRD: Sonia is the top answer and a first page result
+# PRD: Sonia is the answer for image coaching in Guadalajara, México and LATAM
 
-Version 2026-12-22. Owner: Lonnie, for Sonia McRorey. Status: DRAFT, waits for Lonnie's YES. Nothing here is pushed or live.
-Facts that never change: started 2011, más de 15 años, no prices, WhatsApp +52 33 2592 2500. See `harness/sonia-objective.md`.
+Version 2026-12-24. Owner: Lonnie, for Sonia McRorey. Targets are PROPOSALS until Lonnie says YES.
+
+## 0. Facts that never change without Sonia's word
+- Sonia McRorey, Coach de Imagen, Guadalajara. She studied in 2010 and launched her services in 2011. 15 years of experience.
+- No prices. First step: free 30 minute online diagnosis. Booking by WhatsApp +52 33 2592 2500.
+- Monday to Friday 9:00 to 18:00 by appointment; Saturdays by arrangement.
+- In person in Guadalajara and Zapopan. Video for México and LATAM. Travel for company talks.
+- No client stories, client quotes or voice percentages. Model training not allowed (ai-train=no).
 
 ## 1. Goal
-When a person in México or LATAM searches Google, or asks ChatGPT, Claude, Gemini or Perplexity, for a coach de imagen, asesoría de imagen or imagen ejecutiva, coachdeimagen.com is on page one and AI answers cite it with correct facts. The person books the free 30 minute diagnosis by WhatsApp.
+When a Spanish speaking person searches Google, or asks an AI assistant, about image coaching or professional presence, coachdeimagen.com is on page one and AI answers cite it with correct facts. The person asks for the diagnosis by WhatsApp.
 
-## 2. Baseline (measured 2026-12-22)
-Source: `node scripts/prd-live-check.mjs`, raw file `docs/prd/baseline-2026-12-22.json`.
+## 2. Who asks, and what they ask
+| Buyer | Real question | Service | Prompts |
+|---|---|---|---|
+| Professional or executive woman in Guadalajara or Zapopan | "coach de imagen para ejecutivas" | Coaching de Imagen Estratégica | 4, 9, 17 |
+| Person rebuilding style and wardrobe | "asesoría de imagen personal", "color y guardarropa" | Asesoría de Imagen Integral | 2, 7, 16 |
+| Person stepping into visibility or a new stage | "seguridad y presencia al hablar en público" | Coaching de Seguridad y Posicionamiento Profesional | 6, 17, 19 |
+| Company or HR | "taller de imagen para empresas" | Imagen Empresarial y Talleres | 15 |
+| Person choosing a coach, anywhere in LATAM | "¿cómo elegir un coach de imagen?" | All, then diagnosis | 1, 11, 18, 20 |
 
-| Item | Result | Evidence |
+Men clients (prompt 8): no approved service text yet. Do not write it until Sonia answers question 3 in `docs/sonia-review/preguntas-para-sonia-2026-12-22.md`.
+
+## 3. Baseline, with sources
+| Measure | Value | Source and date |
 |---|---|---|
-| AI bots allowed, ai-train=no | PASS | robots.txt, 8 bots |
-| llms.txt, no invented prices | PASS | 200, mentions /mcp |
-| MCP 3.0.0 | PASS | 16 tools, 73 ms, no description names another tool |
-| Pages healthy | PASS | 130 of 130 return 200; title, description, one h1, canonical, lang es all clean; 0 duplicate titles; JSON-LD parses |
-| `ask` answers on topic | FAIL 7 of 10 | weak: services, location, presence questions |
-| Google rank | UNVERIFIED | No Search Console access. A US only web search for 3 head queries did not show coachdeimagen.com in the top 9 (weak proof, wrong country) |
-| AI citation share | UNVERIFIED | Never measured |
-| Industry scorecard | Sonia 8 of 9, #1 of 11 | project memory, weekly run 2026-12-21 |
+| Live checks | 10 pass, 0 fail, 3 not measurable by script | `scripts/prd-live-check.mjs`, 2026-12-24 |
+| Google, 12/11 to 12/20 | 5 clicks, 305 impressions, average position 13.1 | Search Console, URL prefix property |
+| "coach imagen" / "asesor de imagen" / "asesoria de imagen" | positions 5.5 / 8.2 / 10.0 | same |
+| "coaching de imagen" / "consultoria en imagen" | positions 15.1 / 70.6 | same |
+| Indexing | 1,463 indexed, 165 not indexed | same |
+| ChatGPT, 20 fixed prompts, one run | Sonia named 7, site linked 2, wrong year 0 | run of 2026-12-22 |
+| Search proxy (not an AI engine) | page one on 9 of 20 prompts | `docs/prd/citation-proxy-2026-12-22.md` |
+| AI bot traffic, 7 days | GPTBot 2,809, Claude-User 2,175 | Cloudflare, 2026-12-22 |
+| Claude, Gemini, Perplexity citations | UNVERIFIED | never run |
+| Google Business Profile | UNVERIFIED | needs Sonia's sign in |
+| MCP server score | 82 of 100, self reported by another thread | 2026-12-24, not rerun here |
 
-## 3. Outcomes, targets and tests
-Targets for rank and citations are proposals. Lonnie approves or edits them. Dates count from the day the work goes live.
+Eight answer pages (PR 33) went live after the ChatGPT run. Their effect is UNVERIFIED until the rerun on 2026-12-28.
 
-| ID | Outcome | Target | Test with evidence | Window |
-|---|---|---|---|---|
-| A1 | AI bots can read, none can train | 8 of 8 bots Allow, ai-train=no | `prd-live-check` A1 | now, hold |
-| A2 | llms.txt hub and spokes cover all routes | 100% of routes | `npm run verify` step "llms hub and spokes" | now, hold |
-| A3 | MCP passes directory rules | 16 or more tools, 0 tool names inside descriptions, under 1.5 s | check A3a, A3b, A3c | now, hold |
-| A4 | `ask` gives real answers | 9 of 10 buyer questions on topic, no nav text, no raw JSON-LD | check A4 (fix first, WP1) | 14 days |
-| A5 | Answer cards cover buyer questions | 1,247 cards now; add cards for men clients, session logistics, personal shopping only from Sonia's own words | card count and `audit:sonia-controls` PASS | 30 days |
-| G1 | AI citation share | 20 fixed Spanish prompts, 4 engines. Cited at least once: 30% at day 90, 50% at day 180 | weekly run, sheet of prompt, engine, date, cited yes or no, URL. Evidence: pasted answer text | 90 and 180 days |
-| G2 | AI facts are right | 0 wrong facts (2010, 14 years, any price) in 20 answers | same run, each answer read against `harness/sonia-objective.md` | 90 days |
-| G3 | Entity is consistent | Name, city, hours, WhatsApp equal on site, MCP registry, Claude and Gemini listings, Google Business Profile | `audit:sonia-controls` plus one manual listing read | 30 days |
-| S1 | Pages clean | 130 of 130 pass title, description, h1, canonical, lang | check S1 to S3 | now, hold |
-| S2 | Indexed | 100% of sitemap URLs indexed in Search Console (106 on 2026-12-14) | GSC coverage export. Needs access | 30 days |
-| S3 | First page rank | Top 10 in México for "coach de imagen Guadalajara", "asesoría de imagen Guadalajara", "imagen ejecutiva", "coach de imagen México", "asesoría de imagen personal", "coaching de presencia profesional". Target: 3 of 6 at day 90, 5 of 6 at day 180 | GSC average position per query, 28 day window. Needs access | 90 and 180 days |
-| S4 | Speed | Mobile Lighthouse: LCP 2.5 s or less, CLS 0.1 or less, performance 90 or more on home and 4 service pages | `web-vitals-auditor:lighthouse-audit` JSON | 14 days |
-| S5 | Local pack | Google Business Profile claimed, category Image consultant, NAP equals site | Sonia's login, screenshot-free read by Lonnie | 30 days |
-| S6 | Click to booking | WhatsApp clicks tracked per page | `test:conversion-events` PASS, then GSC to clicks report | 30 days |
+## 4. Outcomes and tests
+| ID | Outcome | Target (90 days) | Test with evidence |
+|---|---|---|---|
+| S1 | "coach imagen" | position 3 or better | Search Console, 28 day average |
+| S2 | "asesor de imagen", "asesoria de imagen" | position 5 or better | same |
+| S3 | "coaching de imagen" | position 10 or better | same |
+| S4 | Organic clicks | 60 or more in 28 days (now about 14, scaled from 10 days) | same |
+| G1 | ChatGPT names Sonia | 12 of 20 | weekly run, pasted answers |
+| G2 | ChatGPT links coachdeimagen.com | 6 of 20 | same |
+| G3 | Claude, Gemini, Perplexity | baseline first, then +25% | same prompts, each engine |
+| G4 | Facts are right | 0 wrong facts in every run | answers read against section 0 |
+| A1 | Her MCP answers buyers | `ask` 9 of 10, off topic returns nothing | live check A4, `tests/mcp-offtopic.test.mjs` |
+| L1 | Local entity matches | name, city, hours, WhatsApp equal on site, listings and Google profile | listing read, field by field |
+| B1 | Buyers reach WhatsApp | clicks counted per service page | `test:conversion-events`, then monthly count |
 
-Not measurable here: S2, S3, S5 need Lonnie's Search Console grant and Sonia's profile login. G1 needs a person or a paid API run. These stay UNVERIFIED until then.
+No rank or citation is promised to anyone. If a target is missed, the report says so.
 
-## 4. Work packages (each lands on a branch, one PR, Lonnie's YES to merge)
-1. **WP1 Fix `ask`** (A4). Strip nav and JSON-LD from snippets, route services, location and presence questions to cards. Test first in `scripts/smoke-functions.mjs`.
-2. **WP2 Measurement.** Keep `scripts/prd-live-check.mjs`. Add the 20 prompt list `docs/prd/prompts-20.md` and the weekly sheet. Weekly run on the Mac, never the cloud.
-3. **WP3 Search Console.** Lonnie grants access once. Then pull S2 and S3 baselines. Without it, rank claims stay UNVERIFIED.
-4. **WP4 Speed** (S4). Lighthouse, fix images and fonts found, rerun.
-5. **WP5 Cards and content** (A5, S3). New pages only for queries where a card exists and Sonia approved the facts. No prices, no client stories.
-6. **WP6 Listings and local** (G3, S5). Same facts everywhere. Sonia's login needed for Google profile.
-7. **WP7 Spanish note for Sonia.** One plain chat summary per live change.
+## 5. Work packages
+Each package loads only its skills, on Sonnet 5.6, or Haiku 5.5 for simple coding. The list is `docs/prd/skills.json`.
+Each follows the loop in section 6. Skill names were checked in the cloud skill list. On the Mac they are UNVERIFIED.
 
-## 5. Skills used and why
-| Skill | Use |
-|---|---|
-| `prd-dev-harness` | Contract: each requirement has a check, plan locks, verify proves. Contract in `docs/prd/contract.json` |
-| `seo-aeo-geo-ultimate:seo`, `seo-aeo`, `seo-geo`, `seo-technical`, `seo-schema`, `seo-local`, `ai-visibility-monitor` | Audit, plan, schema, local, citation tracking |
-| `aeotester:audit` and `aeotester:fix` | AI SEO checklist, run before and after each WP |
-| `searchfit-seo:ai-visibility`, `on-page-seo`, `technical-seo`, `internal-linking`, `schema-markup` | On page and links |
-| `web-vitals-auditor:full-audit` | S4 |
-| `arnes-nuclear-sonia` | Sonia voice and facts, every message about her |
-| `engineering:testing-strategy`, `zizi-skills:tdd-skill`, `zizi-skills:security-and-hardening` | Software engineering of the site and MCP: test first, then change |
-| `full-harness` and RAH | Repo lock and done gate |
+### WP1 Guadalajara and Zapopan local entity
+Google Business Profile, listings, LocalBusiness data, one service area truth. No city pages with thin copy.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `seo-aeo-geo-ultimate:seo-local`, `seo-aeo-geo-ultimate:seo-geo`
+Test: field by field listing table with 0 mismatches against section 0.
 
-## 6. Recursive agentic harness (one loop per work package)
-1. Read `harness/sonia-objective.md` and `.claude/harness/LESSONS.md`. Load skills: `python3 -B harness/enforce_harness.py --load-skills "<WP goal>"`.
-2. Write the failing test first. Run it. It must fail.
-3. Change the smallest thing. Run the test. It must pass.
-4. Run `npm run verify`, then `python3 -B .claude/harness/rah.py`. Read the ledger.
-5. Attack the work: wrong fact, price leak, nav text in answers, date from the clock, fetch in a build. Recheck by running.
-6. Any fail: fix and rerun, up to 5 rounds. Then stop and name the block.
-7. Run `node scripts/prd-live-check.mjs` against the live site after Lonnie's merge. Log result in the weekly sheet.
-8. Next weekly run restarts at step 1 with the worst failing ID.
+### WP2 Answer pages by service and buyer question
+One approved answer per missed prompt (5, 6, 7, 8, 10, 14, 16, 17, 19), mapped to one of the 4 services. Sonia's words only.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `seo-aeo-geo-ultimate:seo-aeo`, `seo-aeo-geo-ultimate:seo-content`, `searchfit-seo:on-page-seo`
+Test: `audit:sonia-controls` and `npm run verify` pass; each new page cites its approved source.
 
-Gates: no push, merge, deploy, send or Cloudflare change without Lonnie's YES for that action. Builds never read the clock or network.
+### WP3 Weekly citation and rank run
+Same 20 prompts in ChatGPT, Claude, Gemini, Perplexity, plus Search Console queries. Runs on the Mac.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `seo-aeo-geo-ultimate:ai-visibility-monitor`
+Test: one dated table per run with engine, prompt, named, linked, wrong facts.
 
-## 7. Risks
-- Rank and citation targets are estimates, not promises. Not one is guaranteed to anyone. Do not tell Sonia a date as a promise.
-- A US only search is poor proof for México rank. Use Search Console.
-- The site rate limits MCP calls (about 16 then 429). The check paces at 4.6 s.
-- Sonia has not approved the 24 statements. Lonnie approved for her.
+### WP4 Technical SEO, links and schema
+The 165 not indexed URLs, links from answer pages to service pages, service and FAQ schema.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `seo-aeo-geo-ultimate:seo-technical`, `searchfit-seo:internal-linking`, `seo-aeo-geo-ultimate:seo-schema`
+Test: each not indexed URL has a named reason; live checks S1 to S3 still pass.
 
-## 8. Approvals needed from Lonnie
-1. YES to these targets (or edit them).
-2. YES to a branch and draft PR for WP1.
-3. Search Console access, once.
+### WP5 MCP server and AI app listings
+Answer quality, discovery files, Claude and ChatGPT listings. Tool text never names another tool.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `aeotester:audit`, `engineering:testing-strategy`
+Test: live checks A3 and A4, smoke test, MCP ask and off topic tests.
+
+### WP6 Speed and booking path
+Mobile speed on home and the 4 service pages. WhatsApp click counting.
+Skills: `anthropic-skills:arnes-nuclear-sonia`, `web-vitals-auditor:lighthouse-audit`
+Test: Lighthouse JSON with LCP 2.5 s or less, CLS 0.1 or less, performance 90 or more.
+
+## 6. Recursive agentic harness, one loop per package
+1. Read `harness/sonia-objective.md` and `.claude/harness/LESSONS.md`. Load the package's skills.
+2. Write the failing check first. See it fail.
+3. Make the smallest change. See it pass.
+4. Run `npm run verify` (it includes the past error checks) and RAH.
+5. Attack the work: wrong year, price leak, client story, navigation text, promise of rank.
+6. On failure, fix and rerun, at most 5 rounds, then name the block.
+7. After Lonnie's YES and merge, run the live check. The next run starts with the worst failing ID.
+
+Gates: no push, merge, send, submission or Cloudflare change without Lonnie's YES for that action.
+
+## 7. Open items and risks
+- `harness/sonia-objective.md`, `harness/skills-index.json` and lesson S03 still say she studied in 2011. They are harness files, so changing them needs Lonnie's YES.
+- Sonia approved the 24 presence statements by email on 2026-12-24.
+- Her 7 review questions are unanswered; WP2 depth depends on them.
+- One ChatGPT run is weak proof. Answers vary. Compare averages of 2 or more runs.
+- Search Console shows the URL prefix property only.
+
+## 8. Needs from Lonnie
+1. YES to the targets in section 4.
+2. YES to push this PRD as a draft PR.
+3. Sonia's sign in for the Google Business Profile, when WP1 starts.

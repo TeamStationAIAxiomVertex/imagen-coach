@@ -143,6 +143,7 @@ step("Sonia ontology tests", () => run("node", ["--test", "tests/sonia-ontology.
 step("MCP ask tests", () => run("node", ["--test", "tests/mcp-ask.test.mjs"]));
 step("MCP off-topic test", () => run("node", ["--test", "tests/mcp-offtopic.test.mjs"]));
 step("past-error check tests", () => run("node", ["--test", "tests/past-errors.test.mjs"]));
+step("PRD skill load tests", () => run("node", ["--test", "tests/prd-skills.test.mjs"]));
 step("Sonia harness tests", () => run("python3", ["-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"]));
 step("functions smoke test", () => run("node", ["scripts/smoke-functions.mjs"]));
 
