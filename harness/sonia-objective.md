@@ -13,7 +13,7 @@ Sonia McRorey is a Coach de Imagen in Guadalajara for México and LATAM. Her sit
 5. **Spanish for Sonia.** Each change Sonia should know about gets a short summary in plain Spanish.
 
 ## Facts that never change without Sonia's word
-- She started her business in 2011 and trained at Maison Aubele in 2011. Never 2010.
+- She studied in 2010 and launched her services in 2011. The business never started in 2010.
 - Más de 15 años de experiencia.
 - She publishes no prices. Prices come after a diagnosis.
 - First step: a free 30 minute online diagnosis.

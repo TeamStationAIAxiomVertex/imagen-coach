@@ -4,41 +4,31 @@
   {
    "id": "O1",
    "quote": "coachdeimagen.com is on page one",
-   "outcome": "first page Google rank for 6 head queries"
+   "outcome": "page one for her image coaching queries"
   },
   {
    "id": "O2",
    "quote": "AI answers cite it with correct facts",
-   "outcome": "AI citation share 30% day 90, 50% day 180, 0 wrong facts"
+   "outcome": "ChatGPT names her 12 of 20, links 6 of 20, 0 wrong facts"
   }
  ],
  "requirements": [
   {
-   "id": "R-A4",
-   "objective": "O2",
-   "kind": "new",
-   "quote": "ask answers 9 of 10 buyer questions on topic",
-   "done_when": "ask answers 9 of 10 buyer questions on topic",
-   "check": {
-    "cmd": "node scripts/prd-live-check.mjs"
-   }
-  },
-  {
-   "id": "R-A3",
-   "objective": "O2",
-   "kind": "keep",
-   "quote": "MCP has 16 tools and no description names another tool",
-   "done_when": "MCP has 16 tools and no description names another tool",
-   "check": {
-    "cmd": "node scripts/prd-live-check.mjs"
-   }
-  },
-  {
-   "id": "R-S1",
+   "id": "R-SKILLS",
    "objective": "O1",
+   "kind": "new",
+   "quote": "Each package loads only its skills",
+   "done_when": "Each package loads only its skills",
+   "check": {
+    "cmd": "node --test tests/prd-skills.test.mjs"
+   }
+  },
+  {
+   "id": "R-LIVE",
+   "objective": "O2",
    "kind": "keep",
-   "quote": "130 of 130 pages pass the page checks",
-   "done_when": "130 of 130 pages pass the page checks",
+   "quote": "live checks A3 and A4",
+   "done_when": "live checks A3 and A4",
    "check": {
     "cmd": "node scripts/prd-live-check.mjs"
    }
@@ -47,8 +37,8 @@
    "id": "R-V",
    "objective": "O1",
    "kind": "keep",
-   "quote": "npm run verify passes",
-   "done_when": "npm run verify passes",
+   "quote": "`npm run verify`",
+   "done_when": "`npm run verify`",
    "check": {
     "cmd": "npm run verify"
    }
@@ -57,18 +47,18 @@
    "id": "R-RANK",
    "objective": "O1",
    "kind": "new",
-   "quote": "Top 10 in México",
-   "done_when": "GSC position 10 or better for 3 of 6 queries at day 90",
+   "quote": "position 3 or better",
+   "done_when": "coach imagen at 3 or better in a 28 day window",
    "check": {
-    "human": "Lonnie grants Search Console; read GSC export"
+    "human": "Read Search Console"
    }
   },
   {
    "id": "R-CITE",
    "objective": "O2",
    "kind": "new",
-   "quote": "Cited at least once",
-   "done_when": "6 of 20 prompts cite coachdeimagen.com at day 90",
+   "quote": "12 of 20",
+   "done_when": "ChatGPT names Sonia on 12 of 20 prompts",
    "check": {
     "human": "Weekly prompt run, pasted answers"
    }

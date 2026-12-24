@@ -4,7 +4,7 @@
   "tokenCeilingPerTurn": 1200,
   "fallbackSkill": "site_content",
   "standingCriteria": [
-    "Sonia started her business and trained at Maison Aubele in 2011; más de 15 años de experiencia.",
+    "Sonia studied in 2010 and launched her services in 2011; más de 15 años de experiencia.",
     "No prices, no client stories, no client quotes, no voice percentages.",
     "Booking is by WhatsApp +52 33 2592 2500 after a free 30 minute diagnosis.",
     "npm run verify passes before any change is called done.",

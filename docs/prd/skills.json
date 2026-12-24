@@ -1,0 +1,63 @@
+{
+ "models": {
+  "top": "claude-sonnet-5-6",
+  "menial": "claude-haiku-5-5"
+ },
+ "rule": "Load only the listed skills for the package. The Sonia rules skill is always loaded.",
+ "packages": [
+  {
+   "id": "WP1",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "seo-aeo-geo-ultimate:seo-local",
+    "seo-aeo-geo-ultimate:seo-geo"
+   ],
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "id": "WP2",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "seo-aeo-geo-ultimate:seo-aeo",
+    "seo-aeo-geo-ultimate:seo-content",
+    "searchfit-seo:on-page-seo"
+   ],
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "id": "WP3",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "seo-aeo-geo-ultimate:ai-visibility-monitor"
+   ],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "id": "WP4",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "seo-aeo-geo-ultimate:seo-technical",
+    "searchfit-seo:internal-linking",
+    "seo-aeo-geo-ultimate:seo-schema"
+   ],
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "id": "WP5",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "aeotester:audit",
+    "engineering:testing-strategy"
+   ],
+   "model": "claude-sonnet-5-6"
+  },
+  {
+   "id": "WP6",
+   "skills": [
+    "anthropic-skills:arnes-nuclear-sonia",
+    "web-vitals-auditor:lighthouse-audit"
+   ],
+   "model": "claude-haiku-5-5"
+  }
+ ]
+}
