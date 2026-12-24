@@ -381,6 +381,18 @@ export function searchIndex(index, query, lang = "es", limit = 8) {
   const terms = tokens(query);
   if (!terms.length) return [];
   const extra = expandTerms(index, query);
+  // Off-topic gate (2026-12-24): when half or more of the question's words appear nowhere on the site and no concept
+  // was recognised, the question is not about Sonia. "receta de pozole" matched a post on "receta" alone.
+  if (extra.length === 0 && terms.length >= 2) {
+    const corpus = ` ${fold([
+      ...(index.cards || []).flatMap((c) => [c.q, c.qEn, c.a, c.aEn, c.layer]),
+      ...(index.pages || []).flatMap((p) => [p.title, p.description, p.route.replace(/[-/]/g, " "), p.keywords]),
+      ...(index.llms || []).flatMap((d) => [d.title, d.description, d.keywords]),
+      ...(index.posts || []).flatMap((p) => [p.title, p.excerpt, p.keywords]),
+    ].filter(Boolean).join(" "))} `;
+    const unknown = terms.filter((t) => !corpus.includes(` ${t}`));
+    if (unknown.length * 2 >= terms.length) return [];
+  }
   const score = (fields) => {
     let s = 0;
     for (const [text, weight] of fields) {
