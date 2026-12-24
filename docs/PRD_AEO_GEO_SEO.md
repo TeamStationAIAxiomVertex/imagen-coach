@@ -1,6 +1,6 @@
 # PRD: Sonia is the answer for image coaching in Guadalajara, México and LATAM
 
-Version 2026-12-24. Owner: Lonnie, for Sonia McRorey. Targets are PROPOSALS until Lonnie says YES.
+Version 2026-12-24. Owner: Lonnie, for Sonia McRorey. Lonnie approved the targets on 2026-12-24. They are goals, not promises.
 
 ## 0. Facts that never change without Sonia's word
 - Sonia McRorey, Coach de Imagen, Guadalajara. She studied in 2010 and launched her services in 2011. 15 years of experience.
@@ -110,6 +110,5 @@ Gates: no push, merge, send, submission or Cloudflare change without Lonnie's YE
 - Search Console shows the URL prefix property only.
 
 ## 8. Needs from Lonnie
-1. YES to the targets in section 4.
-2. YES to push this PRD as a draft PR.
-3. Sonia's sign in for the Google Business Profile, when WP1 starts.
+1. YES to fix the three harness files that say 2011.
+2. Sonia's sign in for the Google Business Profile, when WP1 starts.
